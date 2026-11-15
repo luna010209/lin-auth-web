@@ -1,0 +1,76 @@
+{
+  "shell": {
+    "nav": {
+      "home": "홈",
+      "create": "만들기",
+      "personas": "페르소나",
+      "account": "계정"
+    },
+    "switchPersona": "페르소나 전환",
+    "actingAs": "현재 페르소나",
+    "unnamed": "이름 없는 페르소나",
+    "managePersonas": "페르소나 관리",
+    "more": "더 보기",
+    "darkMode": "다크 모드",
+    "language": "언어",
+    "logout": "로그아웃"
+  },
+  "feed": {
+    "title": "홈",
+    "modeLabel": "피드",
+    "mode": {
+      "SOCIAL": "소셜",
+      "PROFESSIONAL": "프로페셔널"
+    },
+    "sort": {
+      "FOR_YOU": "추천",
+      "CREATED_DESC": "최신"
+    },
+    "loadFail": "피드를 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "showMore": "더 보기",
+    "end": "모두 확인했습니다",
+    "empty": {
+      "SOCIAL": {
+        "title": "아직 게시물이 없습니다",
+        "description": "팔로우한 페르소나의 게시물이 여기에 표시됩니다. 첫 게시물을 작성해 보세요."
+      },
+      "PROFESSIONAL": {
+        "title": "아직 프로페셔널 게시물이 없습니다",
+        "description": "수락된 연결의 게시물이 여기에 표시됩니다."
+      }
+    }
+  },
+  "composer": {
+    "placeholder": "새로운 소식이 있나요?",
+    "post": "게시",
+    "posting": "게시 중…",
+    "addImages": "사진 추가",
+    "removeImage": "사진 삭제",
+    "fail": "게시물을 올리지 못했습니다."
+  },
+  "post": {
+    "unknownAuthor": "알 수 없는 페르소나",
+    "react": "반응",
+    "comment": "댓글",
+    "save": "게시물 저장",
+    "unsave": "저장 취소",
+    "reactFail": "반응을 저장하지 못했습니다.",
+    "saveFail": "저장한 게시물을 업데이트하지 못했습니다."
+  },
+  "reaction": {
+    "LIKE": "좋아요",
+    "LOVE": "사랑해요",
+    "SUPPORT": "응원해요",
+    "FUNNY": "웃겨요",
+    "SURPRISE": "놀라워요",
+    "SYMPATHIZE": "공감해요"
+  },
+  "comments": {
+    "label": "댓글 작성",
+    "placeholder": "{{name}}님에게 답글…",
+    "send": "답글",
+    "loadFail": "댓글을 불러오지 못했습니다.",
+    "sendFail": "댓글을 보내지 못했습니다."
+  }
+}

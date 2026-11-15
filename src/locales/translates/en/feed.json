@@ -1,0 +1,76 @@
+{
+  "shell": {
+    "nav": {
+      "home": "Home",
+      "create": "Create",
+      "personas": "Personas",
+      "account": "Account"
+    },
+    "switchPersona": "Switch persona",
+    "actingAs": "Acting as",
+    "unnamed": "Unnamed persona",
+    "managePersonas": "Manage personas",
+    "more": "More",
+    "darkMode": "Dark mode",
+    "language": "Language",
+    "logout": "Log out"
+  },
+  "feed": {
+    "title": "Home",
+    "modeLabel": "Feed",
+    "mode": {
+      "SOCIAL": "Social",
+      "PROFESSIONAL": "Professional"
+    },
+    "sort": {
+      "FOR_YOU": "For you",
+      "CREATED_DESC": "Latest"
+    },
+    "loadFail": "Couldn't load your feed.",
+    "retry": "Try again",
+    "showMore": "Show more",
+    "end": "You're all caught up",
+    "empty": {
+      "SOCIAL": {
+        "title": "Nothing here yet",
+        "description": "Posts from personas you follow show up here. Write your first post to get started."
+      },
+      "PROFESSIONAL": {
+        "title": "No professional posts yet",
+        "description": "Posts from your accepted connections show up here."
+      }
+    }
+  },
+  "composer": {
+    "placeholder": "What's new?",
+    "post": "Post",
+    "posting": "Posting…",
+    "addImages": "Add photos",
+    "removeImage": "Remove photo",
+    "fail": "Couldn't publish your post."
+  },
+  "post": {
+    "unknownAuthor": "Unknown persona",
+    "react": "React",
+    "comment": "Comments",
+    "save": "Save post",
+    "unsave": "Remove from saved",
+    "reactFail": "Couldn't save your reaction.",
+    "saveFail": "Couldn't update saved posts."
+  },
+  "reaction": {
+    "LIKE": "Like",
+    "LOVE": "Love",
+    "SUPPORT": "Support",
+    "FUNNY": "Funny",
+    "SURPRISE": "Surprised",
+    "SYMPATHIZE": "Sympathize"
+  },
+  "comments": {
+    "label": "Write a comment",
+    "placeholder": "Reply to {{name}}…",
+    "send": "Reply",
+    "loadFail": "Couldn't load comments.",
+    "sendFail": "Couldn't send your comment."
+  }
+}

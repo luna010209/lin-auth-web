@@ -45,5 +45,152 @@
     "deleteConfirm": "Delete this persona? This cannot be undone.",
     "deleteLastHint": "You must keep at least one persona.",
     "deleteLastFail": "You must keep at least one persona."
+  },
+  "studio": {
+    "title": "Persona studio",
+    "subtitle": "Shape every public surface — education, work, posts, and more.",
+    "openStudio": "Open full studio",
+    "unnamed": "Unnamed persona",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "Saved.",
+    "deleted": "Deleted.",
+    "saveFail": "Could not save.",
+    "deleteFail": "Could not delete.",
+    "loadFail": "Could not load.",
+    "reorderFail": "Could not reorder.",
+    "confirmDelete": "Delete this item?",
+    "description": "Description",
+    "startDate": "Start",
+    "endDate": "End",
+    "nav": {
+      "overview": "Basics",
+      "education": "Education",
+      "experience": "Experience",
+      "skills": "Skills",
+      "projects": "Projects",
+      "websites": "Websites",
+      "hobbies": "Hobbies",
+      "languages": "Languages",
+      "certificates": "Certificates",
+      "products": "Lin products",
+      "social": "Social",
+      "posts": "Posts & feed"
+    },
+    "education": {
+      "subtitle": "Schools and degrees on your timeline.",
+      "empty": "No education yet.",
+      "addTitle": "Add education",
+      "editTitle": "Edit education",
+      "school": "School",
+      "degree": "Degree",
+      "field": "Field of study",
+      "schoolRequired": "School is required."
+    },
+    "experience": {
+      "empty": "No experience yet.",
+      "addTitle": "Add experience",
+      "editTitle": "Edit experience",
+      "company": "Company",
+      "title": "Job title",
+      "location": "Location",
+      "companyRequired": "Company is required."
+    },
+    "skills": {
+      "empty": "No skills yet.",
+      "addTitle": "Add skill",
+      "editTitle": "Edit skill",
+      "name": "Skill",
+      "proficiency": "Proficiency",
+      "nameRequired": "Name is required."
+    },
+    "projects": {
+      "empty": "No projects yet.",
+      "addTitle": "Add project",
+      "editTitle": "Edit project",
+      "title": "Title",
+      "titleRequired": "Title is required."
+    },
+    "websites": {
+      "empty": "No links yet.",
+      "addTitle": "Add website",
+      "editTitle": "Edit website",
+      "label": "Label",
+      "urlRequired": "URL is required."
+    },
+    "hobbies": {
+      "empty": "No hobbies yet.",
+      "addTitle": "Add hobby",
+      "name": "Hobby",
+      "nameRequired": "Name is required."
+    },
+    "languages": {
+      "empty": "No languages yet.",
+      "addTitle": "Add language",
+      "pick": "Language"
+    },
+    "certificates": {
+      "empty": "No certificates yet.",
+      "addTitle": "Add certificate",
+      "editTitle": "Edit certificate",
+      "name": "Certificate name",
+      "issuer": "Issuing organization",
+      "issueDate": "Issue date",
+      "expiry": "Expiration",
+      "pickFile": "Upload certificate file",
+      "nameRequired": "Name is required.",
+      "fileRequired": "Certificate file is required when creating."
+    },
+    "products": {
+      "subtitle": "Choose which persona represents you in each Lin product.",
+      "assigned": "Product persona updated.",
+      "activeHere": "This persona is active for this product.",
+      "usedBy": "Currently persona",
+      "usePersona": "Use this persona",
+      "reassign": "Reassign here"
+    },
+    "social": {
+      "following": "Following",
+      "followers": "Followers",
+      "noFollowing": "Not following anyone yet.",
+      "noFollowers": "No followers yet.",
+      "persona": "Persona",
+      "unfollow": "Unfollow",
+      "followTitle": "Follow another persona",
+      "targetPersonaId": "Target persona ID",
+      "follow": "Follow",
+      "connect": "Send connection",
+      "followed": "Followed.",
+      "requestSent": "Connection request sent",
+      "respondTitle": "Respond to a connection invite",
+      "connectingId": "Connection ID",
+      "status": "Status",
+      "accept": "Accept",
+      "ignore": "Ignore"
+    },
+    "posts": {
+      "mine": "My posts",
+      "feed": "Home feed",
+      "bookmarks": "Saved",
+      "compose": "Write post",
+      "publish": "Publish",
+      "empty": "No posts here yet.",
+      "title": "Title",
+      "titleRequired": "Title is required.",
+      "untitled": "Untitled",
+      "saved": "Saved",
+      "save": "Save post",
+      "unsave": "Unsave",
+      "comments": "Comments",
+      "commentPlaceholder": "Write a comment…",
+      "send": "Send",
+      "react": "React",
+      "reacted": "Reaction saved.",
+      "clearReaction": "Clear reaction",
+      "feedMode": "Feed mode"
+    }
   }
 }

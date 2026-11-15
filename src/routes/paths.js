@@ -21,6 +21,10 @@ export const paths = {
 
   persona: {
     manage: '/persona',
+    studio: (personaId, section = 'overview') => {
+      const base = `/persona/${personaId}/studio`;
+      return section && section !== 'overview' ? `${base}?section=${section}` : base;
+    },
   },
 
   profile: {

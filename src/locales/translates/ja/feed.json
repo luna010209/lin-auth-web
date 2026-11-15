@@ -1,0 +1,76 @@
+{
+  "shell": {
+    "nav": {
+      "home": "ホーム",
+      "create": "作成",
+      "personas": "ペルソナ",
+      "account": "アカウント"
+    },
+    "switchPersona": "ペルソナを切り替え",
+    "actingAs": "現在のペルソナ",
+    "unnamed": "名前のないペルソナ",
+    "managePersonas": "ペルソナを管理",
+    "more": "その他",
+    "darkMode": "ダークモード",
+    "language": "言語",
+    "logout": "ログアウト"
+  },
+  "feed": {
+    "title": "ホーム",
+    "modeLabel": "フィード",
+    "mode": {
+      "SOCIAL": "ソーシャル",
+      "PROFESSIONAL": "プロフェッショナル"
+    },
+    "sort": {
+      "FOR_YOU": "おすすめ",
+      "CREATED_DESC": "最新"
+    },
+    "loadFail": "フィードを読み込めませんでした。",
+    "retry": "再試行",
+    "showMore": "もっと見る",
+    "end": "すべて表示しました",
+    "empty": {
+      "SOCIAL": {
+        "title": "まだ投稿がありません",
+        "description": "フォロー中のペルソナの投稿がここに表示されます。最初の投稿を書いてみましょう。"
+      },
+      "PROFESSIONAL": {
+        "title": "プロフェッショナルの投稿はまだありません",
+        "description": "承認済みのつながりの投稿がここに表示されます。"
+      }
+    }
+  },
+  "composer": {
+    "placeholder": "いまどうしてる？",
+    "post": "投稿",
+    "posting": "投稿中…",
+    "addImages": "写真を追加",
+    "removeImage": "写真を削除",
+    "fail": "投稿できませんでした。"
+  },
+  "post": {
+    "unknownAuthor": "不明なペルソナ",
+    "react": "リアクション",
+    "comment": "コメント",
+    "save": "投稿を保存",
+    "unsave": "保存を解除",
+    "reactFail": "リアクションを保存できませんでした。",
+    "saveFail": "保存済みの投稿を更新できませんでした。"
+  },
+  "reaction": {
+    "LIKE": "いいね",
+    "LOVE": "大好き",
+    "SUPPORT": "応援",
+    "FUNNY": "笑える",
+    "SURPRISE": "びっくり",
+    "SYMPATHIZE": "共感"
+  },
+  "comments": {
+    "label": "コメントを書く",
+    "placeholder": "{{name}}さんに返信…",
+    "send": "返信",
+    "loadFail": "コメントを読み込めませんでした。",
+    "sendFail": "コメントを送信できませんでした。"
+  }
+}

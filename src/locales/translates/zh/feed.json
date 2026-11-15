@@ -1,0 +1,76 @@
+{
+  "shell": {
+    "nav": {
+      "home": "首页",
+      "create": "发布",
+      "personas": "身份",
+      "account": "账户"
+    },
+    "switchPersona": "切换身份",
+    "actingAs": "当前身份",
+    "unnamed": "未命名身份",
+    "managePersonas": "管理身份",
+    "more": "更多",
+    "darkMode": "深色模式",
+    "language": "语言",
+    "logout": "退出登录"
+  },
+  "feed": {
+    "title": "首页",
+    "modeLabel": "动态",
+    "mode": {
+      "SOCIAL": "社交",
+      "PROFESSIONAL": "职业"
+    },
+    "sort": {
+      "FOR_YOU": "推荐",
+      "CREATED_DESC": "最新"
+    },
+    "loadFail": "无法加载动态。",
+    "retry": "重试",
+    "showMore": "显示更多",
+    "end": "已经到底了",
+    "empty": {
+      "SOCIAL": {
+        "title": "这里还没有内容",
+        "description": "你关注的身份发布的帖子会显示在这里。写下第一篇帖子开始吧。"
+      },
+      "PROFESSIONAL": {
+        "title": "还没有职业动态",
+        "description": "已接受的人脉发布的帖子会显示在这里。"
+      }
+    }
+  },
+  "composer": {
+    "placeholder": "有什么新鲜事？",
+    "post": "发布",
+    "posting": "发布中…",
+    "addImages": "添加照片",
+    "removeImage": "移除照片",
+    "fail": "无法发布帖子。"
+  },
+  "post": {
+    "unknownAuthor": "未知身份",
+    "react": "回应",
+    "comment": "评论",
+    "save": "收藏帖子",
+    "unsave": "取消收藏",
+    "reactFail": "无法保存回应。",
+    "saveFail": "无法更新收藏。"
+  },
+  "reaction": {
+    "LIKE": "赞",
+    "LOVE": "喜欢",
+    "SUPPORT": "支持",
+    "FUNNY": "好笑",
+    "SURPRISE": "惊讶",
+    "SYMPATHIZE": "同情"
+  },
+  "comments": {
+    "label": "写评论",
+    "placeholder": "回复 {{name}}…",
+    "send": "回复",
+    "loadFail": "无法加载评论。",
+    "sendFail": "无法发送评论。"
+  }
+}

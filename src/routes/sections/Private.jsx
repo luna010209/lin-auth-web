@@ -10,6 +10,7 @@ import { paths } from '../paths';
 
 const HomePage = lazy(() => import('src/pages/home/Home'));
 const PersonaManagePage = lazy(() => import('src/pages/persona/Manage'));
+const PersonaStudioPage = lazy(() => import('src/pages/persona/Studio'));
 const ProfilePage = lazy(() => import('src/pages/profile/Profile'));
 
 /** Private paths: auth required */
@@ -29,6 +30,7 @@ export const privateRoutes = [
       { path: paths.main.home, element: <HomePage /> },
       { path: paths.profile.root, element: <ProfilePage /> },
       { path: paths.persona.manage, element: <PersonaManagePage /> },
+      { path: '/persona/:personaId/studio', element: <PersonaStudioPage /> },
     ],
   },
 ];

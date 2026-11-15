@@ -1,0 +1,158 @@
+import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
+import { enqueueSnackbar } from 'notistack';
+
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import InputBase from '@mui/material/InputBase';
+import Stack from '@mui/material/Stack';
+
+import { getApiErrorMessage } from '../../api/axios';
+import { createPersonaPost } from '../../api/services/personaResources';
+import { Iconify } from '../../components/iconify';
+import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
+import { useTranslate } from '../../locales';
+import { fileToApiByteArray } from '../../utils/fileBytes';
+
+// ----------------------------------------------------------------------
+
+const MAX_IMAGES = 10;
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+/** "What's new?" box at the top of the feed. The ref points at the text input. */
+export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted }, inputRef) {
+  const { t } = useTranslate('feed');
+  const fileInputRef = useRef(null);
+  const [text, setText] = useState('');
+  const [files, setFiles] = useState([]);
+  const [posting, setPosting] = useState(false);
+
+  const previews = useMemo(() => files.map((file) => URL.createObjectURL(file)), [files]);
+
+  useEffect(() => () => previews.forEach((url) => URL.revokeObjectURL(url)), [previews]);
+
+  const addFiles = (event) => {
+    const picked = Array.from(event.target.files ?? []).filter((f) => IMAGE_TYPES.includes(f.type));
+    event.target.value = '';
+    setFiles((current) => [...current, ...picked].slice(0, MAX_IMAGES));
+  };
+
+  const canPost = (text.trim() || files.length > 0) && !posting;
+
+  const submit = async () => {
+    if (!canPost) return;
+
+    try {
+      setPosting(true);
+      const images = await Promise.all(
+        files.map(async (file) => ({
+          contentType: file.type,
+          content: await fileToApiByteArray(file),
+        }))
+      );
+      await createPersonaPost(viewer.id, {
+        description: text.trim() || null,
+        images: images.length ? images : null,
+      });
+      setText('');
+      setFiles([]);
+      onPosted();
+    } catch (error) {
+      enqueueSnackbar(getApiErrorMessage(error, t('composer.fail')), { variant: 'error' });
+    } finally {
+      setPosting(false);
+    }
+  };
+
+  return (
+    <Box
+      sx={(theme) => ({
+        px: { xs: 2, sm: 3 },
+        py: 2,
+        display: 'flex',
+        gap: 1.5,
+        borderBottom: `1px solid ${theme.vars.palette.divider}`,
+      })}
+    >
+      <PersonaAvatar persona={viewer} size={40} />
+
+      <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+        <InputBase
+          inputRef={inputRef}
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) submit();
+          }}
+          placeholder={t('composer.placeholder')}
+          inputProps={{ 'aria-label': t('composer.placeholder') }}
+          multiline
+          fullWidth
+          sx={{ typography: 'body1', py: 1 }}
+        />
+
+        {previews.length > 0 && (
+          <Box sx={{ mt: 1, display: 'flex', gap: 1, overflowX: 'auto', pb: 0.5 }}>
+            {previews.map((url, index) => (
+              <Box key={url} sx={{ position: 'relative', flexShrink: 0 }}>
+                <Box
+                  component="img"
+                  src={url}
+                  alt=""
+                  sx={{ display: 'block', height: 120, borderRadius: 1.5, objectFit: 'cover' }}
+                />
+                <IconButton
+                  size="small"
+                  onClick={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                  aria-label={t('composer.removeImage')}
+                  sx={{
+                    position: 'absolute',
+                    top: 4,
+                    right: 4,
+                    color: 'common.white',
+                    bgcolor: 'rgba(0, 0, 0, 0.6)',
+                    '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.8)' },
+                  }}
+                >
+                  <Iconify icon="mingcute:close-line" width={16} />
+                </IconButton>
+              </Box>
+            ))}
+          </Box>
+        )}
+
+        <Stack direction="row" sx={{ mt: 0.5, ml: -1, alignItems: 'center' }}>
+          <input
+            ref={fileInputRef}
+            type="file"
+            hidden
+            multiple
+            accept={IMAGE_TYPES.join(',')}
+            onChange={addFiles}
+          />
+          <IconButton
+            onClick={() => fileInputRef.current?.click()}
+            disabled={files.length >= MAX_IMAGES || posting}
+            aria-label={t('composer.addImages')}
+            title={t('composer.addImages')}
+            sx={{ color: 'text.secondary' }}
+          >
+            <Iconify icon="solar:gallery-add-linear" width={22} />
+          </IconButton>
+
+          <Box sx={{ flexGrow: 1 }} />
+
+          <Button
+            variant="contained"
+            color="inherit"
+            onClick={submit}
+            disabled={!canPost}
+            sx={{ borderRadius: 999, px: 2.5 }}
+          >
+            {posting ? t('composer.posting') : t('composer.post')}
+          </Button>
+        </Stack>
+      </Box>
+    </Box>
+  );
+});

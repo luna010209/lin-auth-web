@@ -23,6 +23,8 @@ import { useTranslate } from '../../locales';
 import { formatDateTime } from '../../utils/formatTime';
 import { resolvePersonaAvatarUrl } from '../../utils/personaMedia';
 import { PersonaAvatarUpload } from './PersonaAvatarUpload';
+import { RouterLink } from '../../routes/components/RouterLink';
+import { paths } from '../../routes/paths';
 
 // ----------------------------------------------------------------------
 
@@ -134,7 +136,11 @@ export function PersonaEditPanel({ personaId, avatarCacheBust, onClose, onSaved 
       }}
     >
       <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
-        <Stack direction="row" alignItems="flex-start" justifyContent="space-between" spacing={1}>
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{ alignItems: 'flex-start', justifyContent: 'space-between' }}
+        >
           <Box sx={{ minWidth: 0 }}>
             <Typography variant="h6" noWrap>
               {loading ? l('detailTitle') : title}
@@ -146,9 +152,11 @@ export function PersonaEditPanel({ personaId, avatarCacheBust, onClose, onSaved 
               </Typography>
             )}
           </Box>
-          <IconButton size="small" onClick={onClose} aria-label={l('cancel')} disabled={saving}>
-            <Iconify icon="mingcute:close-line" />
-          </IconButton>
+          {onClose ? (
+            <IconButton size="small" onClick={onClose} aria-label={l('cancel')} disabled={saving}>
+              <Iconify icon="mingcute:close-line" />
+            </IconButton>
+          ) : null}
         </Stack>
 
         {loading ? (
@@ -181,10 +189,21 @@ export function PersonaEditPanel({ personaId, avatarCacheBust, onClose, onSaved 
               <Field.Text name="headline" label={l('headline')} />
               <Field.Text name="bio" label={l('bio')} multiline minRows={4} />
 
-              <Stack direction="row" spacing={1} justifyContent="flex-end">
-                <Button onClick={onClose} disabled={saving}>
-                  {l('cancel')}
+              <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+                <Button
+                  component={RouterLink}
+                  to={paths.persona.studio(personaId)}
+                  variant="soft"
+                  color="secondary"
+                  startIcon={<Iconify icon="solar:widget-4-bold" />}
+                >
+                  {t('studio.openStudio')}
                 </Button>
+                {onClose ? (
+                  <Button onClick={onClose} disabled={saving}>
+                    {l('cancel')}
+                  </Button>
+                ) : null}
                 <Button type="submit" variant="contained" disabled={saving}>
                   {saving ? l('saving') : l('save')}
                 </Button>

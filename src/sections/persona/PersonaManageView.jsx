@@ -28,6 +28,7 @@ import {
 } from '../../api/services/personaService';
 import { PersonaEditPanel } from './PersonaEditPanel';
 import { PersonaCardGrid } from './PersonaCardGrid';
+import { useActivePersona } from './context/ActivePersonaContext';
 import { useAuthContext } from '../../auth/hooks';
 import { useRouter } from '../../routes/hooks/useRouter';
 import { useSearchParams } from '../../routes/hooks/useSearchParams';
@@ -52,6 +53,7 @@ export function PersonaManageView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user } = useAuthContext();
+  const { syncPersonas } = useActivePersona();
   const { t } = useTranslate('persona');
   const l = useCallback((key) => t(`label.${key}`), [t]);
   const m = useCallback((key) => t(`message.${key}`), [t]);
@@ -93,6 +95,7 @@ export function PersonaManageView() {
       }
       const list = (await fetchPersonas()) ?? [];
       setRows(Array.isArray(list) ? list : []);
+      syncPersonas(list);
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, m('loadFail')), { variant: 'error' });
       if (!silent) {
@@ -103,7 +106,7 @@ export function PersonaManageView() {
         setLoading(false);
       }
     }
-  }, [m]);
+  }, [m, syncPersonas]);
 
   useEffect(() => {
     loadPersonas();

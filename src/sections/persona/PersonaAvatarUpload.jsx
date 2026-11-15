@@ -138,7 +138,7 @@ export function PersonaAvatarUpload({
             key={previewKey}
             alt={displayName || 'avatar'}
             src={hasPreview ? preview : undefined}
-            imgProps={{ referrerPolicy: 'no-referrer' }}
+            slotProps={{ img: { referrerPolicy: 'no-referrer' } }}
             sx={{ width: 1, height: 1, typography: 'h3' }}
           >
             {initial}

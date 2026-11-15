@@ -1,0 +1,206 @@
+import Box from '@mui/material/Box';
+import GlobalStyles from '@mui/material/GlobalStyles';
+import IconButton from '@mui/material/IconButton';
+import Tooltip from '@mui/material/Tooltip';
+
+import { Iconify } from '../../components/iconify';
+import { Logo } from '../../components/logo/Logo';
+import { useTranslate } from '../../locales';
+import { RouterLink } from '../../routes/components/RouterLink';
+import { usePathname } from '../../routes/hooks/usePathname';
+import { paths } from '../../routes/paths';
+import { ActivePersonaProvider } from '../../sections/persona/context/ActivePersonaContext';
+import { PageHeaderProvider } from '../page';
+import { MoreMenu } from './MoreMenu';
+import { PersonaSwitcher } from './PersonaSwitcher';
+
+// ----------------------------------------------------------------------
+
+const RAIL_WIDTH = 76;
+const BAR_HEIGHT = 60;
+
+const NAV_ITEMS = [
+  {
+    key: 'home',
+    href: paths.main.home,
+    icon: 'solar:home-angle-linear',
+    activeIcon: 'solar:home-angle-bold',
+    match: (pathname) => pathname === paths.main.home,
+  },
+  {
+    key: 'create',
+    href: `${paths.main.home}?compose=1`,
+    icon: 'solar:add-square-linear',
+    activeIcon: 'solar:add-square-linear',
+    match: () => false,
+  },
+  {
+    key: 'personas',
+    href: paths.persona.manage,
+    icon: 'solar:users-group-rounded-linear',
+    activeIcon: 'solar:users-group-rounded-bold',
+    match: (pathname) => pathname.startsWith(paths.persona.manage),
+  },
+  {
+    key: 'account',
+    href: paths.profile.root,
+    icon: 'solar:user-circle-linear',
+    activeIcon: 'solar:user-circle-bold',
+    match: (pathname) => pathname.startsWith(paths.profile.root),
+  },
+];
+
+// Pages built on PageLayout still read the dashboard content spacing variables.
+const bodyVars = (theme) => ({
+  body: {
+    '--layout-dashboard-content-pt': theme.spacing(3),
+    '--layout-dashboard-content-pb': theme.spacing(8),
+    '--layout-dashboard-content-px': theme.spacing(3),
+  },
+});
+
+function NavButton({ item, active, label, tooltipPlacement }) {
+  return (
+    <Tooltip title={label} placement={tooltipPlacement}>
+      <IconButton
+        component={RouterLink}
+        href={item.href}
+        aria-label={label}
+        aria-current={active ? 'page' : undefined}
+        sx={{
+          width: 48,
+          height: 48,
+          borderRadius: 1.5,
+          color: active ? 'text.primary' : 'text.disabled',
+          '&:hover': { color: 'text.primary' },
+        }}
+      >
+        <Iconify icon={active ? item.activeIcon : item.icon} width={28} />
+      </IconButton>
+    </Tooltip>
+  );
+}
+
+/** App shell for signed-in pages: icon rail on desktop, top + bottom bars on mobile. */
+export function SocialLayout({ children }) {
+  const pathname = usePathname();
+  const { t } = useTranslate('feed');
+
+  const navButtons = (tooltipPlacement) =>
+    NAV_ITEMS.map((item) => (
+      <NavButton
+        key={item.key}
+        item={item}
+        active={item.match(pathname)}
+        label={t(`shell.nav.${item.key}`)}
+        tooltipPlacement={tooltipPlacement}
+      />
+    ));
+
+  return (
+    <PageHeaderProvider>
+      <ActivePersonaProvider>
+        <GlobalStyles styles={bodyVars} />
+
+        <Box sx={{ minHeight: '100dvh', bgcolor: 'background.default' }}>
+          {/* Desktop rail */}
+          <Box
+            component="nav"
+            sx={(theme) => ({
+              display: { xs: 'none', md: 'flex' },
+              position: 'fixed',
+              inset: '0 auto 0 0',
+              width: RAIL_WIDTH,
+              py: 2,
+              flexDirection: 'column',
+              alignItems: 'center',
+              zIndex: theme.zIndex.appBar,
+              bgcolor: 'background.default',
+              borderRight: `1px solid ${theme.vars.palette.divider}`,
+            })}
+          >
+            <Logo href={paths.main.home} />
+
+            <Box
+              sx={{
+                flex: '1 1 auto',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 1,
+              }}
+            >
+              {navButtons('right')}
+            </Box>
+
+            <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
+              <PersonaSwitcher />
+              <MoreMenu />
+            </Box>
+          </Box>
+
+          {/* Mobile top bar */}
+          <Box
+            component="header"
+            sx={(theme) => ({
+              display: { xs: 'flex', md: 'none' },
+              position: 'sticky',
+              top: 0,
+              height: BAR_HEIGHT,
+              px: 2,
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              zIndex: theme.zIndex.appBar,
+              bgcolor: 'background.default',
+              borderBottom: `1px solid ${theme.vars.palette.divider}`,
+            })}
+          >
+            <PersonaSwitcher
+              size={30}
+              anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+            />
+            <Logo href={paths.main.home} sx={{ width: 32, height: 32 }} />
+            <MoreMenu
+              anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+              sx={{ width: 40, height: 40, mr: -1 }}
+            />
+          </Box>
+
+          <Box
+            component="main"
+            sx={{
+              pl: { md: `${RAIL_WIDTH}px` },
+              pb: { xs: `calc(${BAR_HEIGHT}px + env(safe-area-inset-bottom))`, md: 0 },
+              minHeight: { md: '100dvh' },
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            {children}
+          </Box>
+
+          {/* Mobile bottom bar */}
+          <Box
+            component="nav"
+            sx={(theme) => ({
+              display: { xs: 'flex', md: 'none' },
+              position: 'fixed',
+              inset: 'auto 0 0 0',
+              height: `calc(${BAR_HEIGHT}px + env(safe-area-inset-bottom))`,
+              pb: 'env(safe-area-inset-bottom)',
+              alignItems: 'center',
+              justifyContent: 'space-around',
+              zIndex: theme.zIndex.appBar,
+              bgcolor: 'background.default',
+              borderTop: `1px solid ${theme.vars.palette.divider}`,
+            })}
+          >
+            {navButtons('top')}
+          </Box>
+        </Box>
+      </ActivePersonaProvider>
+    </PageHeaderProvider>
+  );
+}

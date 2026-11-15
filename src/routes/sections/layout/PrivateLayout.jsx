@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 
-import { AuthLayout } from '../../../layouts/AuthLayout';
+import { SocialLayout } from '../../../layouts/social/SocialLayout';
 import { LoadingScreen } from '../../../components/loadingScreen/LoadingScreen';
 
 // ----------------------------------------------------------------------
@@ -9,10 +9,10 @@ import { LoadingScreen } from '../../../components/loadingScreen/LoadingScreen';
 /** Private shell: auth-required pages only */
 export default function PrivateLayout() {
   return (
-    <AuthLayout>
+    <SocialLayout>
       <Suspense fallback={<LoadingScreen />}>
         <Outlet />
       </Suspense>
-    </AuthLayout>
+    </SocialLayout>
   );
 }

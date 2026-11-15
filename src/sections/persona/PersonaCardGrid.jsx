@@ -19,7 +19,7 @@ function PersonaCardSkeleton() {
   return (
     <Card sx={{ height: 1 }}>
       <CardContent sx={{ p: 2.5 }}>
-        <Stack spacing={2} alignItems="center">
+        <Stack spacing={2} sx={{ alignItems: 'center' }}>
           <Skeleton variant="circular" width={88} height={88} />
           <Skeleton width="70%" height={28} />
           <Skeleton width="90%" height={20} />
@@ -80,7 +80,7 @@ function PersonaCard({ persona, labels, onOpen, onDelete, deleteDisabled, avatar
 
       <CardActionArea onClick={() => onOpen(persona.id)} sx={{ height: 1, borderRadius: 1 }}>
         <CardContent sx={{ p: 2.5, pt: 3 }}>
-          <Stack spacing={2} alignItems="center" textAlign="center">
+          <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center' }}>
             <Avatar
               src={avatarUrl || undefined}
               alt={name}

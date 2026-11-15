@@ -606,7 +606,7 @@ export function ProfileLocationField({ name = 'currentLocation' }) {
                       >
                         <ListItemText
                           primary={item.description}
-                          primaryTypographyProps={{ variant: 'body2' }}
+                          slotProps={{ primary: { variant: 'body2' } }}
                         />
                       </ListItemButton>
                     ))}

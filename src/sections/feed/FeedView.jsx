@@ -1,0 +1,330 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import ButtonBase from '@mui/material/ButtonBase';
+import CircularProgress from '@mui/material/CircularProgress';
+import Skeleton from '@mui/material/Skeleton';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+
+import { getApiErrorMessage } from '../../api/axios';
+import { listPersonaFeed } from '../../api/services/personaResources';
+import { PageDocumentTitle } from '../../components/documentTitle/PageDocumentTitle';
+import { useTranslate } from '../../locales';
+import { useRouter } from '../../routes/hooks/useRouter';
+import { useSearchParams } from '../../routes/hooks/useSearchParams';
+import { paths } from '../../routes/paths';
+import { FEED_MODE_KEY } from '../../storage/keys';
+import { useActivePersona } from '../persona/context/ActivePersonaContext';
+import { FEED_MODES, FEED_SORTS } from './feedUtils';
+import { PostCard } from './PostCard';
+import { PostComposer } from './PostComposer';
+
+// ----------------------------------------------------------------------
+
+const PAGE_SIZE = 15;
+
+function readStoredMode() {
+  try {
+    const stored = localStorage.getItem(FEED_MODE_KEY);
+    return FEED_MODES.includes(stored) ? stored : FEED_MODES[0];
+  } catch {
+    return FEED_MODES[0];
+  }
+}
+
+function PostSkeleton() {
+  return (
+    <Box
+      sx={(theme) => ({
+        px: { xs: 2, sm: 3 },
+        py: 2,
+        display: 'flex',
+        gap: 1.5,
+        borderBottom: `1px solid ${theme.vars.palette.divider}`,
+      })}
+    >
+      <Skeleton variant="circular" width={40} height={40} sx={{ flexShrink: 0 }} />
+      <Box sx={{ flexGrow: 1 }}>
+        <Skeleton width="35%" height={20} />
+        <Skeleton width="95%" height={18} />
+        <Skeleton width="70%" height={18} />
+      </Box>
+    </Box>
+  );
+}
+
+export function FeedView() {
+  const { t } = useTranslate('feed');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { personas, activePersona, loading: personaLoading } = useActivePersona();
+
+  const [mode, setMode] = useState(readStoredMode);
+  const [sort, setSort] = useState(FEED_SORTS[0]);
+  const [feed, setFeed] = useState({ items: [], nextCursor: null, hasNext: false });
+  const [status, setStatus] = useState('loading'); // loading | ready | error
+  const [errorMessage, setErrorMessage] = useState('');
+  const [loadingMore, setLoadingMore] = useState(false);
+
+  const composerRef = useRef(null);
+  const sentinelRef = useRef(null);
+  const requestRef = useRef(0);
+
+  const viewerId = activePersona?.id ?? null;
+
+  const loadFirstPage = useCallback(async () => {
+    if (viewerId == null) return;
+    const requestId = ++requestRef.current;
+    setStatus('loading');
+
+    try {
+      const page = await listPersonaFeed(viewerId, { mode, sort, limit: PAGE_SIZE });
+      if (requestId !== requestRef.current) return;
+      setFeed({
+        items: page?.items ?? [],
+        nextCursor: page?.nextCursor ?? null,
+        hasNext: Boolean(page?.hasNext),
+      });
+      setStatus('ready');
+    } catch (error) {
+      if (requestId !== requestRef.current) return;
+      setErrorMessage(getApiErrorMessage(error, t('feed.loadFail')));
+      setStatus('error');
+    }
+  }, [mode, sort, t, viewerId]);
+
+  useEffect(() => {
+    loadFirstPage();
+  }, [loadFirstPage]);
+
+  const loadMore = useCallback(async () => {
+    if (viewerId == null || loadingMore || !feed.hasNext || !feed.nextCursor) return;
+    const requestId = requestRef.current;
+    setLoadingMore(true);
+
+    try {
+      const page = await listPersonaFeed(viewerId, {
+        mode,
+        sort,
+        limit: PAGE_SIZE,
+        cursor: feed.nextCursor,
+      });
+      if (requestId !== requestRef.current) return;
+      setFeed((current) => {
+        const seen = new Set(current.items.map((item) => item.id));
+        return {
+          items: [...current.items, ...(page?.items ?? []).filter((item) => !seen.has(item.id))],
+          nextCursor: page?.nextCursor ?? null,
+          hasNext: Boolean(page?.hasNext),
+        };
+      });
+    } catch {
+      // Stop auto-loading; the "Show more" button stays for a manual retry.
+      setFeed((current) => ({ ...current, hasNext: false }));
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [feed.hasNext, feed.nextCursor, loadingMore, mode, sort, viewerId]);
+
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || status !== 'ready' || !feed.hasNext) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) loadMore();
+      },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [feed.hasNext, loadMore, status]);
+
+  // The rail's "Create" button lands here with ?compose=1.
+  const wantsCompose = searchParams?.get('compose') === '1';
+  useEffect(() => {
+    if (!wantsCompose || viewerId == null) return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    composerRef.current?.focus();
+    router.replace(paths.main.home);
+  }, [router, viewerId, wantsCompose]);
+
+  const changeMode = (next) => {
+    setMode(next);
+    try {
+      localStorage.setItem(FEED_MODE_KEY, next);
+    } catch {
+      // not persisted
+    }
+  };
+
+  const patchPost = useCallback((postId, patch) => {
+    setFeed((current) => ({
+      ...current,
+      items: current.items.map((item) => (item.id === postId ? { ...item, ...patch } : item)),
+    }));
+  }, []);
+
+  const ownPersonaById = useMemo(
+    () => new Map(personas.map((persona) => [persona.id, persona])),
+    [personas]
+  );
+
+  const resolveAuthor = (post) => {
+    const own = ownPersonaById.get(post.personaId);
+    return {
+      displayName: post.personaName ?? own?.displayName ?? null,
+      headline: post.personaHeadline ?? own?.headline ?? null,
+      avatarUrl: post.personaAvatarUrl ?? own?.avatarUrl ?? null,
+      avatarKey: own?.avatarKey ?? null,
+    };
+  };
+
+  const renderBody = () => {
+    if (status === 'loading' || personaLoading) {
+      return Array.from({ length: 5 }, (_, index) => <PostSkeleton key={index} />);
+    }
+
+    if (status === 'error') {
+      return (
+        <Stack spacing={2} sx={{ py: 8, px: 3, alignItems: 'center', textAlign: 'center' }}>
+          <Typography variant="body2" color="text.secondary">
+            {errorMessage}
+          </Typography>
+          <Button variant="outlined" color="inherit" onClick={loadFirstPage}>
+            {t('feed.retry')}
+          </Button>
+        </Stack>
+      );
+    }
+
+    if (feed.items.length === 0) {
+      return (
+        <Stack spacing={1} sx={{ py: 10, px: 3, alignItems: 'center', textAlign: 'center' }}>
+          <Typography variant="h6">{t(`feed.empty.${mode}.title`)}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 360 }}>
+            {t(`feed.empty.${mode}.description`)}
+          </Typography>
+        </Stack>
+      );
+    }
+
+    return (
+      <>
+        {feed.items.map((post) => (
+          <PostCard
+            key={post.id}
+            post={post}
+            author={resolveAuthor(post)}
+            viewer={activePersona}
+            onPatch={patchPost}
+          />
+        ))}
+
+        <Box ref={sentinelRef} sx={{ py: 3, display: 'flex', justifyContent: 'center' }}>
+          {loadingMore && <CircularProgress size={22} color="inherit" />}
+          {!loadingMore && !feed.hasNext && feed.nextCursor && (
+            <Button color="inherit" onClick={() => setFeed((c) => ({ ...c, hasNext: true }))}>
+              {t('feed.showMore')}
+            </Button>
+          )}
+          {!loadingMore && !feed.nextCursor && (
+            <Typography variant="caption" color="text.disabled">
+              {t('feed.end')}
+            </Typography>
+          )}
+        </Box>
+      </>
+    );
+  };
+
+  return (
+    <>
+      <PageDocumentTitle title={t('feed.title')} />
+
+      <Box
+        sx={(theme) => ({
+          width: 1,
+          maxWidth: 640,
+          mx: 'auto',
+          flex: '1 1 auto',
+          borderInline: { sm: `1px solid ${theme.vars.palette.divider}` },
+        })}
+      >
+        <Box
+          sx={(theme) => ({
+            position: 'sticky',
+            top: { xs: 60, md: 0 },
+            zIndex: theme.zIndex.appBar - 1,
+            px: { xs: 2, sm: 3 },
+            py: 1.5,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            bgcolor: 'background.default',
+            borderBottom: `1px solid ${theme.vars.palette.divider}`,
+          })}
+        >
+          <Box
+            role="tablist"
+            aria-label={t('feed.modeLabel')}
+            sx={{ p: 0.5, display: 'flex', borderRadius: 999, bgcolor: 'background.neutral' }}
+          >
+            {FEED_MODES.map((value) => {
+              const selected = value === mode;
+              return (
+                <ButtonBase
+                  key={value}
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => changeMode(value)}
+                  sx={{
+                    px: 2,
+                    height: 32,
+                    borderRadius: 999,
+                    typography: 'subtitle2',
+                    color: selected ? 'text.primary' : 'text.secondary',
+                    bgcolor: selected ? 'background.paper' : 'transparent',
+                    boxShadow: selected ? 1 : 0,
+                  }}
+                >
+                  {t(`feed.mode.${value}`)}
+                </ButtonBase>
+              );
+            })}
+          </Box>
+
+          <Box sx={{ flexGrow: 1 }} />
+
+          <Stack direction="row" spacing={0.5}>
+            {FEED_SORTS.map((value) => (
+              <ButtonBase
+                key={value}
+                aria-pressed={value === sort}
+                onClick={() => setSort(value)}
+                sx={{
+                  px: 1,
+                  height: 32,
+                  borderRadius: 1,
+                  typography: 'body2',
+                  fontWeight: value === sort ? 600 : 400,
+                  color: value === sort ? 'text.primary' : 'text.disabled',
+                }}
+              >
+                {t(`feed.sort.${value}`)}
+              </ButtonBase>
+            ))}
+          </Stack>
+        </Box>
+
+        {activePersona && (
+          <PostComposer ref={composerRef} viewer={activePersona} onPosted={loadFirstPage} />
+        )}
+
+        {renderBody()}
+      </Box>
+    </>
+  );
+}

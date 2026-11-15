@@ -17,7 +17,7 @@ export const CONFIG = {
   auth: {
     method: 'jwt',
     skip: false,
-    redirectPath: paths.persona.manage,
+    redirectPath: paths.main.home,
   },
   googleMaps: {
     apiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY ?? '',

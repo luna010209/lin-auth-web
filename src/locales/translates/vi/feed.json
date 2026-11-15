@@ -1,0 +1,76 @@
+{
+  "shell": {
+    "nav": {
+      "home": "Trang chủ",
+      "create": "Tạo bài viết",
+      "personas": "Persona",
+      "account": "Tài khoản"
+    },
+    "switchPersona": "Đổi persona",
+    "actingAs": "Đang dùng",
+    "unnamed": "Persona chưa đặt tên",
+    "managePersonas": "Quản lý persona",
+    "more": "Thêm",
+    "darkMode": "Chế độ tối",
+    "language": "Ngôn ngữ",
+    "logout": "Đăng xuất"
+  },
+  "feed": {
+    "title": "Trang chủ",
+    "modeLabel": "Bảng tin",
+    "mode": {
+      "SOCIAL": "Xã hội",
+      "PROFESSIONAL": "Công việc"
+    },
+    "sort": {
+      "FOR_YOU": "Dành cho bạn",
+      "CREATED_DESC": "Mới nhất"
+    },
+    "loadFail": "Không tải được bảng tin.",
+    "retry": "Thử lại",
+    "showMore": "Xem thêm",
+    "end": "Bạn đã xem hết",
+    "empty": {
+      "SOCIAL": {
+        "title": "Chưa có gì ở đây",
+        "description": "Bài viết từ các persona bạn theo dõi sẽ hiện ở đây. Hãy viết bài đầu tiên để bắt đầu."
+      },
+      "PROFESSIONAL": {
+        "title": "Chưa có bài viết công việc",
+        "description": "Bài viết từ các kết nối đã chấp nhận sẽ hiện ở đây."
+      }
+    }
+  },
+  "composer": {
+    "placeholder": "Có gì mới?",
+    "post": "Đăng",
+    "posting": "Đang đăng…",
+    "addImages": "Thêm ảnh",
+    "removeImage": "Xoá ảnh",
+    "fail": "Không đăng được bài viết."
+  },
+  "post": {
+    "unknownAuthor": "Persona không xác định",
+    "react": "Bày tỏ cảm xúc",
+    "comment": "Bình luận",
+    "save": "Lưu bài viết",
+    "unsave": "Bỏ lưu",
+    "reactFail": "Không lưu được cảm xúc.",
+    "saveFail": "Không cập nhật được bài đã lưu."
+  },
+  "reaction": {
+    "LIKE": "Thích",
+    "LOVE": "Yêu thích",
+    "SUPPORT": "Ủng hộ",
+    "FUNNY": "Haha",
+    "SURPRISE": "Ngạc nhiên",
+    "SYMPATHIZE": "Đồng cảm"
+  },
+  "comments": {
+    "label": "Viết bình luận",
+    "placeholder": "Trả lời {{name}}…",
+    "send": "Trả lời",
+    "loadFail": "Không tải được bình luận.",
+    "sendFail": "Không gửi được bình luận."
+  }
+}

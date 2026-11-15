@@ -12,3 +12,8 @@ export const AUTH_USER_KEY = 'user';
 export const I18N_LANG_KEY = 'i18nextLng';
 export const THEME_MODE_KEY = 'theme-mode';
 export const APP_SETTINGS_KEY = 'app-settings';
+
+/** Persona the user is currently acting as (suffixed with the user id). */
+export const ACTIVE_PERSONA_KEY = `${STORAGE_PREFIX}:active-persona`;
+/** Last Home feed mode (SOCIAL | PROFESSIONAL). */
+export const FEED_MODE_KEY = `${STORAGE_PREFIX}:feed-mode`;

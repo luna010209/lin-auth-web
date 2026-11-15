@@ -1,0 +1,114 @@
+import { useCallback, useEffect, useState } from 'react';
+import { enqueueSnackbar } from 'notistack';
+
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
+import InputBase from '@mui/material/InputBase';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+
+import { getApiErrorMessage } from '../../api/axios';
+import { createPostComment, listPostComments } from '../../api/services/personaResources';
+import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
+import { useTranslate } from '../../locales';
+import { shortTimeAgo } from './feedUtils';
+
+// ----------------------------------------------------------------------
+
+const PAGE_SIZE = 20;
+
+export function PostComments({ post, viewer, onCommentAdded }) {
+  const { t } = useTranslate('feed');
+  const [comments, setComments] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [body, setBody] = useState('');
+  const [sending, setSending] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const page = await listPostComments(viewer.id, post.id, { limit: PAGE_SIZE });
+      setComments(page?.items ?? []);
+    } catch (error) {
+      enqueueSnackbar(getApiErrorMessage(error, t('comments.loadFail')), { variant: 'error' });
+    } finally {
+      setLoading(false);
+    }
+  }, [post.id, t, viewer.id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    const text = body.trim();
+    if (!text || sending) return;
+
+    try {
+      setSending(true);
+      await createPostComment(viewer.id, post.id, { body: text });
+      setBody('');
+      onCommentAdded();
+      await load();
+    } catch (error) {
+      enqueueSnackbar(getApiErrorMessage(error, t('comments.sendFail')), { variant: 'error' });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <Box sx={{ mt: 1.5 }}>
+      <Stack
+        component="form"
+        direction="row"
+        spacing={1.5}
+        onSubmit={submit}
+        sx={{ alignItems: 'center' }}
+      >
+        <PersonaAvatar persona={viewer} size={28} />
+        <InputBase
+          value={body}
+          onChange={(event) => setBody(event.target.value)}
+          placeholder={t('comments.placeholder', { name: post.personaName || '' }).trim()}
+          inputProps={{ 'aria-label': t('comments.label'), maxLength: 2000 }}
+          sx={{ flexGrow: 1, typography: 'body2' }}
+        />
+        <Button type="submit" size="small" disabled={!body.trim() || sending}>
+          {t('comments.send')}
+        </Button>
+      </Stack>
+
+      {loading ? (
+        <Box sx={{ py: 2, display: 'flex', justifyContent: 'center' }}>
+          <CircularProgress size={20} />
+        </Box>
+      ) : (
+        <Stack spacing={1.5} sx={{ mt: comments.length ? 2 : 0 }}>
+          {comments.map((comment) => (
+            <Stack key={comment.id} direction="row" spacing={1.5}>
+              <PersonaAvatar persona={{ displayName: comment.personaName }} size={28} />
+              <Box sx={{ minWidth: 0 }}>
+                <Typography variant="subtitle2" component="span">
+                  {comment.personaName || t('post.unknownAuthor')}
+                </Typography>
+                <Typography variant="caption" color="text.disabled" sx={{ ml: 1 }}>
+                  {shortTimeAgo(comment.createdAt)}
+                </Typography>
+                <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                  {comment.body}
+                </Typography>
+                {comment.visibilityNotice && (
+                  <Typography variant="caption" color="warning.main">
+                    {comment.visibilityNotice}
+                  </Typography>
+                )}
+              </Box>
+            </Stack>
+          ))}
+        </Stack>
+      )}
+    </Box>
+  );
+}
