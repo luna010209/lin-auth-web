@@ -10,6 +10,8 @@ import { inputBaseClasses } from '@mui/material/InputBase';
 
 
 import { countries } from '../../../assets/data/countries';
+import { getPhoneCountryCodeForLang } from '../../../locales/phoneDefaultCountry';
+import i18next from 'i18next';
 import { CountryListPopover } from './ListPopover';
 import { Iconify } from '../../iconify';
 import { omitBlockedDomProps, splitTextFieldProps } from '../sanitizeFieldProps';
@@ -37,7 +39,8 @@ export const PhoneInput = forwardRef((props, ref) => {
   const safeRest = omitBlockedDomProps(rest);
 
   const [searchCountry, setSearchCountry] = useState('');
-  const selectedCountry = inputCountryCode || 'KR';
+  const selectedCountry =
+    inputCountryCode || getPhoneCountryCodeForLang(i18next.resolvedLanguage || i18next.language);
 
   const handleClickCountry = (inputValue) => {
     onChange('');

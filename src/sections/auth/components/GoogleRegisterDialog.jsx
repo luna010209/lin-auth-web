@@ -18,6 +18,7 @@ import { Form } from '../../../components/hookForm/FormProvider';
 import { Field } from '../../../components/hookForm/Fields';
 import { Iconify } from '../../../components/iconify';
 import { useTranslate } from '../../../locales';
+import { getPhoneCountryCodeForLang } from '../../../locales/phoneDefaultCountry';
 import { createGoogleRegisterSchema } from '../schema/googleRegister';
 
 function defaultUsernameFromEmail(email) {
@@ -35,11 +36,14 @@ export function GoogleRegisterDialog({
   onSubmit,
   submitting,
 }) {
-  const { t } = useTranslate('auth');
+  const { t, i18n, currentLang } = useTranslate('auth');
   const c = useCallback((key) => t(`condition.${key}`), [t]);
   const l = useCallback((key) => t(`label.${key}`), [t]);
   const showPassword = useBoolean();
-  const [selectedCountry, setSelectedCountry] = useState(() => t('country'));
+  const resolvePhoneCountry = () =>
+    currentLang?.countryCode ?? getPhoneCountryCodeForLang(i18n.resolvedLanguage);
+
+  const [selectedCountry, setSelectedCountry] = useState(resolvePhoneCountry);
 
   const schema = useMemo(() => createGoogleRegisterSchema(c), [c]);
 
@@ -59,7 +63,7 @@ export function GoogleRegisterDialog({
   useEffect(() => {
     if (!open) return;
 
-    setSelectedCountry(t('country'));
+    setSelectedCountry(resolvePhoneCountry());
     reset({
       username: defaultUsernameFromEmail(email),
       displayName: displayName ?? '',
@@ -67,7 +71,7 @@ export function GoogleRegisterDialog({
       cfPassword: '',
       phone: '',
     });
-  }, [open, email, displayName, reset, t]);
+  }, [open, email, displayName, reset, currentLang?.countryCode, i18n.resolvedLanguage]);
 
   const handleFormSubmit = handleSubmit(onSubmit);
 

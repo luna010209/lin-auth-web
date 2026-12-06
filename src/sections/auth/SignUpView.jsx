@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useBoolean } from 'minimal-shared/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -20,13 +20,14 @@ import { sendVerificationCode, signUp, verifyEmailCode } from '../../api/service
 import { Iconify } from '../../components/iconify';
 import { FormHead } from './components/FormHead';
 import { useTranslate } from '../../locales';
+import { getPhoneCountryCodeForLang } from '../../locales/phoneDefaultCountry';
 import { createSignUpSchema } from './schema/signUp';
 import { paths } from '../../routes/paths';
 
 // ----------------------------------------------------------------------
 
 export function SignUpView() {
-  const { t } = useTranslate('auth');
+  const { t, i18n, currentLang } = useTranslate('auth');
   const c = useCallback(
     (key) => t(`condition.${key}`), [t]
   );
@@ -46,7 +47,10 @@ export function SignUpView() {
   const [emailSent, setEmailSent] = useState(false);
   const [emailVerified, setEmailVerified] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState(t('country'));
+  const defaultPhoneCountry =
+    currentLang?.countryCode ?? getPhoneCountryCodeForLang(i18n.resolvedLanguage);
+
+  const [selectedCountry, setSelectedCountry] = useState(defaultPhoneCountry);
 
   const methods = useForm({
     resolver: zodResolver(SignUpSchema),
@@ -62,8 +66,18 @@ export function SignUpView() {
 
   const {
     handleSubmit,
+    getValues,
     formState: { isSubmitting },
   } = methods;
+
+  useEffect(() => {
+    const phone = getValues('phone');
+    if (!phone?.trim()) {
+      setSelectedCountry(
+        currentLang?.countryCode ?? getPhoneCountryCodeForLang(i18n.resolvedLanguage)
+      );
+    }
+  }, [currentLang?.countryCode, getValues, i18n.resolvedLanguage]);
 
   const handleSendVerifyCode = async () => {
     const isValid = await methods.trigger('email');
