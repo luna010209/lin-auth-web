@@ -47,7 +47,8 @@
     "posting": "Posting…",
     "addImages": "Add photos",
     "removeImage": "Remove photo",
-    "fail": "Couldn't publish your post."
+    "fail": "Couldn't publish your post.",
+    "success": "Post published."
   },
   "post": {
     "unknownAuthor": "Unknown persona",

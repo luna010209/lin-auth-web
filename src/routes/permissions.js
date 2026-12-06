@@ -26,6 +26,7 @@ export const ROUTE_PERMISSIONS = [
   { path: paths.main.home, access: ACCESS.AUTH },
   { path: paths.profile.root, access: ACCESS.AUTH },
   { path: paths.persona.manage, access: ACCESS.AUTH },
+  { path: paths.persona.studioRoute, access: ACCESS.AUTH },
   { path: paths.admin.dashboard, access: ACCESS.ADMIN },
 ];
 
@@ -100,7 +101,8 @@ export function createPermissionLoader() {
     const rawRoles = getUserRole() || [];
     const userRoles = normalizeRoles(rawRoles);
 
-    if (!userInfo) throw redirect(paths.auth.login);
+    // Session may still be hydrating; token + AuthGuard are enough for AUTH routes.
+    if (!userInfo && !getAccessToken()) throw redirect(paths.auth.login);
 
     if (access.type === "AUTH") return null;
 

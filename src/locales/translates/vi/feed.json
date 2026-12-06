@@ -47,7 +47,8 @@
     "posting": "Đang đăng…",
     "addImages": "Thêm ảnh",
     "removeImage": "Xoá ảnh",
-    "fail": "Không đăng được bài viết."
+    "fail": "Không đăng được bài viết.",
+    "success": "Đã đăng bài."
   },
   "post": {
     "unknownAuthor": "Persona không xác định",

@@ -47,7 +47,8 @@
     "posting": "发布中…",
     "addImages": "添加照片",
     "removeImage": "移除照片",
-    "fail": "无法发布帖子。"
+    "fail": "无法发布帖子。",
+    "success": "帖子已发布。"
   },
   "post": {
     "unknownAuthor": "未知身份",

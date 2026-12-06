@@ -75,8 +75,42 @@ export const setPersonaProduct = async (personaId, product) =>
 export const listPersonaPosts = async (personaId, params = {}) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/post`, { params }));
 
+/** Build POST /persona/{id}/post body (title, description, optional image files). */
+export async function buildPersonaPostCreateBody({ title, description, imageFiles = [] } = {}) {
+  const body = {};
+  const trimmedTitle = typeof title === 'string' ? title.trim() : '';
+  const trimmedDescription = typeof description === 'string' ? description.trim() : '';
+
+  if (trimmedTitle) body.title = trimmedTitle;
+  if (trimmedDescription) body.description = trimmedDescription;
+
+  const files = Array.isArray(imageFiles) ? imageFiles.filter((f) => f instanceof File) : [];
+  if (files.length > 0) {
+    body.images = await Promise.all(
+      files.map(async (file) => {
+        const content = await fileToApiByteArray(file);
+        if (!content) {
+          throw new Error('Image file is empty or invalid');
+        }
+        return {
+          contentType: file.type || 'image/jpeg',
+          content,
+        };
+      })
+    );
+  }
+
+  return body;
+}
+
 export const createPersonaPost = async (personaId, body) =>
   unwrapApiData(await authPrivateApi.post(`/persona/${personaId}/post`, body));
+
+/** Create post from text fields and optional local image files. */
+export const createPersonaPostWithMedia = async (personaId, fields, imageFiles) => {
+  const body = await buildPersonaPostCreateBody({ ...fields, imageFiles });
+  return createPersonaPost(personaId, body);
+};
 
 export const updatePersonaPost = async (personaId, postId, body) => {
   await authPrivateApi.put(`/persona/${personaId}/post/${postId}`, body);

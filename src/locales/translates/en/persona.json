@@ -180,6 +180,8 @@
       "empty": "No posts here yet.",
       "title": "Title",
       "titleRequired": "Title is required.",
+      "contentRequired": "Add a title or description.",
+      "published": "Post published.",
       "untitled": "Untitled",
       "saved": "Saved",
       "save": "Save post",

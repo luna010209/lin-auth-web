@@ -20,7 +20,7 @@ import { Iconify } from '../../../../components/iconify';
 import { EmptyContent } from '../../../../components/emptyContent/EmptyContent';
 import { getApiErrorMessage } from '../../../../api/axios';
 import {
-  createPersonaPost,
+  createPersonaPostWithMedia,
   createPostComment,
   listPersonaFeed,
   listPersonaPosts,
@@ -171,12 +171,16 @@ export function PersonaStudioPostsSection({ personaId }) {
   }, [load]);
 
   const handleCreate = async () => {
-    if (!title.trim()) {
-      enqueueSnackbar(s('posts.titleRequired'), { variant: 'warning' });
+    if (!title.trim() && !description.trim()) {
+      enqueueSnackbar(s('posts.contentRequired'), { variant: 'warning' });
       return;
     }
     try {
-      await createPersonaPost(personaId, { title: title.trim(), description: description.trim() || null });
+      await createPersonaPostWithMedia(personaId, {
+        title: title.trim() || undefined,
+        description: description.trim() || undefined,
+      });
+      enqueueSnackbar(s('posts.published'), { variant: 'success' });
       setComposerOpen(false);
       setTitle('');
       setDescription('');

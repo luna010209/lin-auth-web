@@ -47,7 +47,8 @@
     "posting": "投稿中…",
     "addImages": "写真を追加",
     "removeImage": "写真を削除",
-    "fail": "投稿できませんでした。"
+    "fail": "投稿できませんでした。",
+    "success": "投稿しました。"
   },
   "post": {
     "unknownAuthor": "不明なペルソナ",

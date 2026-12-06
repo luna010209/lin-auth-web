@@ -4,6 +4,7 @@ import { Navigate } from 'react-router-dom';
 import { fetchPersonas } from '../../api/services/personaService';
 import { useAuthContext } from '../hooks';
 import { usePathname } from '../../routes/hooks/usePathname';
+import { useSearchParams } from '../../routes/hooks/useSearchParams';
 import { paths } from '../../routes/paths';
 import { isProfileIncomplete } from '../../utils/profile';
 
@@ -12,6 +13,7 @@ import { isProfileIncomplete } from '../../utils/profile';
 /** When profile is complete but the user has no personas, send them to persona onboarding. */
 export function PersonaOnboardingGuard({ children }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { user, loading: authLoading } = useAuthContext();
   const [check, setCheck] = useState({ ready: false, hasPersona: true });
 
@@ -54,9 +56,13 @@ export function PersonaOnboardingGuard({ children }) {
     pathname === paths.persona.manage || pathname.startsWith(`${paths.persona.manage}/`);
 
   if (!check.hasPersona && !onPersona && !onProfile) {
+    const params = new URLSearchParams({ onboarding: '1' });
+    if (searchParams?.get('compose') === '1') {
+      params.set('compose', '1');
+    }
     return (
       <Navigate
-        to={`${paths.persona.manage}?onboarding=1`}
+        to={`${paths.persona.manage}?${params.toString()}`}
         replace
         state={{ from: pathname }}
       />

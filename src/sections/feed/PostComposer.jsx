@@ -8,11 +8,10 @@ import InputBase from '@mui/material/InputBase';
 import Stack from '@mui/material/Stack';
 
 import { getApiErrorMessage } from '../../api/axios';
-import { createPersonaPost } from '../../api/services/personaResources';
+import { createPersonaPostWithMedia } from '../../api/services/personaResources';
 import { Iconify } from '../../components/iconify';
 import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
 import { useTranslate } from '../../locales';
-import { fileToApiByteArray } from '../../utils/fileBytes';
 
 // ----------------------------------------------------------------------
 
@@ -44,19 +43,15 @@ export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted 
 
     try {
       setPosting(true);
-      const images = await Promise.all(
-        files.map(async (file) => ({
-          contentType: file.type,
-          content: await fileToApiByteArray(file),
-        }))
+      await createPersonaPostWithMedia(
+        viewer.id,
+        { description: text.trim() || undefined },
+        files
       );
-      await createPersonaPost(viewer.id, {
-        description: text.trim() || null,
-        images: images.length ? images : null,
-      });
       setText('');
       setFiles([]);
-      onPosted();
+      enqueueSnackbar(t('composer.success'), { variant: 'success' });
+      onPosted?.();
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, t('composer.fail')), { variant: 'error' });
     } finally {

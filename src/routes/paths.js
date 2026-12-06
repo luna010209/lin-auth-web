@@ -21,6 +21,8 @@ export const paths = {
 
   persona: {
     manage: '/persona',
+    /** Route pattern for permissions + router (`/persona/:personaId/studio`). */
+    studioRoute: '/persona/:personaId/studio',
     studio: (personaId, section = 'overview') => {
       const base = `/persona/${personaId}/studio`;
       return section && section !== 'overview' ? `${base}?section=${section}` : base;

@@ -200,7 +200,11 @@ export function PersonaManageView() {
       methods.reset();
       await loadPersonas();
       if (onboarding) {
-        router.replace(paths.persona.manage);
+        router.replace(
+          searchParams?.get('compose') === '1'
+            ? `${paths.main.home}?compose=1`
+            : paths.persona.manage
+        );
       }
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, m('createFail')), { variant: 'error' });

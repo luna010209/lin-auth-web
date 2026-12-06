@@ -180,6 +180,8 @@
       "empty": "Chưa có bài viết.",
       "title": "Tiêu đề",
       "titleRequired": "Cần tiêu đề.",
+      "contentRequired": "Nhập tiêu đề hoặc mô tả.",
+      "published": "Đã đăng bài.",
       "untitled": "Không tiêu đề",
       "saved": "Đã lưu",
       "save": "Lưu bài",

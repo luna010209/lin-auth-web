@@ -30,7 +30,7 @@ export const privateRoutes = [
       { path: paths.main.home, element: <HomePage /> },
       { path: paths.profile.root, element: <ProfilePage /> },
       { path: paths.persona.manage, element: <PersonaManagePage /> },
-      { path: '/persona/:personaId/studio', element: <PersonaStudioPage /> },
+      { path: paths.persona.studioRoute, element: <PersonaStudioPage /> },
     ],
   },
 ];
