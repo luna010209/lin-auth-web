@@ -29,7 +29,6 @@ import {
   updateAccountInfo,
   updateBasicProfile,
   changePassword,
-  changeAvatar,
   sendVerificationCode,
   verifyEmailCode,
   getCurrentUser,
@@ -40,8 +39,13 @@ import { createEmailSchema, createInfoSchema, createPasswordSchema } from '../..
 import { Trans } from 'react-i18next';
 import { countries } from '../../../assets/data/countries';
 import { getPrimaryRole } from '../../config/roleConfig';
+import { fetchPersona, fetchPersonas, updatePersonaAvatar } from '../../../api/services/personaService';
+import { resolvePersonaAvatarUrl } from '../../../utils/personaMedia';
+import { paths } from '../../../routes/paths';
+import { useRouter } from '../../../routes/hooks/useRouter';
 
 export function AccountDrawer({ sx, ...other }) {
+  const router = useRouter();
   const { user, checkUserSession } = useAuthContext();
 
   const { t } = useTranslate('auth');
@@ -70,6 +74,8 @@ export function AccountDrawer({ sx, ...other }) {
   const [avatarFile, setAvatarFile] = useState(null);
   const [avatarPreview, setAvatarPreview] = useState(null);
   const [avatarSaving, setAvatarSaving] = useState(false);
+  const [personaAvatarUrl, setPersonaAvatarUrl] = useState(null);
+  const [avatarPersonaId, setAvatarPersonaId] = useState(null);
   const [profile, setProfile] = useState({
     username: user?.username || '',
     displayName: user?.displayName || '',
@@ -108,13 +114,39 @@ export function AccountDrawer({ sx, ...other }) {
     setAvatarPreview(URL.createObjectURL(file));
   };
 
+  const loadPersonaAvatar = useCallback(async () => {
+    try {
+      const list = await fetchPersonas();
+      const first = Array.isArray(list) ? list[0] : null;
+      if (!first?.id) {
+        setAvatarPersonaId(null);
+        setPersonaAvatarUrl(null);
+        return;
+      }
+      setAvatarPersonaId(first.id);
+      const fresh = await fetchPersona(first.id);
+      setPersonaAvatarUrl(resolvePersonaAvatarUrl(fresh) || null);
+    } catch {
+      setAvatarPersonaId(null);
+      setPersonaAvatarUrl(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (open) loadPersonaAvatar();
+  }, [loadPersonaAvatar, open]);
+
   const saveAvatar = async () => {
     if (!avatarFile) return;
+    if (avatarPersonaId == null) {
+      enqueueSnackbar(m('changeAvatarNeedsPersona'), { variant: 'info' });
+      router.push(paths.persona.manage);
+      return;
+    }
     try {
       setAvatarSaving(true);
-      const formData = new FormData();
-      formData.append('avatar', avatarFile);
-      await changeAvatar(formData);
+      await updatePersonaAvatar(avatarPersonaId, avatarFile);
+      await loadPersonaAvatar();
       enqueueSnackbar(m('changeAvatarSuccess'), { variant: 'success' });
       resetAvatarPanel();
     } catch (error) {
@@ -564,7 +596,7 @@ export function AccountDrawer({ sx, ...other }) {
     <>
       <AccountButton
         onClick={onOpen}
-        photoURL={user?.avatar || '/static/default-avatar.png'}
+        photoURL={personaAvatarUrl || '/static/default-avatar.png'}
         displayName={profile?.displayName || '-'}
         sx={sx}
         {...other}
@@ -610,7 +642,7 @@ export function AccountDrawer({ sx, ...other }) {
           >
             {/* Avatar (click to open mini panel only in view mode) */}
             <Avatar
-              src={avatarPreview || user?.avatar || '/static/default-avatar.png'}
+              src={avatarPreview || personaAvatarUrl || '/static/default-avatar.png'}
               alt={profile?.displayName || l('profile')}
               sx={{ width: 80, height: 80, mb: 1.5, cursor: mode === 'view' ? 'pointer' : 'default' }}
               onClick={() => {

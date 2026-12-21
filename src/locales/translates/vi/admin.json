@@ -1,0 +1,8 @@
+{
+  "title": "Bảng điều khiển admin",
+  "totalUsers": "Tổng người dùng",
+  "newThisMonth": "Mới trong tháng",
+  "firebaseLinked": "Liên kết Firebase",
+  "statsTotal": "Người dùng (endpoint stats)",
+  "loadFail": "Không tải được số liệu admin."
+}

@@ -72,6 +72,8 @@
     "placeholder": "Reply to {{name}}…",
     "send": "Reply",
     "loadFail": "Couldn't load comments.",
-    "sendFail": "Couldn't send your comment."
+    "sendFail": "Couldn't send your comment.",
+    "delete": "Delete",
+    "deleteFail": "Couldn't delete your comment."
   }
 }

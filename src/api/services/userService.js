@@ -219,8 +219,3 @@ export const changePassword = async (data) => {
   await authPrivateApi.put('/auth/change-password', data);
 };
 
-export const changeAvatar = async (formData) => {
-  await authPrivateApi.post('/auth/avatar', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  });
-};

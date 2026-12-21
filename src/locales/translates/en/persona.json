@@ -78,7 +78,18 @@
       "certificates": "Certificates",
       "products": "Lin products",
       "social": "Social",
+      "chat": "Messages",
       "posts": "Posts & feed"
+    },
+    "chat": {
+      "peerPersonaId": "Peer persona ID",
+      "peerRequired": "Enter a valid peer persona ID.",
+      "open": "Open chat",
+      "opened": "Chat ready.",
+      "hint": "Lists REST inbox threads. Sending messages requires WebSocket (STOMP) — not wired in this UI yet.",
+      "empty": "No chats yet.",
+      "thread": "Chat",
+      "noPreview": "No messages yet."
     },
     "education": {
       "subtitle": "Schools and degrees on your timeline.",

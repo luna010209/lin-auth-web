@@ -10,6 +10,7 @@ export const PERSONA_STUDIO_SECTIONS = [
   { id: 'certificates', icon: 'solar:diploma-verified-bold', color: 'warning' },
   { id: 'products', icon: 'solar:box-bold', color: 'primary' },
   { id: 'social', icon: 'solar:users-group-rounded-bold', color: 'secondary' },
+  { id: 'chat', icon: 'solar:chat-round-line-bold', color: 'info' },
   { id: 'posts', icon: 'solar:posts-carousel-vertical-bold', color: 'primary' },
 ];
 

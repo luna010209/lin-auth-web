@@ -72,6 +72,8 @@
     "placeholder": "Trả lời {{name}}…",
     "send": "Trả lời",
     "loadFail": "Không tải được bình luận.",
-    "sendFail": "Không gửi được bình luận."
+    "sendFail": "Không gửi được bình luận.",
+    "delete": "Xóa",
+    "deleteFail": "Không xóa được bình luận."
   }
 }

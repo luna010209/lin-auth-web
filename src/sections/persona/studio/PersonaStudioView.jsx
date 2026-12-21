@@ -37,6 +37,7 @@ import { PersonaStudioCertificatesSection } from './sections/PersonaStudioCertif
 import { PersonaStudioProductsSection } from './sections/PersonaStudioProductsSection';
 import { PersonaStudioSocialSection } from './sections/PersonaStudioSocialSection';
 import { PersonaStudioPostsSection } from './sections/PersonaStudioPostsSection';
+import { PersonaStudioChatSection } from './sections/PersonaStudioChatSection';
 
 const SECTION_COMPONENTS = {
   overview: PersonaStudioOverviewSection,
@@ -50,6 +51,7 @@ const SECTION_COMPONENTS = {
   certificates: PersonaStudioCertificatesSection,
   products: PersonaStudioProductsSection,
   social: PersonaStudioSocialSection,
+  chat: PersonaStudioChatSection,
   posts: PersonaStudioPostsSection,
 };
 

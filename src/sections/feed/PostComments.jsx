@@ -9,7 +9,11 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { getApiErrorMessage } from '../../api/axios';
-import { createPostComment, listPostComments } from '../../api/services/personaResources';
+import {
+  createPostComment,
+  deletePostComment,
+  listPostComments,
+} from '../../api/services/personaResources';
 import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
 import { useTranslate } from '../../locales';
 import { shortTimeAgo } from './feedUtils';
@@ -86,27 +90,55 @@ export function PostComments({ post, viewer, onCommentAdded }) {
         </Box>
       ) : (
         <Stack spacing={1.5} sx={{ mt: comments.length ? 2 : 0 }}>
-          {comments.map((comment) => (
-            <Stack key={comment.id} direction="row" spacing={1.5}>
-              <PersonaAvatar persona={{ displayName: comment.personaName }} size={28} />
-              <Box sx={{ minWidth: 0 }}>
-                <Typography variant="subtitle2" component="span">
-                  {comment.personaName || t('post.unknownAuthor')}
-                </Typography>
-                <Typography variant="caption" color="text.disabled" sx={{ ml: 1 }}>
-                  {shortTimeAgo(comment.createdAt)}
-                </Typography>
-                <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-                  {comment.body}
-                </Typography>
-                {comment.visibilityNotice && (
-                  <Typography variant="caption" color="warning.main">
-                    {comment.visibilityNotice}
+          {comments.map((comment) => {
+            const isOwn = Number(comment.personaId) === Number(viewer.id);
+            return (
+              <Stack key={comment.id} direction="row" spacing={1.5}>
+                <PersonaAvatar persona={{ displayName: comment.personaName }} size={28} />
+                <Box sx={{ minWidth: 0, flexGrow: 1 }}>
+                  <Stack direction="row" alignItems="center" spacing={1}>
+                    <Typography variant="subtitle2" component="span">
+                      {comment.personaName || t('post.unknownAuthor')}
+                    </Typography>
+                    <Typography variant="caption" color="text.disabled">
+                      {shortTimeAgo(comment.createdAt)}
+                    </Typography>
+                    {isOwn && comment.visible !== false && (
+                      <Button
+                        size="small"
+                        color="inherit"
+                        sx={{ minWidth: 0, ml: 'auto' }}
+                        onClick={async () => {
+                          try {
+                            await deletePostComment(viewer.id, post.id, comment.id);
+                            onCommentAdded();
+                            await load();
+                          } catch (error) {
+                            enqueueSnackbar(getApiErrorMessage(error, t('comments.deleteFail')), {
+                              variant: 'error',
+                            });
+                          }
+                        }}
+                      >
+                        {t('comments.delete')}
+                      </Button>
+                    )}
+                  </Stack>
+                  <Typography
+                    variant="body2"
+                    sx={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+                  >
+                    {comment.body}
                   </Typography>
-                )}
-              </Box>
-            </Stack>
-          ))}
+                  {comment.visibilityNotice && (
+                    <Typography variant="caption" color="warning.main">
+                      {comment.visibilityNotice}
+                    </Typography>
+                  )}
+                </Box>
+              </Stack>
+            );
+          })}
         </Stack>
       )}
     </Box>

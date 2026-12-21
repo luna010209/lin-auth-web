@@ -78,7 +78,18 @@
       "certificates": "Chứng chỉ",
       "products": "Sản phẩm Lin",
       "social": "Kết nối",
+      "chat": "Tin nhắn",
       "posts": "Bài viết & feed"
+    },
+    "chat": {
+      "peerPersonaId": "ID persona đối tác",
+      "peerRequired": "Nhập ID persona hợp lệ.",
+      "open": "Mở chat",
+      "opened": "Đã sẵn sàng chat.",
+      "hint": "Liệt kê hộp thư qua REST. Gửi tin cần WebSocket (STOMP) — UI chưa gắn.",
+      "empty": "Chưa có cuộc trò chuyện.",
+      "thread": "Chat",
+      "noPreview": "Chưa có tin nhắn."
     },
     "education": {
       "subtitle": "Trường học và bằng cấp trên dòng thời gian.",

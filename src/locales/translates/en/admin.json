@@ -1,0 +1,8 @@
+{
+  "title": "Admin dashboard",
+  "totalUsers": "Total users",
+  "newThisMonth": "New this month",
+  "firebaseLinked": "Firebase linked",
+  "statsTotal": "Users (stats endpoint)",
+  "loadFail": "Could not load admin metrics."
+}
