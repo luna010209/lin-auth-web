@@ -23,6 +23,7 @@ import { getStoredUserJson } from '../../auth/token';
 import { isProfileIncomplete } from '../../utils/profile';
 import { formatDate } from '../../utils/formatTime';
 import { ROLES, getPrimaryRole } from '../../layouts/config/roleConfig';
+import { useActivePersonaAvatarUrl } from '../persona/hooks/useActivePersonaAvatarUrl';
 import { ProfileAboutPanel } from './ProfileAboutPanel';
 import { ProfileAccountPanel } from './ProfileAccountPanel';
 import { ProfileSecurityPanel } from './ProfileSecurityPanel';
@@ -34,6 +35,7 @@ export function ProfileView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user } = useAuthContext();
+  const { avatarUrl } = useActivePersonaAvatarUrl();
   const { t } = useTranslate('profile');
   const { t: tAuth } = useTranslate('auth');
   const l = useCallback((key) => t(`label.${key}`), [t]);
@@ -92,6 +94,9 @@ export function ProfileView() {
             }}
           >
             <Avatar
+              src={avatarUrl || undefined}
+              alt={displayName}
+              slotProps={{ img: { referrerPolicy: 'no-referrer' } }}
               sx={{
                 width: 88,
                 height: 88,
