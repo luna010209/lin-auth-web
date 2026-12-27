@@ -42,7 +42,7 @@
     "createFail": "Không thể tạo profile công khai.",
     "deleteSuccess": "Đã xóa profile.",
     "deleteFail": "Không thể xóa profile.",
-    "deleteConfirm": "Xóa profile công khai này? Không thể hoàn tác.",
+    "deleteConfirm": "Xóa profile công khai này? Profile và các bài viết sẽ bị ẩn. Bạn có thể khôi phục sau bằng trợ lý AI.",
     "deleteLastHint": "Bạn phải giữ ít nhất một profile công khai.",
     "deleteLastFail": "Bạn phải giữ ít nhất một profile công khai."
   },

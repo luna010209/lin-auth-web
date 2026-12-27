@@ -4,7 +4,8 @@
       "home": "ホーム",
       "create": "作成",
       "personas": "ペルソナ",
-      "account": "アカウント"
+      "account": "アカウント",
+      "assistant": "AIアシスタント"
     },
     "switchPersona": "ペルソナを切り替え",
     "actingAs": "現在のペルソナ",

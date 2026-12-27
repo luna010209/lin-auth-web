@@ -1,0 +1,124 @@
+{
+  "title": "Trợ lý AI",
+  "actingAs": "Đang dùng {{name}}",
+  "newChat": "Trò chuyện mới",
+  "back": "Quay lại",
+  "close": "Đóng",
+  "placeholder": "Hỏi hoặc cho tôi biết bạn cần gì",
+  "noPersona": "Hãy tạo persona trước",
+  "send": "Gửi",
+  "retry": "Thử lại",
+  "older": "Tin nhắn cũ hơn",
+  "status": {
+    "thinking": "Đang suy nghĩ...",
+    "searching": "Đang tìm kiếm...",
+    "loading": "Đang tải..."
+  },
+  "empty": {
+    "title": "Tôi có thể giúp gì?",
+    "description": "Tôi có thể viết bài, tìm bài viết và quản lý persona của bạn. Bạn xác nhận mọi thay đổi."
+  },
+  "suggestion": {
+    "writePost": "Giúp tôi viết một bài",
+    "improvePersona": "Cải thiện tiêu đề và tiểu sử của tôi",
+    "findPosts": "Tìm bài viết cho tôi"
+  },
+  "history": {
+    "title": "Lịch sử trò chuyện",
+    "empty": "Chưa có cuộc trò chuyện nào",
+    "more": "Xem thêm",
+    "delete": "Xóa cuộc trò chuyện",
+    "deleteConfirm": "Xóa cuộc trò chuyện này? Không thể hoàn tác."
+  },
+  "error": {
+    "answer": "Trợ lý không thể trả lời.",
+    "load": "Không thể tải nội dung này.",
+    "save": "Không thể lưu.",
+    "delete": "Không thể xóa cuộc trò chuyện.",
+    "tooManySearches": "Tôi đã tìm kiếm quá nhiều lần. Vui lòng hỏi theo cách khác.",
+    "postNotFound": "Tôi không tìm thấy bài viết này trong persona hiện tại.",
+    "personaNotFound": "Tôi không tìm thấy persona hoặc thông tin này."
+  },
+  "note": {
+    "cancelled": "Đã hủy. Không có thêm thay đổi nào.",
+    "partial": "Đã xong. Một số thông tin chưa được lưu."
+  },
+  "card": {
+    "untitled": "Chưa có tên",
+    "cancel": "Hủy",
+    "finish": "Hoàn tất mà không có chúng",
+    "retry": "Thử lại",
+    "saving": "Đang lưu...",
+    "addPhotos": "Thêm ảnh",
+    "removePhoto": "Xóa ảnh",
+    "listHint": "Nhấn Enter sau mỗi mục",
+    "tooLong": "Tối đa {{max}} ký tự",
+    "partlySaved": "Không thể lưu một số thông tin:",
+    "personaPartlySaved": "Đã tạo persona, nhưng không thể lưu một số thông tin:"
+  },
+  "field": {
+    "title": "Tiêu đề",
+    "description": "Nội dung",
+    "displayName": "Tên",
+    "headline": "Tiêu đề giới thiệu",
+    "bio": "Tiểu sử",
+    "skills": "Kỹ năng",
+    "hobbies": "Sở thích",
+    "languages": "Ngôn ngữ"
+  },
+  "action": {
+    "CREATE_POST": {
+      "title": "Bài viết mới",
+      "submit": "Đăng",
+      "done": "Đã đăng bài viết."
+    },
+    "UPDATE_POST": {
+      "title": "Sửa bài viết",
+      "submit": "Lưu",
+      "done": "Đã cập nhật bài viết."
+    },
+    "DELETE_POST": {
+      "title": "Xóa bài viết",
+      "submit": "Xóa",
+      "done": "Đã xóa bài viết.",
+      "warning": "Bài viết này cùng ảnh và bình luận sẽ bị xóa. Không thể hoàn tác."
+    },
+    "CREATE_PERSONA": {
+      "title": "Persona mới",
+      "submit": "Tạo",
+      "done": "Đã tạo persona."
+    },
+    "UPDATE_PERSONA": {
+      "title": "Sửa persona",
+      "submit": "Lưu",
+      "done": "Đã cập nhật persona."
+    },
+    "DEACTIVATE_PERSONA": {
+      "title": "Ẩn persona",
+      "submit": "Ẩn",
+      "done": "Đã ẩn persona.",
+      "warning": "Persona và các bài viết của nó sẽ bị ẩn. Bạn có thể khôi phục sau trong cuộc trò chuyện này."
+    },
+    "ACTIVATE_PERSONA": {
+      "title": "Khôi phục persona",
+      "submit": "Khôi phục",
+      "done": "Đã khôi phục persona."
+    },
+    "ADD_PERSONA_DETAILS": {
+      "title": "Thêm thông tin",
+      "submit": "Thêm",
+      "done": "Đã thêm thông tin."
+    },
+    "REMOVE_PERSONA_DETAIL": {
+      "title": "Xóa thông tin",
+      "submit": "Xóa",
+      "done": "Đã xóa thông tin."
+    }
+  },
+  "page": {
+    "HOME": "Trang chủ",
+    "PERSONAS": "Tất cả persona",
+    "PERSONA": "Persona",
+    "ACCOUNT": "Tài khoản"
+  }
+}

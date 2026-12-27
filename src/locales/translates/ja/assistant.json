@@ -1,0 +1,124 @@
+{
+  "title": "AIアシスタント",
+  "actingAs": "現在のペルソナ: {{name}}",
+  "newChat": "新しいチャット",
+  "back": "戻る",
+  "close": "閉じる",
+  "placeholder": "質問ややりたいことを入力",
+  "noPersona": "先にペルソナを作成してください",
+  "send": "送信",
+  "retry": "再試行",
+  "older": "以前のメッセージ",
+  "status": {
+    "thinking": "考えています...",
+    "searching": "検索しています...",
+    "loading": "読み込んでいます..."
+  },
+  "empty": {
+    "title": "何をお手伝いしましょうか？",
+    "description": "投稿の作成、投稿の検索、ペルソナの管理ができます。変更の前に必ず確認します。"
+  },
+  "suggestion": {
+    "writePost": "投稿を書くのを手伝って",
+    "improvePersona": "見出しと自己紹介を改善して",
+    "findPosts": "おすすめの投稿を探して"
+  },
+  "history": {
+    "title": "チャット履歴",
+    "empty": "チャットはまだありません",
+    "more": "もっと見る",
+    "delete": "チャットを削除",
+    "deleteConfirm": "このチャットを削除しますか？元に戻せません。"
+  },
+  "error": {
+    "answer": "アシスタントが回答できませんでした。",
+    "load": "読み込めませんでした。",
+    "save": "保存できませんでした。",
+    "delete": "チャットを削除できませんでした。",
+    "tooManySearches": "検索の回数が多すぎます。別の聞き方をお試しください。",
+    "postNotFound": "現在のペルソナにこの投稿が見つかりませんでした。",
+    "personaNotFound": "このペルソナまたは項目が見つかりませんでした。"
+  },
+  "note": {
+    "cancelled": "キャンセルしました。これ以上の変更はありません。",
+    "partial": "完了しました。一部の項目は保存されていません。"
+  },
+  "card": {
+    "untitled": "名前なし",
+    "cancel": "キャンセル",
+    "finish": "残りなしで完了",
+    "retry": "再試行",
+    "saving": "保存中...",
+    "addPhotos": "写真を追加",
+    "removePhoto": "写真を削除",
+    "listHint": "1つ入力するごとにEnterを押してください",
+    "tooLong": "{{max}}文字まで",
+    "partlySaved": "一部の項目を保存できませんでした:",
+    "personaPartlySaved": "ペルソナは作成されましたが、一部の項目を保存できませんでした:"
+  },
+  "field": {
+    "title": "タイトル",
+    "description": "本文",
+    "displayName": "名前",
+    "headline": "見出し",
+    "bio": "自己紹介",
+    "skills": "スキル",
+    "hobbies": "趣味",
+    "languages": "言語"
+  },
+  "action": {
+    "CREATE_POST": {
+      "title": "新しい投稿",
+      "submit": "投稿",
+      "done": "投稿しました。"
+    },
+    "UPDATE_POST": {
+      "title": "投稿を編集",
+      "submit": "保存",
+      "done": "投稿を更新しました。"
+    },
+    "DELETE_POST": {
+      "title": "投稿を削除",
+      "submit": "削除",
+      "done": "投稿を削除しました。",
+      "warning": "この投稿と写真、コメントが削除されます。元に戻せません。"
+    },
+    "CREATE_PERSONA": {
+      "title": "新しいペルソナ",
+      "submit": "作成",
+      "done": "ペルソナを作成しました。"
+    },
+    "UPDATE_PERSONA": {
+      "title": "ペルソナを編集",
+      "submit": "保存",
+      "done": "ペルソナを更新しました。"
+    },
+    "DEACTIVATE_PERSONA": {
+      "title": "ペルソナを非表示",
+      "submit": "非表示にする",
+      "done": "ペルソナを非表示にしました。",
+      "warning": "ペルソナとその投稿が非表示になります。後でこのチャットから復元できます。"
+    },
+    "ACTIVATE_PERSONA": {
+      "title": "ペルソナを復元",
+      "submit": "復元",
+      "done": "ペルソナを復元しました。"
+    },
+    "ADD_PERSONA_DETAILS": {
+      "title": "項目を追加",
+      "submit": "追加",
+      "done": "項目を追加しました。"
+    },
+    "REMOVE_PERSONA_DETAIL": {
+      "title": "項目を削除",
+      "submit": "削除",
+      "done": "項目を削除しました。"
+    }
+  },
+  "page": {
+    "HOME": "ホーム",
+    "PERSONAS": "すべてのペルソナ",
+    "PERSONA": "ペルソナ",
+    "ACCOUNT": "アカウント"
+  }
+}

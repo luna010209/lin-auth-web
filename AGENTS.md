@@ -7,6 +7,7 @@
 - There is no backend in this repository.
 - The app communicates with **lin-auth-api** via `VITE_API_URL` (and optional `VITE_AUTH_API_URL`).
 - Default API URL: `http://127.0.0.1:8080`
+- The AI assistant uses **lin-ai-api** via `VITE_AI_API_URL` (default `http://127.0.0.1:8082`).
 - Authentication uses JWT (Bearer token).
 - Path aliases:
   - `src` → `src/`
@@ -29,7 +30,8 @@ Framework-only tree (no Lin Langa product modules):
 - `src/sections/auth`, `src/sections/error`
 - `src/pages/auth`, `src/pages/home`, `src/pages/error`
 - `src/api/axios.js`, `src/api/services/userService.js`, `src/api/services/personaService.js`
-- `src/sections/persona`, `src/pages/persona` — persona manage (`GET/POST/DELETE /persona`)
+- `src/sections/persona`, `src/pages/persona` — persona manage (`GET/POST/DELETE /persona`; delete only deactivates the persona)
+- `src/sections/assistant`, `src/api/services/aiService.js` — AI chat panel. `assistantActions.js` lists what the assistant can do. lin-ai chooses an action, and this app calls lin-auth after the user confirms.
 
 ## Development Notes
 

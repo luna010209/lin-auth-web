@@ -35,7 +35,7 @@
     "createFail": "Could not create persona.",
     "deleteSuccess": "Persona deleted.",
     "deleteFail": "Could not delete persona.",
-    "deleteConfirm": "Delete this persona? This cannot be undone.",
+    "deleteConfirm": "이 페르소나를 삭제할까요? 페르소나와 게시물이 숨겨지며, 나중에 AI 어시스턴트로 복원할 수 있습니다.",
     "deleteLastHint": "최소 하나의 페르소나는 유지해야 합니다.",
     "deleteLastFail": "최소 하나의 페르소나는 유지해야 합니다."
   }

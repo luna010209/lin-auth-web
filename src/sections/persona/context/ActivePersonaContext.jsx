@@ -34,6 +34,8 @@ export function ActivePersonaProvider({ children }) {
   const [personas, setPersonas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeId, setActiveId] = useState(() => readStoredId(userKey));
+  // Goes up when the assistant changes posts or personas, so open pages load again.
+  const [dataVersion, setDataVersion] = useState(0);
 
   const refresh = useCallback(async () => {
     try {
@@ -56,6 +58,8 @@ export function ActivePersonaProvider({ children }) {
     setLoading(false);
   }, []);
 
+  const bumpDataVersion = useCallback(() => setDataVersion((version) => version + 1), []);
+
   const setActivePersonaId = useCallback(
     (id) => {
       setActiveId(id);
@@ -70,8 +74,26 @@ export function ActivePersonaProvider({ children }) {
   );
 
   const value = useMemo(
-    () => ({ personas, loading, activePersona, setActivePersonaId, refresh, syncPersonas }),
-    [personas, loading, activePersona, setActivePersonaId, refresh, syncPersonas]
+    () => ({
+      personas,
+      loading,
+      activePersona,
+      setActivePersonaId,
+      refresh,
+      syncPersonas,
+      dataVersion,
+      bumpDataVersion,
+    }),
+    [
+      personas,
+      loading,
+      activePersona,
+      setActivePersonaId,
+      refresh,
+      syncPersonas,
+      dataVersion,
+      bumpDataVersion,
+    ]
   );
 
   return <ActivePersonaContext.Provider value={value}>{children}</ActivePersonaContext.Provider>;

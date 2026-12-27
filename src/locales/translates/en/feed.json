@@ -4,7 +4,8 @@
       "home": "Home",
       "create": "Create",
       "personas": "Personas",
-      "account": "Account"
+      "account": "Account",
+      "assistant": "AI assistant"
     },
     "switchPersona": "Switch persona",
     "actingAs": "Acting as",

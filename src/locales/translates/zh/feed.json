@@ -4,7 +4,8 @@
       "home": "首页",
       "create": "发布",
       "personas": "身份",
-      "account": "账户"
+      "account": "账户",
+      "assistant": "AI 助手"
     },
     "switchPersona": "切换身份",
     "actingAs": "当前身份",

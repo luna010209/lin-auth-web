@@ -59,7 +59,7 @@ export function FeedView() {
   const { t } = useTranslate('feed');
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { personas, activePersona, loading: personaLoading } = useActivePersona();
+  const { personas, activePersona, loading: personaLoading, dataVersion } = useActivePersona();
 
   const [mode, setMode] = useState(readStoredMode);
   const [sort, setSort] = useState(FEED_SORTS[0]);
@@ -97,7 +97,7 @@ export function FeedView() {
 
   useEffect(() => {
     loadFirstPage();
-  }, [loadFirstPage]);
+  }, [loadFirstPage, dataVersion]);
 
   const loadMore = useCallback(async () => {
     if (viewerId == null || loadingMore || !feed.hasNext || !feed.nextCursor) return;

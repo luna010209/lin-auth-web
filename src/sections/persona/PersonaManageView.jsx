@@ -53,7 +53,7 @@ export function PersonaManageView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { user } = useAuthContext();
-  const { syncPersonas } = useActivePersona();
+  const { syncPersonas, dataVersion } = useActivePersona();
   const { t } = useTranslate('persona');
   const l = useCallback((key) => t(`label.${key}`), [t]);
   const m = useCallback((key) => t(`message.${key}`), [t]);
@@ -110,7 +110,7 @@ export function PersonaManageView() {
 
   useEffect(() => {
     loadPersonas();
-  }, [loadPersonas]);
+  }, [loadPersonas, dataVersion]);
 
   useEffect(() => {
     if (!onboarding || loading || onboardingDialogShown.current) {
@@ -297,6 +297,7 @@ export function PersonaManageView() {
 
             {editPersonaId != null && (
               <PersonaEditPanel
+                key={dataVersion}
                 personaId={editPersonaId}
                 avatarCacheBust={avatarCacheBustById[editPersonaId]}
                 onClose={() => setEditPersonaId(null)}

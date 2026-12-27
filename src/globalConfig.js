@@ -8,6 +8,7 @@ export const CONFIG = {
   appVersion: packageJson.version,
   serverUrl: import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8080',
   authServerUrl: import.meta.env.VITE_AUTH_API_URL ?? import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8080',
+  aiServerUrl: import.meta.env.VITE_AI_API_URL ?? 'http://127.0.0.1:8082',
   assetsDir: import.meta.env.VITE_ASSETS_DIR ?? '',
   s3Url: import.meta.env.VITE_S3_URL ?? '',
   /**

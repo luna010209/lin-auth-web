@@ -174,6 +174,27 @@ authPrivateApi.interceptors.request.use(
 
 authPrivateApi.interceptors.response.use(unwrapSuccessResponse, (error) => handleAuthError(error));
 
-export { publicApi, privateApi, authPublicApi, authPrivateApi };
+const aiApi = axios.create({
+  baseURL: CONFIG.aiServerUrl,
+});
+
+aiApi.interceptors.request.use(
+  (config) => {
+    const accessToken = getAccessToken();
+
+    if (accessToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
+    }
+
+    config.headers['Accept-Language'] = i18next.language || 'en';
+
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
+
+aiApi.interceptors.response.use(unwrapSuccessResponse, (error) => handleAuthError(error));
+
+export { publicApi, privateApi, authPublicApi, authPrivateApi, aiApi };
 
 

@@ -35,7 +35,7 @@
     "createFail": "Could not create persona.",
     "deleteSuccess": "Persona deleted.",
     "deleteFail": "Could not delete persona.",
-    "deleteConfirm": "Delete this persona? This cannot be undone.",
+    "deleteConfirm": "删除此 persona？它和它的帖子将被隐藏，您以后可以通过 AI 助手恢复。",
     "deleteLastHint": "您必须保留至少一个 persona。",
     "deleteLastFail": "您必须保留至少一个 persona。"
   }

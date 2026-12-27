@@ -1,0 +1,124 @@
+{
+  "title": "AI 助手",
+  "actingAs": "当前身份：{{name}}",
+  "newChat": "新对话",
+  "back": "返回",
+  "close": "关闭",
+  "placeholder": "提问或告诉我要做什么",
+  "noPersona": "请先创建身份",
+  "send": "发送",
+  "retry": "重试",
+  "older": "更早的消息",
+  "status": {
+    "thinking": "正在思考...",
+    "searching": "正在搜索...",
+    "loading": "正在加载..."
+  },
+  "empty": {
+    "title": "需要什么帮助？",
+    "description": "我可以写帖子、查找帖子和管理您的身份。每次更改都由您确认。"
+  },
+  "suggestion": {
+    "writePost": "帮我写一篇帖子",
+    "improvePersona": "改进我的标题和简介",
+    "findPosts": "为我查找帖子"
+  },
+  "history": {
+    "title": "对话记录",
+    "empty": "还没有对话",
+    "more": "显示更多",
+    "delete": "删除对话",
+    "deleteConfirm": "删除此对话？此操作无法撤销。"
+  },
+  "error": {
+    "answer": "助手无法回答。",
+    "load": "无法加载。",
+    "save": "无法保存。",
+    "delete": "无法删除对话。",
+    "tooManySearches": "搜索次数过多，请换一种方式提问。",
+    "postNotFound": "在当前身份中找不到此帖子。",
+    "personaNotFound": "找不到此身份或项目。"
+  },
+  "note": {
+    "cancelled": "已取消，没有更多更改。",
+    "partial": "已完成，部分项目未保存。"
+  },
+  "card": {
+    "untitled": "未命名",
+    "cancel": "取消",
+    "finish": "不保存其余项目并完成",
+    "retry": "重试",
+    "saving": "正在保存...",
+    "addPhotos": "添加照片",
+    "removePhoto": "移除照片",
+    "listHint": "每输入一项后按 Enter",
+    "tooLong": "最多 {{max}} 个字符",
+    "partlySaved": "部分项目无法保存：",
+    "personaPartlySaved": "身份已创建，但部分项目无法保存："
+  },
+  "field": {
+    "title": "标题",
+    "description": "正文",
+    "displayName": "名称",
+    "headline": "个人标题",
+    "bio": "简介",
+    "skills": "技能",
+    "hobbies": "爱好",
+    "languages": "语言"
+  },
+  "action": {
+    "CREATE_POST": {
+      "title": "新帖子",
+      "submit": "发布",
+      "done": "帖子已发布。"
+    },
+    "UPDATE_POST": {
+      "title": "编辑帖子",
+      "submit": "保存",
+      "done": "帖子已更新。"
+    },
+    "DELETE_POST": {
+      "title": "删除帖子",
+      "submit": "删除",
+      "done": "帖子已删除。",
+      "warning": "此帖子及其照片和评论将被删除，此操作无法撤销。"
+    },
+    "CREATE_PERSONA": {
+      "title": "新身份",
+      "submit": "创建",
+      "done": "身份已创建。"
+    },
+    "UPDATE_PERSONA": {
+      "title": "编辑身份",
+      "submit": "保存",
+      "done": "身份已更新。"
+    },
+    "DEACTIVATE_PERSONA": {
+      "title": "隐藏身份",
+      "submit": "隐藏",
+      "done": "身份已隐藏。",
+      "warning": "该身份及其帖子将被隐藏。您以后可以在此对话中恢复。"
+    },
+    "ACTIVATE_PERSONA": {
+      "title": "恢复身份",
+      "submit": "恢复",
+      "done": "身份已恢复。"
+    },
+    "ADD_PERSONA_DETAILS": {
+      "title": "添加项目",
+      "submit": "添加",
+      "done": "项目已添加。"
+    },
+    "REMOVE_PERSONA_DETAIL": {
+      "title": "移除项目",
+      "submit": "移除",
+      "done": "项目已移除。"
+    }
+  },
+  "page": {
+    "HOME": "首页",
+    "PERSONAS": "所有身份",
+    "PERSONA": "身份",
+    "ACCOUNT": "账户"
+  }
+}

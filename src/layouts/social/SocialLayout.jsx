@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import Box from '@mui/material/Box';
 import GlobalStyles from '@mui/material/GlobalStyles';
 import IconButton from '@mui/material/IconButton';
@@ -9,6 +11,7 @@ import { useTranslate } from '../../locales';
 import { RouterLink } from '../../routes/components/RouterLink';
 import { usePathname } from '../../routes/hooks/usePathname';
 import { paths } from '../../routes/paths';
+import { AssistantPanel } from '../../sections/assistant/AssistantPanel';
 import { ActivePersonaProvider } from '../../sections/persona/context/ActivePersonaContext';
 import { PageHeaderProvider } from '../page';
 import { MoreMenu } from './MoreMenu';
@@ -81,21 +84,52 @@ function NavButton({ item, active, label, tooltipPlacement }) {
   );
 }
 
+function AssistantButton({ active, onClick, label, tooltipPlacement }) {
+  return (
+    <Tooltip title={label} placement={tooltipPlacement}>
+      <IconButton
+        onClick={onClick}
+        aria-label={label}
+        aria-expanded={active}
+        sx={{
+          width: 48,
+          height: 48,
+          borderRadius: 1.5,
+          color: active ? 'text.primary' : 'text.disabled',
+          '&:hover': { color: 'text.primary' },
+        }}
+      >
+        <Iconify icon={active ? 'solar:stars-bold' : 'solar:stars-linear'} width={28} />
+      </IconButton>
+    </Tooltip>
+  );
+}
+
 /** App shell for signed-in pages: icon rail on desktop, top + bottom bars on mobile. */
 export function SocialLayout({ children }) {
   const pathname = usePathname();
   const { t } = useTranslate('feed');
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
-  const navButtons = (tooltipPlacement) =>
-    NAV_ITEMS.map((item) => (
-      <NavButton
-        key={item.key}
-        item={item}
-        active={item.match(pathname)}
-        label={t(`shell.nav.${item.key}`)}
+  const navButtons = (tooltipPlacement) => (
+    <>
+      {NAV_ITEMS.map((item) => (
+        <NavButton
+          key={item.key}
+          item={item}
+          active={item.match(pathname)}
+          label={t(`shell.nav.${item.key}`)}
+          tooltipPlacement={tooltipPlacement}
+        />
+      ))}
+      <AssistantButton
+        active={assistantOpen}
+        onClick={() => setAssistantOpen(true)}
+        label={t('shell.nav.assistant')}
         tooltipPlacement={tooltipPlacement}
       />
-    ));
+    </>
+  );
 
   return (
     <PageHeaderProvider>
@@ -200,6 +234,8 @@ export function SocialLayout({ children }) {
             {navButtons('top')}
           </Box>
         </Box>
+
+        <AssistantPanel open={assistantOpen} onClose={() => setAssistantOpen(false)} />
       </ActivePersonaProvider>
     </PageHeaderProvider>
   );

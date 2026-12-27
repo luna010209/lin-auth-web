@@ -116,6 +116,11 @@ export const updatePersonaPost = async (personaId, postId, body) => {
   await authPrivateApi.put(`/persona/${personaId}/post/${postId}`, body);
 };
 
+/** Permanent: the post cannot be restored. */
+export const deletePersonaPost = async (personaId, postId) => {
+  await authPrivateApi.delete(`/persona/${personaId}/post/${postId}`);
+};
+
 export const listPersonaFeed = async (personaId, params = {}) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/feed`, { params }));
 

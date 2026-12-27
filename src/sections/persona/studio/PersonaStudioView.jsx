@@ -27,6 +27,7 @@ import { resolvePersonaAvatarUrl } from '../../../utils/personaMedia';
 import { PERSONA_STUDIO_SECTIONS } from './personaStudioConfig';
 import { PersonaStudioOverviewSection } from './sections/PersonaStudioOverviewSection';
 import { PersonaStudioEducationSection } from './sections/PersonaStudioEducationSection';
+import { useActivePersona } from '../context/ActivePersonaContext';
 import { PersonaStudioExperienceSection } from './sections/PersonaStudioExperienceSection';
 import { PersonaStudioSkillsSection } from './sections/PersonaStudioSkillsSection';
 import { PersonaStudioProjectsSection } from './sections/PersonaStudioProjectsSection';
@@ -70,6 +71,7 @@ export function PersonaStudioView() {
   );
   const [persona, setPersona] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { dataVersion } = useActivePersona();
 
   useEffect(() => {
     if (SECTION_COMPONENTS[sectionFromUrl]) {
@@ -100,7 +102,7 @@ export function PersonaStudioView() {
     return () => {
       cancelled = true;
     };
-  }, [personaId, router, t]);
+  }, [personaId, router, t, dataVersion]);
 
   const ActiveSection = SECTION_COMPONENTS[section] || PersonaStudioOverviewSection;
 

@@ -3,6 +3,9 @@ import { fileToApiByteArray } from '../../utils/fileBytes';
 
 export const fetchPersonas = async () => unwrapApiData(await authPrivateApi.get('/persona'));
 
+export const fetchInactivePersonas = async () =>
+  unwrapApiData(await authPrivateApi.get('/persona', { params: { active: false } }));
+
 export const fetchPersona = async (personaId) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}`));
 
@@ -35,6 +38,11 @@ export const updatePersonaAvatar = async (personaId, file) => {
   });
 };
 
+/** Deactivates the persona. Its data is kept, and activatePersona restores it. */
 export const deletePersona = async (personaId) => {
   await authPrivateApi.delete(`/persona/${personaId}`);
+};
+
+export const activatePersona = async (personaId) => {
+  await authPrivateApi.put(`/persona/${personaId}/activate`);
 };

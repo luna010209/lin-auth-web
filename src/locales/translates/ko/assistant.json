@@ -1,0 +1,124 @@
+{
+  "title": "AI 어시스턴트",
+  "actingAs": "현재 페르소나: {{name}}",
+  "newChat": "새 대화",
+  "back": "뒤로",
+  "close": "닫기",
+  "placeholder": "질문하거나 할 일을 알려 주세요",
+  "noPersona": "먼저 페르소나를 만들어 주세요",
+  "send": "보내기",
+  "retry": "다시 시도",
+  "older": "이전 메시지",
+  "status": {
+    "thinking": "생각하는 중...",
+    "searching": "검색하는 중...",
+    "loading": "불러오는 중..."
+  },
+  "empty": {
+    "title": "무엇을 도와드릴까요?",
+    "description": "글쓰기, 게시물 찾기, 페르소나 관리를 도와드립니다. 변경하기 전에는 항상 확인을 받습니다."
+  },
+  "suggestion": {
+    "writePost": "게시물 작성을 도와줘",
+    "improvePersona": "내 한 줄 소개와 자기소개를 다듬어 줘",
+    "findPosts": "나에게 맞는 게시물을 찾아줘"
+  },
+  "history": {
+    "title": "대화 기록",
+    "empty": "아직 대화가 없습니다",
+    "more": "더 보기",
+    "delete": "대화 삭제",
+    "deleteConfirm": "이 대화를 삭제할까요? 되돌릴 수 없습니다."
+  },
+  "error": {
+    "answer": "어시스턴트가 답변하지 못했습니다.",
+    "load": "불러오지 못했습니다.",
+    "save": "저장하지 못했습니다.",
+    "delete": "대화를 삭제하지 못했습니다.",
+    "tooManySearches": "검색을 너무 많이 했습니다. 다른 방식으로 질문해 주세요.",
+    "postNotFound": "현재 페르소나에서 이 게시물을 찾지 못했습니다.",
+    "personaNotFound": "이 페르소나 또는 항목을 찾지 못했습니다."
+  },
+  "note": {
+    "cancelled": "취소했습니다. 더 변경된 내용은 없습니다.",
+    "partial": "완료했습니다. 일부 항목은 저장되지 않았습니다."
+  },
+  "card": {
+    "untitled": "이름 없음",
+    "cancel": "취소",
+    "finish": "나머지 없이 완료",
+    "retry": "다시 시도",
+    "saving": "저장 중...",
+    "addPhotos": "사진 추가",
+    "removePhoto": "사진 삭제",
+    "listHint": "하나씩 입력하고 Enter를 누르세요",
+    "tooLong": "최대 {{max}}자",
+    "partlySaved": "일부 항목을 저장하지 못했습니다:",
+    "personaPartlySaved": "페르소나는 만들었지만 일부 항목을 저장하지 못했습니다:"
+  },
+  "field": {
+    "title": "제목",
+    "description": "내용",
+    "displayName": "이름",
+    "headline": "한 줄 소개",
+    "bio": "자기소개",
+    "skills": "기술",
+    "hobbies": "취미",
+    "languages": "언어"
+  },
+  "action": {
+    "CREATE_POST": {
+      "title": "새 게시물",
+      "submit": "게시",
+      "done": "게시물을 올렸습니다."
+    },
+    "UPDATE_POST": {
+      "title": "게시물 수정",
+      "submit": "저장",
+      "done": "게시물을 수정했습니다."
+    },
+    "DELETE_POST": {
+      "title": "게시물 삭제",
+      "submit": "삭제",
+      "done": "게시물을 삭제했습니다.",
+      "warning": "이 게시물과 사진, 댓글이 삭제됩니다. 되돌릴 수 없습니다."
+    },
+    "CREATE_PERSONA": {
+      "title": "새 페르소나",
+      "submit": "만들기",
+      "done": "페르소나를 만들었습니다."
+    },
+    "UPDATE_PERSONA": {
+      "title": "페르소나 수정",
+      "submit": "저장",
+      "done": "페르소나를 수정했습니다."
+    },
+    "DEACTIVATE_PERSONA": {
+      "title": "페르소나 숨기기",
+      "submit": "숨기기",
+      "done": "페르소나를 숨겼습니다.",
+      "warning": "페르소나와 게시물이 숨겨집니다. 나중에 이 대화에서 복원할 수 있습니다."
+    },
+    "ACTIVATE_PERSONA": {
+      "title": "페르소나 복원",
+      "submit": "복원",
+      "done": "페르소나를 복원했습니다."
+    },
+    "ADD_PERSONA_DETAILS": {
+      "title": "항목 추가",
+      "submit": "추가",
+      "done": "항목을 추가했습니다."
+    },
+    "REMOVE_PERSONA_DETAIL": {
+      "title": "항목 삭제",
+      "submit": "삭제",
+      "done": "항목을 삭제했습니다."
+    }
+  },
+  "page": {
+    "HOME": "홈",
+    "PERSONAS": "모든 페르소나",
+    "PERSONA": "페르소나",
+    "ACCOUNT": "계정"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "title": "AI assistant",
+  "actingAs": "Acting as {{name}}",
+  "newChat": "New chat",
+  "back": "Back",
+  "close": "Close",
+  "placeholder": "Ask or tell me what to do",
+  "noPersona": "Create a persona first",
+  "send": "Send",
+  "retry": "Try again",
+  "older": "Older messages",
+  "status": {
+    "thinking": "Thinking...",
+    "searching": "Searching...",
+    "loading": "Loading..."
+  },
+  "empty": {
+    "title": "How can I help?",
+    "description": "I can write posts, find posts and manage your personas. You confirm every change."
+  },
+  "suggestion": {
+    "writePost": "Help me write a post",
+    "improvePersona": "Improve my headline and bio",
+    "findPosts": "Find posts for me"
+  },
+  "history": {
+    "title": "Chat history",
+    "empty": "No chats yet",
+    "more": "Show more",
+    "delete": "Delete chat",
+    "deleteConfirm": "Delete this chat? This cannot be undone."
+  },
+  "error": {
+    "answer": "The assistant could not answer.",
+    "load": "Could not load this.",
+    "save": "Could not save this.",
+    "delete": "Could not delete the chat.",
+    "tooManySearches": "I searched too many times. Please ask in a different way.",
+    "postNotFound": "I could not find this post in the current persona.",
+    "personaNotFound": "I could not find this persona or detail."
+  },
+  "note": {
+    "cancelled": "Cancelled. Nothing more was changed.",
+    "partial": "Finished. Some details were not saved."
+  },
+  "card": {
+    "untitled": "No name",
+    "cancel": "Cancel",
+    "finish": "Finish without them",
+    "retry": "Try again",
+    "saving": "Saving...",
+    "addPhotos": "Add photos",
+    "removePhoto": "Remove photo",
+    "listHint": "Press Enter after each one",
+    "tooLong": "Up to {{max}} characters",
+    "partlySaved": "Some details could not be saved:",
+    "personaPartlySaved": "The persona was created, but some details could not be saved:"
+  },
+  "field": {
+    "title": "Title",
+    "description": "Text",
+    "displayName": "Name",
+    "headline": "Headline",
+    "bio": "Bio",
+    "skills": "Skills",
+    "hobbies": "Hobbies",
+    "languages": "Languages"
+  },
+  "action": {
+    "CREATE_POST": {
+      "title": "New post",
+      "submit": "Post",
+      "done": "Post created."
+    },
+    "UPDATE_POST": {
+      "title": "Edit post",
+      "submit": "Save",
+      "done": "Post updated."
+    },
+    "DELETE_POST": {
+      "title": "Delete post",
+      "submit": "Delete",
+      "done": "Post deleted.",
+      "warning": "This post, its photos and comments will be deleted. This cannot be undone."
+    },
+    "CREATE_PERSONA": {
+      "title": "New persona",
+      "submit": "Create",
+      "done": "Persona created."
+    },
+    "UPDATE_PERSONA": {
+      "title": "Edit persona",
+      "submit": "Save",
+      "done": "Persona updated."
+    },
+    "DEACTIVATE_PERSONA": {
+      "title": "Hide persona",
+      "submit": "Hide",
+      "done": "Persona hidden.",
+      "warning": "The persona and its posts will be hidden. You can restore it later in this chat."
+    },
+    "ACTIVATE_PERSONA": {
+      "title": "Restore persona",
+      "submit": "Restore",
+      "done": "Persona restored."
+    },
+    "ADD_PERSONA_DETAILS": {
+      "title": "Add details",
+      "submit": "Add",
+      "done": "Details added."
+    },
+    "REMOVE_PERSONA_DETAIL": {
+      "title": "Remove detail",
+      "submit": "Remove",
+      "done": "Detail removed."
+    }
+  },
+  "page": {
+    "HOME": "Home",
+    "PERSONAS": "All personas",
+    "PERSONA": "Persona",
+    "ACCOUNT": "Account"
+  }
+}
