@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z as zod } from 'zod';
 import { enqueueSnackbar } from 'notistack';
@@ -21,8 +21,10 @@ import { getApiErrorMessage } from '../../api/axios';
 import { fetchPersona, updatePersona } from '../../api/services/personaService';
 import { useTranslate } from '../../locales';
 import { formatDateTime } from '../../utils/formatTime';
+import { NETWORK_CHOICES } from '../../utils/network';
 import { resolvePersonaAvatarUrl } from '../../utils/personaMedia';
 import { PersonaAvatarUpload } from './PersonaAvatarUpload';
+import { PersonaNetworkPicker } from './PersonaNetworkPicker';
 import { RouterLink } from '../../routes/components/RouterLink';
 import { paths } from '../../routes/paths';
 
@@ -32,6 +34,7 @@ const editSchema = zod.object({
   displayName: zod.string().max(150).optional(),
   headline: zod.string().max(255).optional(),
   bio: zod.string().max(5000).optional(),
+  network: zod.enum(NETWORK_CHOICES),
 });
 
 function personaToFormValues(persona) {
@@ -39,6 +42,7 @@ function personaToFormValues(persona) {
     displayName: persona?.displayName?.trim() || '',
     headline: persona?.headline?.trim() || '',
     bio: persona?.bio?.trim() || '',
+    network: persona?.network || 'BOTH',
   };
 }
 
@@ -96,6 +100,7 @@ export function PersonaEditPanel({ personaId, avatarCacheBust, onClose, onSaved 
       displayName: data.displayName?.trim() || null,
       headline: data.headline?.trim() || null,
       bio: data.bio?.trim() || null,
+      network: data.network,
     };
 
     try {
@@ -108,6 +113,7 @@ export function PersonaEditPanel({ personaId, avatarCacheBust, onClose, onSaved 
               displayName: body.displayName,
               headline: body.headline,
               bio: body.bio,
+              network: body.network,
             }
           : prev
       );
@@ -188,6 +194,18 @@ export function PersonaEditPanel({ personaId, avatarCacheBust, onClose, onSaved 
               <Field.Text name="displayName" label={l('displayName')} />
               <Field.Text name="headline" label={l('headline')} />
               <Field.Text name="bio" label={l('bio')} multiline minRows={4} />
+              <Controller
+                name="network"
+                control={methods.control}
+                render={({ field }) => (
+                  <PersonaNetworkPicker
+                    value={field.value}
+                    savedValue={meta?.network}
+                    onChange={field.onChange}
+                    disabled={saving}
+                  />
+                )}
+              />
 
               <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end', flexWrap: 'wrap' }}>
                 <Button

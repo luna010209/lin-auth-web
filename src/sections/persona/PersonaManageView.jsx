@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z as zod } from 'zod';
 import { enqueueSnackbar } from 'notistack';
@@ -28,6 +28,7 @@ import {
 } from '../../api/services/personaService';
 import { PersonaEditPanel } from './PersonaEditPanel';
 import { PersonaCardGrid } from './PersonaCardGrid';
+import { PersonaNetworkPicker } from './PersonaNetworkPicker';
 import { useActivePersona } from './context/ActivePersonaContext';
 import { useAuthContext } from '../../auth/hooks';
 import { useRouter } from '../../routes/hooks/useRouter';
@@ -35,6 +36,7 @@ import { useSearchParams } from '../../routes/hooks/useSearchParams';
 import { paths } from '../../routes/paths';
 import { useHeicConverter } from '../../hooks/useHeicConverter';
 import { useTranslate } from '../../locales';
+import { NETWORK_CHOICES } from '../../utils/network';
 import { PHOTO_ACCEPT } from '../../utils/photoFile';
 
 // ----------------------------------------------------------------------
@@ -43,6 +45,7 @@ const createSchema = zod.object({
   displayName: zod.string().max(150).optional(),
   headline: zod.string().max(255).optional(),
   bio: zod.string().max(5000).optional(),
+  network: zod.enum(NETWORK_CHOICES),
   avatar: zod
     .custom((value) => value == null || value instanceof File, {
       message: 'Invalid avatar file',
@@ -77,6 +80,7 @@ export function PersonaManageView() {
       displayName: '',
       headline: '',
       bio: '',
+      network: 'SOCIAL',
       avatar: null,
     },
   });
@@ -86,6 +90,7 @@ export function PersonaManageView() {
       displayName: user?.displayName?.trim() || '',
       headline: '',
       bio: '',
+      network: 'SOCIAL',
       avatar: null,
     });
     setCreateOpen(true);
@@ -178,6 +183,7 @@ export function PersonaManageView() {
       displayName: data.displayName?.trim() || null,
       headline: data.headline?.trim() || null,
       bio: data.bio?.trim() || null,
+      network: data.network,
     };
 
     try {
@@ -351,6 +357,13 @@ export function PersonaManageView() {
             <Field.Text name="displayName" label={l('displayName')} />
             <Field.Text name="headline" label={l('headline')} />
             <Field.Text name="bio" label={l('bio')} multiline rows={4} />
+            <Controller
+              name="network"
+              control={methods.control}
+              render={({ field }) => (
+                <PersonaNetworkPicker value={field.value} onChange={field.onChange} disabled={saving} />
+              )}
+            />
           </DialogContent>
           <DialogActions>
             {!(onboarding && rows.length === 0) && (

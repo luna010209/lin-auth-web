@@ -7,8 +7,6 @@ dayjs.extend(utc);
 
 // ----------------------------------------------------------------------
 
-export const FEED_MODES = ['SOCIAL', 'PROFESSIONAL'];
-
 export const FEED_SORTS = ['FOR_YOU', 'CREATED_DESC'];
 
 export const REACTIONS = [

@@ -22,7 +22,7 @@ import { shortTimeAgo } from './feedUtils';
 
 const PAGE_SIZE = 20;
 
-export function PostComments({ post, viewer, onCommentAdded }) {
+export function PostComments({ post, viewer, onCommentAdded, onCommentDeleted }) {
   const { t } = useTranslate('feed');
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -111,7 +111,7 @@ export function PostComments({ post, viewer, onCommentAdded }) {
                         onClick={async () => {
                           try {
                             await deletePostComment(viewer.id, post.id, comment.id);
-                            onCommentAdded();
+                            onCommentDeleted();
                             await load();
                           } catch (error) {
                             enqueueSnackbar(getApiErrorMessage(error, t('comments.deleteFail')), {

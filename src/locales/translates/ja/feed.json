@@ -22,7 +22,8 @@
     "modeLabel": "フィード",
     "mode": {
       "SOCIAL": "ソーシャル",
-      "PROFESSIONAL": "プロフェッショナル"
+      "PROFESSIONAL": "プロフェッショナル",
+      "BOTH": "両方"
     },
     "sort": {
       "FOR_YOU": "おすすめ",
@@ -44,6 +45,7 @@
     }
   },
   "composer": {
+    "postTo": "投稿先",
     "placeholder": "いまどうしてる？",
     "post": "投稿",
     "posting": "投稿中…",

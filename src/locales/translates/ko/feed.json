@@ -22,7 +22,8 @@
     "modeLabel": "피드",
     "mode": {
       "SOCIAL": "소셜",
-      "PROFESSIONAL": "프로페셔널"
+      "PROFESSIONAL": "프로페셔널",
+      "BOTH": "둘 다"
     },
     "sort": {
       "FOR_YOU": "추천",
@@ -44,6 +45,7 @@
     }
   },
   "composer": {
+    "postTo": "게시할 피드",
     "placeholder": "새로운 소식이 있나요?",
     "post": "게시",
     "posting": "게시 중…",

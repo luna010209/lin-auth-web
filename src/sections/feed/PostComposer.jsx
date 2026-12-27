@@ -11,22 +11,34 @@ import Stack from '@mui/material/Stack';
 import { getApiErrorMessage } from '../../api/axios';
 import { createPersonaPostWithMedia } from '../../api/services/personaResources';
 import { Iconify } from '../../components/iconify';
+import { NetworkToggle } from '../../components/networkToggle/NetworkToggle';
 import { useHeicConverter } from '../../hooks/useHeicConverter';
 import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
 import { useTranslate } from '../../locales';
+import { postChoicesOf } from '../../utils/network';
 import { PHOTO_ACCEPT_ATTR, isPhoto } from '../../utils/photoFile';
 
 // ----------------------------------------------------------------------
 
 const MAX_IMAGES = 10;
 
-/** "What's new?" box at the top of the feed. The ref points at the text input. */
-export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted }, inputRef) {
+/**
+ * "What's new?" box at the top of the feed. The ref points at the text input.
+ * A post goes to the open feed, unless the user chooses another option.
+ */
+export const PostComposer = forwardRef(function PostComposer(
+  { viewer, feedMode, onPosted },
+  inputRef
+) {
   const { t } = useTranslate('feed');
   const fileInputRef = useRef(null);
   const [text, setText] = useState('');
   const [files, setFiles] = useState([]);
   const [posting, setPosting] = useState(false);
+  const [choice, setChoice] = useState(null); // { feedMode, network }, only for the feed it was made in
+  const networks = postChoicesOf(viewer.network);
+  const network =
+    choice?.feedMode === feedMode && networks.includes(choice.network) ? choice.network : feedMode;
   const { convert, converting } = useHeicConverter();
 
   const previews = useMemo(() => files.map((file) => URL.createObjectURL(file)), [files]);
@@ -49,13 +61,14 @@ export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted 
       setPosting(true);
       await createPersonaPostWithMedia(
         viewer.id,
-        { description: text.trim() || undefined },
+        { network, description: text.trim() || undefined },
         files
       );
       setText('');
       setFiles([]);
       enqueueSnackbar(t('composer.success'), { variant: 'success' });
-      onPosted?.();
+      setChoice(null);
+      onPosted?.(network);
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, t('composer.fail')), { variant: 'error' });
     } finally {
@@ -119,6 +132,14 @@ export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted 
             ))}
           </Box>
         )}
+
+        <NetworkToggle
+          label={t('composer.postTo')}
+          options={networks}
+          value={network}
+          onChange={(next) => setChoice({ feedMode, network: next })}
+          disabled={posting}
+        />
 
         <Stack direction="row" sx={{ mt: 0.5, ml: -1, alignItems: 'center' }}>
           <input

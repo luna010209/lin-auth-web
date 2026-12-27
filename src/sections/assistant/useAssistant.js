@@ -48,9 +48,10 @@ const toHistoryEntries = (page) =>
 
 function buildContext(persona, language) {
   const headline = persona.headline ? `, headline '${persona.headline}'` : '';
+  const type = persona.network ? `, type ${persona.network}` : '';
   return (
     `Today: ${dayjs().format('YYYY-MM-DD')}. ` +
-    `Current persona: id ${persona.id}, name ${persona.displayName || 'not set'}${headline}. ` +
+    `Current persona: id ${persona.id}, name ${persona.displayName || 'not set'}${headline}${type}. ` +
     `App language: ${language.toUpperCase()}.`
   );
 }
@@ -112,7 +113,7 @@ export function useAssistant() {
 
   const openCard = async (action, id, isCurrent) => {
     try {
-      const next = await prepareCard(action, personaId);
+      const next = await prepareCard(action, persona);
       if (!next || !isCurrent()) return;
       setCard((current) => (isSameCard(current, next) ? { ...next, files: current.files } : next));
     } catch (cause) {
@@ -198,7 +199,7 @@ export function useAssistant() {
         }
 
         setStatus('searching');
-        const content = await runSearch(action, personaId);
+        const content = await runSearch(action, persona);
         if (!isCurrent()) return;
         searches += 1;
         message = { role: 'RESULT', action: action.name, content };

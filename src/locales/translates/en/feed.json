@@ -22,7 +22,8 @@
     "modeLabel": "Feed",
     "mode": {
       "SOCIAL": "Social",
-      "PROFESSIONAL": "Professional"
+      "PROFESSIONAL": "Professional",
+      "BOTH": "Both"
     },
     "sort": {
       "FOR_YOU": "For you",
@@ -44,6 +45,7 @@
     }
   },
   "composer": {
+    "postTo": "Post to",
     "placeholder": "What's new?",
     "post": "Post",
     "posting": "Posting…",

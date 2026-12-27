@@ -7,11 +7,13 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
 import { UploadAvatar } from '../../components/hookForm/rhfUpload/UploadAvatar';
+import { NetworkToggle } from '../../components/networkToggle/NetworkToggle';
 import { PhotoPicker } from '../../components/photoPicker/PhotoPicker';
 import { useHeicConverter } from '../../hooks/useHeicConverter';
 import { useTranslate } from '../../locales';
 import { formatDateTime } from '../../utils/formatTime';
 import { MAX_POST_PHOTOS, PHOTO_ACCEPT } from '../../utils/photoFile';
+import { PersonaNetworkPicker } from '../persona/PersonaNetworkPicker';
 import {
   FIELD_CONFIG,
   canSubmit,
@@ -19,6 +21,7 @@ import {
   hasAvatar,
   hasPhotos,
   isPartlySaved,
+  isPersonaAction,
   isTooLong,
 } from './assistantActions';
 
@@ -53,11 +56,31 @@ function AvatarPicker({ files, onPick, disabled, converting }) {
   );
 }
 
-function CardField({ field, value, onChange, disabled }) {
+function CardField({ card, field, value, onChange, disabled }) {
   const { t } = useTranslate('assistant');
+  const { t: tFeed } = useTranslate('feed');
   const { t: tPersona } = useTranslate('persona');
-  const { list, options, multiline, maxLength, required } = FIELD_CONFIG[field];
+  const { list, choices, options, multiline, maxLength, required } = FIELD_CONFIG[field];
   const label = PERSONA_FIELDS.includes(field) ? tPersona(`label.${field}`) : t(`field.${field}`);
+
+  if (choices) {
+    return isPersonaAction(card.name) ? (
+      <PersonaNetworkPicker
+        value={value}
+        savedValue={card.target ? card.original[field] : null}
+        onChange={onChange}
+        disabled={disabled}
+      />
+    ) : (
+      <NetworkToggle
+        label={tFeed('composer.postTo')}
+        options={card.networks}
+        value={value}
+        onChange={onChange}
+        disabled={disabled}
+      />
+    );
+  }
 
   if (list) {
     return (
@@ -158,6 +181,7 @@ export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving
       {formFields(card).map((field) => (
         <CardField
           key={field}
+          card={card}
           field={field}
           value={card.values[field]}
           onChange={(value) => onChange({ ...card, values: { ...card.values, [field]: value } })}

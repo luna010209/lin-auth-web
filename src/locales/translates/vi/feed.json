@@ -22,7 +22,8 @@
     "modeLabel": "Bảng tin",
     "mode": {
       "SOCIAL": "Xã hội",
-      "PROFESSIONAL": "Công việc"
+      "PROFESSIONAL": "Công việc",
+      "BOTH": "Cả hai"
     },
     "sort": {
       "FOR_YOU": "Dành cho bạn",
@@ -44,6 +45,7 @@
     }
   },
   "composer": {
+    "postTo": "Đăng lên",
     "placeholder": "Có gì mới?",
     "post": "Đăng",
     "posting": "Đang đăng…",

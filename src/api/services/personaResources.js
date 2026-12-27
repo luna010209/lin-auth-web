@@ -79,9 +79,14 @@ export const listPersonaPosts = async (personaId, params = {}) =>
 export const getPersonaPost = async (personaId, postId) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/post/${postId}`));
 
-/** Build POST /persona/{id}/post body (title, description, optional image files). */
-export async function buildPersonaPostCreateBody({ title, description, imageFiles = [] } = {}) {
-  const body = {};
+/** Build POST /persona/{id}/post body (network, title, description, optional image files). */
+export async function buildPersonaPostCreateBody({
+  network,
+  title,
+  description,
+  imageFiles = [],
+} = {}) {
+  const body = { network };
   const trimmedTitle = typeof title === 'string' ? title.trim() : '';
   const trimmedDescription = typeof description === 'string' ? description.trim() : '';
 

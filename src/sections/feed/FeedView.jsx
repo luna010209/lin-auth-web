@@ -17,8 +17,9 @@ import { useRouter } from '../../routes/hooks/useRouter';
 import { useSearchParams } from '../../routes/hooks/useSearchParams';
 import { paths } from '../../routes/paths';
 import { FEED_MODE_KEY } from '../../storage/keys';
+import { NETWORKS, feedsOf } from '../../utils/network';
 import { useActivePersona } from '../persona/context/ActivePersonaContext';
-import { FEED_MODES, FEED_SORTS } from './feedUtils';
+import { FEED_SORTS } from './feedUtils';
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
 import { PostDialog } from './PostDialog';
@@ -30,9 +31,9 @@ const PAGE_SIZE = 15;
 function readStoredMode() {
   try {
     const stored = localStorage.getItem(FEED_MODE_KEY);
-    return FEED_MODES.includes(stored) ? stored : FEED_MODES[0];
+    return NETWORKS.includes(stored) ? stored : NETWORKS[0];
   } catch {
-    return FEED_MODES[0];
+    return NETWORKS[0];
   }
 }
 
@@ -64,7 +65,7 @@ export function FeedView() {
   const location = useLocation();
   const { personas, activePersona, loading: personaLoading, dataVersion } = useActivePersona();
 
-  const [mode, setMode] = useState(readStoredMode);
+  const [chosenMode, setChosenMode] = useState(readStoredMode);
   const [sort, setSort] = useState(FEED_SORTS[0]);
   const [feed, setFeed] = useState({ items: [], nextCursor: null, hasNext: false });
   const [status, setStatus] = useState('loading'); // loading | ready | error
@@ -76,6 +77,9 @@ export function FeedView() {
   const requestRef = useRef(0);
 
   const viewerId = activePersona?.id ?? null;
+  // A persona may use only one of the feeds
+  const feeds = feedsOf(activePersona?.network);
+  const mode = feeds.includes(chosenMode) ? chosenMode : feeds[0];
 
   const loadFirstPage = useCallback(async () => {
     if (viewerId == null) return;
@@ -167,12 +171,18 @@ export function FeedView() {
   };
 
   const changeMode = (next) => {
-    setMode(next);
+    setChosenMode(next);
     try {
       localStorage.setItem(FEED_MODE_KEY, next);
     } catch {
       // not persisted
     }
+  };
+
+  // Shows the new post, also when it only went to the other feed.
+  const handlePosted = (network) => {
+    if (feedsOf(network).includes(mode)) loadFirstPage();
+    else changeMode(network);
   };
 
   const patchPost = useCallback((postId, patch) => {
@@ -288,7 +298,7 @@ export function FeedView() {
             aria-label={t('feed.modeLabel')}
             sx={{ p: 0.5, display: 'flex', borderRadius: 999, bgcolor: 'background.neutral' }}
           >
-            {FEED_MODES.map((value) => {
+            {feeds.map((value) => {
               const selected = value === mode;
               return (
                 <ButtonBase
@@ -336,7 +346,12 @@ export function FeedView() {
         </Box>
 
         {activePersona && (
-          <PostComposer ref={composerRef} viewer={activePersona} onPosted={loadFirstPage} />
+          <PostComposer
+            ref={composerRef}
+            viewer={activePersona}
+            feedMode={mode}
+            onPosted={handlePosted}
+          />
         )}
 
         {renderBody()}

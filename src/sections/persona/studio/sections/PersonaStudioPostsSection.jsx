@@ -18,6 +18,7 @@ import { alpha } from '@mui/material/styles';
 
 import { Iconify } from '../../../../components/iconify';
 import { EmptyContent } from '../../../../components/emptyContent/EmptyContent';
+import { NetworkToggle } from '../../../../components/networkToggle/NetworkToggle';
 import { PhotoPicker } from '../../../../components/photoPicker/PhotoPicker';
 import { getApiErrorMessage } from '../../../../api/axios';
 import {
@@ -37,10 +38,13 @@ import { POST_REACTIONS } from '../personaStudioConfig';
 import { useHeicConverter } from '../../../../hooks/useHeicConverter';
 import { useTranslate } from '../../../../locales';
 import { formatDateTime } from '../../../../utils/formatTime';
+import { feedsOf, postChoicesOf } from '../../../../utils/network';
 import { MAX_POST_PHOTOS } from '../../../../utils/photoFile';
 import { PostMedia } from '../../../feed/PostMedia';
+import { useActivePersona } from '../../context/ActivePersonaContext';
 
 function PostCard({ post, personaId, s, onRefresh }) {
+  const { t: tFeed } = useTranslate('feed');
   const [expanded, setExpanded] = useState(false);
   const [comments, setComments] = useState([]);
   const [commentBody, setCommentBody] = useState('');
@@ -67,7 +71,13 @@ function PostCard({ post, personaId, s, onRefresh }) {
           <Typography variant="h6">{post.title || s('posts.untitled')}</Typography>
           <Typography variant="caption" color="text.secondary">{formatDateTime(post.createdAt)}</Typography>
         </Box>
-        {post.saved && <Chip size="small" color="warning" label={s('posts.saved')} />}
+        <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
+          {post.network &&
+            feedsOf(post.network).map((feed) => (
+              <Chip key={feed} size="small" variant="outlined" label={tFeed(`feed.mode.${feed}`)} />
+            ))}
+          {post.saved && <Chip size="small" color="warning" label={s('posts.saved')} />}
+        </Stack>
       </Stack>
       {post.description && (
         <Typography variant="body2" sx={{ mt: 1.5, whiteSpace: 'pre-wrap' }}>{post.description}</Typography>
@@ -153,12 +163,20 @@ export function PersonaStudioPostsSection({ personaId }) {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [composerOpen, setComposerOpen] = useState(false);
+  const { t: tFeed } = useTranslate('feed');
+  const { personas } = useActivePersona();
+  const personaNetwork = personas.find((persona) => persona.id === personaId)?.network;
+  const networks = postChoicesOf(personaNetwork);
+  const feeds = feedsOf(personaNetwork);
+  const [chosenNetwork, setNetwork] = useState(null);
+  const network = networks.includes(chosenNetwork) ? chosenNetwork : networks[0];
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [files, setFiles] = useState([]);
   const [publishing, setPublishing] = useState(false);
   const { convert, converting } = useHeicConverter();
-  const [feedMode, setFeedMode] = useState('SOCIAL');
+  const [chosenFeed, setFeedMode] = useState(null);
+  const feedMode = feeds.includes(chosenFeed) ? chosenFeed : feeds[0];
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -189,7 +207,11 @@ export function PersonaStudioPostsSection({ personaId }) {
       setPublishing(true);
       await createPersonaPostWithMedia(
         personaId,
-        { title: title.trim() || undefined, description: description.trim() || undefined },
+        {
+          network,
+          title: title.trim() || undefined,
+          description: description.trim() || undefined,
+        },
         files
       );
       enqueueSnackbar(s('posts.published'), { variant: 'success' });
@@ -220,13 +242,21 @@ export function PersonaStudioPostsSection({ personaId }) {
       </Tabs>
       {tab === 1 && (
         <TextField select size="small" label={s('posts.feedMode')} value={feedMode} onChange={(e) => setFeedMode(e.target.value)} sx={{ mb: 2, minWidth: 200 }}>
-          <MenuItem value="SOCIAL">SOCIAL</MenuItem>
-          <MenuItem value="PROFESSIONAL">PROFESSIONAL</MenuItem>
+          {feeds.map((feed) => (
+            <MenuItem key={feed} value={feed}>{tFeed(`feed.mode.${feed}`)}</MenuItem>
+          ))}
         </TextField>
       )}
       <Collapse in={composerOpen}>
         <Card sx={{ p: 2, mb: 2, bgcolor: 'primary.lighter' }}>
           <Stack spacing={2}>
+            <NetworkToggle
+              label={tFeed('composer.postTo')}
+              options={networks}
+              value={network}
+              onChange={setNetwork}
+              disabled={publishing}
+            />
             <TextField label={s('posts.title')} value={title} onChange={(e) => setTitle(e.target.value)} fullWidth />
             <TextField label={s('description')} value={description} onChange={(e) => setDescription(e.target.value)} multiline minRows={3} fullWidth />
             <PhotoPicker

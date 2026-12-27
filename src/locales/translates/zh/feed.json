@@ -22,7 +22,8 @@
     "modeLabel": "动态",
     "mode": {
       "SOCIAL": "社交",
-      "PROFESSIONAL": "职业"
+      "PROFESSIONAL": "职业",
+      "BOTH": "两者"
     },
     "sort": {
       "FOR_YOU": "推荐",
@@ -44,6 +45,7 @@
     }
   },
   "composer": {
+    "postTo": "发布到",
     "placeholder": "有什么新鲜事？",
     "post": "发布",
     "posting": "发布中…",

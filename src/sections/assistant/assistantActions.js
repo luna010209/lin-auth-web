@@ -21,6 +21,7 @@ import {
   updatePersonaAvatar,
 } from '../../api/services/personaService';
 import { paths } from '../../routes/paths';
+import { NETWORK_CHOICES, feedsOf, postChoicesOf } from '../../utils/network';
 import { LANGUAGE_OPTIONS, PERSONA_STUDIO_SECTIONS } from '../persona/studio/personaStudioConfig';
 
 // ----------------------------------------------------------------------
@@ -35,14 +36,21 @@ export const OPEN_PAGE = 'OPEN_PAGE';
 const PERSONA_ID = { description: 'Id of the persona', required: true };
 const POST_ID = { description: 'Id of the post', required: true };
 
-export const SERVICE = 'Personal profiles (personas) and posts shared with followers';
+export const SERVICE = 'Personal profiles (personas) and posts for followers (SOCIAL) or work connections (PROFESSIONAL)';
 
 export const ACTIONS = [
   {
     name: 'FIND_POSTS_FOR_ME',
     description:
-      'Finds recommended posts from the people the current persona follows. It cannot search by topic.',
+      'Finds recommended posts for the current persona. It cannot search by topic.',
     confirm: false,
+    fields: {
+      network: {
+        description:
+          'SOCIAL finds posts from people the persona follows, PROFESSIONAL finds posts about work from its connections. Only use what the current persona can use. Leave out for its first feed',
+        options: ['SOCIAL', 'PROFESSIONAL'],
+      },
+    },
   },
   {
     name: 'FIND_MY_POSTS',
@@ -59,6 +67,12 @@ export const ACTIONS = [
     name: 'CREATE_POST',
     description: 'Creates a post for the current persona. The user adds photos in the form.',
     fields: {
+      network: {
+        description:
+          'Where the post appears. SOCIAL is a short, personal post for followers, PROFESSIONAL is a post about work for connections, BOTH shows one post in both feeds. Only use what the current persona can use. Leave out when the user did not make it clear; the user chooses in the form',
+        required: true,
+        options: NETWORK_CHOICES,
+      },
       title: { description: 'Title, up to 255 characters', required: true },
       description: { description: 'Text of the post', required: true },
     },
@@ -101,11 +115,16 @@ export const ACTIONS = [
       displayName: { description: 'Name to show, up to 150 characters', required: true },
       headline: { description: 'One line about the person, up to 255 characters' },
       bio: { description: 'Longer text about the person, up to 5000 characters' },
+      network: {
+        description:
+          'Type of the persona. SOCIAL is for personal posts and followers, PROFESSIONAL is for work posts and connections, BOTH is for the two together. Leave out for SOCIAL',
+        options: NETWORK_CHOICES,
+      },
     },
   },
   {
     name: 'UPDATE_PERSONA',
-    description: 'Changes the name, headline or bio of a persona',
+    description: 'Changes the name, headline, bio or type of a persona',
     fields: {
       personaId: PERSONA_ID,
       displayName: {
@@ -117,6 +136,11 @@ export const ACTIONS = [
       bio: {
         description:
           'The complete new bio, up to 5000 characters. Leave out when it does not change',
+      },
+      network: {
+        description:
+          'New type. Posts of a type that is turned off are hidden, not deleted. Leave out when it does not change',
+        options: NETWORK_CHOICES,
       },
     },
   },
@@ -194,6 +218,7 @@ export const ACTIONS = [
 
 /** How the form shows each field. A list field holds an array of texts. */
 export const FIELD_CONFIG = {
+  network: { required: true, choices: NETWORK_CHOICES },
   title: { maxLength: 255, required: true },
   description: { multiline: true },
   displayName: { maxLength: 150, required: true },
@@ -205,10 +230,10 @@ export const FIELD_CONFIG = {
 };
 
 const FORM_FIELDS = {
-  CREATE_POST: ['title', 'description'],
+  CREATE_POST: ['network', 'title', 'description'],
   UPDATE_POST: ['title', 'description'],
-  CREATE_PERSONA: ['displayName', 'headline', 'bio'],
-  UPDATE_PERSONA: ['displayName', 'headline', 'bio'],
+  CREATE_PERSONA: ['displayName', 'headline', 'bio', 'network'],
+  UPDATE_PERSONA: ['displayName', 'headline', 'bio', 'network'],
   ADD_PERSONA_DETAILS: ['skills', 'hobbies', 'languages'],
 };
 
@@ -304,8 +329,9 @@ async function fetchDetails(personaId) {
  *
  * Returns null when an id is missing, and throws TargetNotFoundError when there is no such item.
  */
-export async function prepareCard(action, currentPersonaId) {
+export async function prepareCard(action, currentPersona) {
   const { name } = action;
+  const currentPersonaId = currentPersona.id;
   const data = action.data ?? {};
 
   if (!ACTIONS.some((option) => option.name === name)) return null;
@@ -314,6 +340,7 @@ export async function prepareCard(action, currentPersonaId) {
   let target = null; // { id, label }
   let original = {};
   let existing = null;
+  const networks = name === 'CREATE_POST' ? postChoicesOf(currentPersona.network) : NETWORK_CHOICES;
 
   if (name === 'UPDATE_POST' || name === 'DELETE_POST') {
     const post = await findOwnPost(currentPersonaId, data.postId);
@@ -333,8 +360,12 @@ export async function prepareCard(action, currentPersonaId) {
       displayName: persona.displayName ?? '',
       headline: persona.headline ?? '',
       bio: persona.bio ?? '',
+      network: persona.network ?? 'BOTH',
     };
   }
+
+  // The same start value as in the form on the page
+  if (name === 'CREATE_PERSONA') original = { network: 'SOCIAL' };
 
   if (name === 'ADD_PERSONA_DETAILS') {
     existing = await fetchDetails(target.id);
@@ -349,9 +380,14 @@ export async function prepareCard(action, currentPersonaId) {
 
   const values = {};
   (FORM_FIELDS[name] ?? []).forEach((field) => {
-    values[field] = FIELD_CONFIG[field].list
+    const { list, choices } = FIELD_CONFIG[field];
+    values[field] = list
       ? toItems(field, data[field])
       : String(data[field] ?? original[field] ?? '');
+    // Without a valid choice the field is empty, so the user has to choose
+    if (choices && !networks.includes(values[field])) {
+      values[field] = original[field] ?? (networks.length === 1 ? networks[0] : '');
+    }
   });
 
   if (existing) {
@@ -367,6 +403,7 @@ export async function prepareCard(action, currentPersonaId) {
     target,
     original,
     existing,
+    networks,
     values,
     files: [],
     saved: null,
@@ -500,6 +537,7 @@ function postsResult(posts) {
       posts: posts.map((post) => ({
         id: post.id,
         title: post.title,
+        network: post.network,
         author: post.personaName,
         createdAt: post.createdAt,
         ...cutText(post.description, maxLength),
@@ -515,10 +553,11 @@ function personasResult(personas) {
   let result;
   do {
     result = {
-      personas: personas.map(({ id, displayName, headline, bio }) => ({
+      personas: personas.map(({ id, displayName, headline, bio, network }) => ({
         id,
         displayName,
         headline,
+        network,
         bio: bio && bio.length > maxLength ? `${bio.slice(0, maxLength)}...` : bio,
       })),
     };
@@ -527,10 +566,16 @@ function personasResult(personas) {
   return result;
 }
 
-async function search(name, data, personaId) {
+async function search(name, data, persona) {
+  const personaId = persona.id;
   switch (name) {
     case 'FIND_POSTS_FOR_ME': {
-      const page = await listPersonaFeed(personaId, { mode: 'SOCIAL', sort: 'FOR_YOU', limit: 10 });
+      const feeds = feedsOf(persona.network);
+      const page = await listPersonaFeed(personaId, {
+        mode: feeds.includes(data.network) ? data.network : feeds[0],
+        sort: 'FOR_YOU',
+        limit: 10,
+      });
       return postsResult(page?.items ?? []);
     }
     case 'FIND_MY_POSTS': {
@@ -561,9 +606,9 @@ async function search(name, data, personaId) {
 }
 
 /** Never throws: the assistant gets the error and can explain it. */
-export async function runSearch(action, personaId) {
+export async function runSearch(action, persona) {
   try {
-    const result = await search(action.name, action.data ?? {}, personaId);
+    const result = await search(action.name, action.data ?? {}, persona);
     const content = JSON.stringify(result);
     return content.length > MAX_RESULT_LENGTH ? content.slice(0, MAX_RESULT_LENGTH) : content;
   } catch (error) {
@@ -626,6 +671,7 @@ export async function runChange(card) {
           displayName: values.displayName.trim(),
           headline: values.headline.trim() || null,
           bio: values.bio.trim() || null,
+          network: values.network,
         });
       }
       const failed = [];

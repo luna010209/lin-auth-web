@@ -186,6 +186,9 @@ export function PostCard({ post, author, viewer, onPatch, onView, detail = false
             post={post}
             viewer={viewer}
             onCommentAdded={() => onPatch(post.id, { commentCount: commentCount + 1 })}
+            onCommentDeleted={() =>
+              onPatch(post.id, { commentCount: Math.max(0, commentCount - 1) })
+            }
           />
         )}
       </Box>
