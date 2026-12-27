@@ -195,7 +195,7 @@ export function ProfileAccountPanel({ embedded = false }) {
           <Stack spacing={2}>
             <Field.Text name="username" label={lAuth('username')} />
             <Box>
-              <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 0.5 }}>
+              <Typography variant="caption" color="text.secondary" sx={{ mb: 0.5, display: 'block' }}>
                 {l('accountReadOnlyEmail')}
               </Typography>
               <Typography variant="body1">{user?.email || '—'}</Typography>
@@ -256,7 +256,7 @@ export function ProfileAccountPanel({ embedded = false }) {
 
       <Dialog open={emailConfirmOpen} onClose={() => setEmailConfirmOpen(false)} maxWidth="xs" fullWidth>
         <Box sx={{ p: 3 }}>
-          <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+          <Typography variant="h6" sx={{ mb: 2, fontWeight: 700 }}>
             {mAuth('changeEmailConfirmTitle')}
           </Typography>
           <Typography color="text.secondary" sx={{ mb: 3 }}>

@@ -97,7 +97,7 @@ function PersonaCard({ persona, labels, onOpen, onDelete, deleteDisabled, avatar
             </Avatar>
 
             <Box sx={{ width: 1 }}>
-              <Typography variant="subtitle1" fontWeight={700} noWrap>
+              <Typography variant="subtitle1" noWrap sx={{ fontWeight: 700 }}>
                 {name}
               </Typography>
               {persona.headline?.trim() && (

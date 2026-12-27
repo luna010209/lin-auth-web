@@ -96,7 +96,7 @@ export function PostComments({ post, viewer, onCommentAdded }) {
               <Stack key={comment.id} direction="row" spacing={1.5}>
                 <PersonaAvatar persona={{ displayName: comment.personaName }} size={28} />
                 <Box sx={{ minWidth: 0, flexGrow: 1 }}>
-                  <Stack direction="row" alignItems="center" spacing={1}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                     <Typography variant="subtitle2" component="span">
                       {comment.personaName || t('post.unknownAuthor')}
                     </Typography>

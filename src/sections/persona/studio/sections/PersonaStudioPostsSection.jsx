@@ -68,7 +68,7 @@ function PostCard({ post, personaId, s, onRefresh }) {
       {post.description && (
         <Typography variant="body2" sx={{ mt: 1.5, whiteSpace: 'pre-wrap' }}>{post.description}</Typography>
       )}
-      <Stack direction="row" flexWrap="wrap" gap={1} sx={{ mt: 2 }}>
+      <Stack direction="row" sx={{ mt: 2, flexWrap: 'wrap', gap: 1 }}>
         <Button size="small" startIcon={<Iconify icon="solar:chat-round-line-bold" />} onClick={toggleComments}>
           {s('posts.comments')}
         </Button>

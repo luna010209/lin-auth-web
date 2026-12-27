@@ -58,7 +58,7 @@ export function PersonaStudioLanguagesSection({ personaId }) {
         <Button variant="contained" color="info" onClick={() => setDialogOpen(true)}>{s('add')}</Button>
       </Stack>
       {!items.length ? <EmptyContent title={s('languages.empty')} /> : (
-        <Stack direction="row" flexWrap="wrap" gap={2} useFlexGap>
+        <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 2 }}>
           {items.map((row) => (
             <Card key={row.id} sx={{ width: 140, textAlign: 'center', p: 2, borderRadius: 3 }}>
               <Typography variant="h4" sx={{ lineHeight: 1 }}>{row.language}</Typography>

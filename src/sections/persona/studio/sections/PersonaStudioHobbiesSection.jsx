@@ -56,7 +56,7 @@ export function PersonaStudioHobbiesSection({ personaId }) {
     <Box sx={{ position: 'relative', minHeight: 280 }}>
       <Typography variant="h5" sx={{ mb: 2 }}>{s('nav.hobbies')}</Typography>
       {!items.length ? <EmptyContent title={s('hobbies.empty')} /> : (
-        <Stack direction="row" flexWrap="wrap" gap={1.5} useFlexGap>
+        <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: 1.5 }}>
           {items.map((row, i) => (
             <Chip
               key={row.id}

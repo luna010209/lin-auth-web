@@ -113,7 +113,7 @@ export function PersonaStudioCertificatesSection({ personaId }) {
               <Box sx={{ p: 2 }}>
                 <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <Box>
-                    <Typography variant="subtitle1" fontWeight={700}>{row.name}</Typography>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>{row.name}</Typography>
                     {row.issuingOrganization && (
                       <Typography variant="body2" color="text.secondary">{row.issuingOrganization}</Typography>
                     )}

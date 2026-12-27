@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 28 184 184" role="img" aria-label="Lin AI">
+<path fill="#6A2FD0" d="M54 64A30 30 0 0 1 114 64V130Q114 138 118 142L122 146L90 206H80Q54 206 54 180Z"/>
+<path fill="#D6409F" d="M118 142Q122 146 130 146H172A30 30 0 0 1 172 206H80Q67 206 60.5 199.5Z"/>
+<rect x="63" y="62" width="15" height="32" rx="7.5" fill="#fff"/>
+<rect x="90" y="62" width="15" height="32" rx="7.5" fill="#fff"/>
+<path fill="#FFB020" d="M168 40Q174 78 212 84Q174 90 168 128Q162 90 124 84Q162 78 168 40Z"/>
+</svg>

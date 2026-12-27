@@ -91,7 +91,7 @@ export function PersonaStudioSkillsSection({ personaId }) {
           {items.map((row, index) => (
             <Box key={row.id}>
               <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-                <Typography fontWeight={600}>{row.name}</Typography>
+                <Typography sx={{ fontWeight: 600 }}>{row.name}</Typography>
                 <Stack direction="row" spacing={0.5}>
                   <IconButton size="small" onClick={() => move(index, -1)}><Iconify icon="solar:alt-arrow-up-bold" /></IconButton>
                   <IconButton size="small" onClick={() => move(index, 1)}><Iconify icon="solar:alt-arrow-down-bold" /></IconButton>

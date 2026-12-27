@@ -179,7 +179,7 @@ export function PersonaStudioEducationSection({ personaId }) {
                   {formatYearRange(row.startDate, row.endDate)}
                 </Typography>
                 <Card variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
-                  <Typography variant="subtitle1" fontWeight={700}>
+                  <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
                     {row.school}
                   </Typography>
                   {(row.degree || row.fieldOfStudy) && (

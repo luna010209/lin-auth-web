@@ -802,7 +802,7 @@ export function AccountDrawer({ sx, ...other }) {
           fullWidth
         >
           <Box sx={{ p: 3 }}>
-            <Typography variant="h6" fontWeight={700} sx={{ mb: 2 }}>
+            <Typography variant="h6" sx={{ mb: 2, fontWeight: 700 }}>
               {m('changeEmailConfirmTitle')}
             </Typography>
 

@@ -71,7 +71,7 @@ export function AdminDashboardView() {
         </Typography>
 
         {loading ? (
-          <Stack alignItems="center" sx={{ py: 8 }}>
+          <Stack sx={{ py: 8, alignItems: 'center' }}>
             <CircularProgress />
           </Stack>
         ) : (
