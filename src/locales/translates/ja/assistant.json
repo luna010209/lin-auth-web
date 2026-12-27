@@ -54,14 +54,11 @@
     "listHint": "1つ入力するごとにEnterを押してください",
     "tooLong": "{{max}}文字まで",
     "partlySaved": "一部の項目を保存できませんでした:",
-    "personaPartlySaved": "ペルソナは作成されましたが、一部の項目を保存できませんでした:"
+    "personaPartlySaved": "ペルソナは作成されましたが、写真を保存できませんでした:"
   },
   "field": {
     "title": "タイトル",
     "description": "本文",
-    "displayName": "名前",
-    "headline": "見出し",
-    "bio": "自己紹介",
     "skills": "スキル",
     "hobbies": "趣味",
     "languages": "言語"

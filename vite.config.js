@@ -18,6 +18,7 @@ export default defineConfig({
 
   server: {
     port: PORT,
+    strictPort: true,
     host: true,
     open: true,
   },

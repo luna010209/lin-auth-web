@@ -54,14 +54,11 @@
     "listHint": "Nhấn Enter sau mỗi mục",
     "tooLong": "Tối đa {{max}} ký tự",
     "partlySaved": "Không thể lưu một số thông tin:",
-    "personaPartlySaved": "Đã tạo persona, nhưng không thể lưu một số thông tin:"
+    "personaPartlySaved": "Đã tạo persona, nhưng không thể lưu ảnh:"
   },
   "field": {
     "title": "Tiêu đề",
     "description": "Nội dung",
-    "displayName": "Tên",
-    "headline": "Tiêu đề giới thiệu",
-    "bio": "Tiểu sử",
     "skills": "Kỹ năng",
     "hobbies": "Sở thích",
     "languages": "Ngôn ngữ"

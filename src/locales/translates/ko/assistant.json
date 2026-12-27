@@ -54,14 +54,11 @@
     "listHint": "하나씩 입력하고 Enter를 누르세요",
     "tooLong": "최대 {{max}}자",
     "partlySaved": "일부 항목을 저장하지 못했습니다:",
-    "personaPartlySaved": "페르소나는 만들었지만 일부 항목을 저장하지 못했습니다:"
+    "personaPartlySaved": "페르소나는 만들었지만 사진을 저장하지 못했습니다:"
   },
   "field": {
     "title": "제목",
     "description": "내용",
-    "displayName": "이름",
-    "headline": "한 줄 소개",
-    "bio": "자기소개",
     "skills": "기술",
     "hobbies": "취미",
     "languages": "언어"

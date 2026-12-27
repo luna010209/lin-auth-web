@@ -54,14 +54,11 @@
     "listHint": "Press Enter after each one",
     "tooLong": "Up to {{max}} characters",
     "partlySaved": "Some details could not be saved:",
-    "personaPartlySaved": "The persona was created, but some details could not be saved:"
+    "personaPartlySaved": "The persona was created, but the photo could not be saved:"
   },
   "field": {
     "title": "Title",
     "description": "Text",
-    "displayName": "Name",
-    "headline": "Headline",
-    "bio": "Bio",
     "skills": "Skills",
     "hobbies": "Hobbies",
     "languages": "Languages"

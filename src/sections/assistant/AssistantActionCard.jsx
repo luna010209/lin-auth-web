@@ -9,6 +9,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
+import { UploadAvatar } from '../../components/hookForm/rhfUpload/UploadAvatar';
 import { Iconify } from '../../components/iconify';
 import { useTranslate } from '../../locales';
 import { formatDateTime } from '../../utils/formatTime';
@@ -16,6 +17,7 @@ import {
   FIELD_CONFIG,
   canSubmit,
   formFields,
+  hasAvatar,
   hasPhotos,
   isPartlySaved,
   isTooLong,
@@ -25,6 +27,9 @@ import {
 
 const MAX_IMAGES = 10;
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const AVATAR_ACCEPT = { 'image/jpeg': [], 'image/png': [], 'image/webp': [] };
+/** The same labels as in the persona form on the page. */
+const PERSONA_FIELDS = ['displayName', 'headline', 'bio'];
 const DANGER_ACTIONS = ['DELETE_POST', 'DEACTIVATE_PERSONA', 'REMOVE_PERSONA_DETAIL'];
 
 function PhotoPicker({ files, onChange, disabled }) {
@@ -95,10 +100,36 @@ function PhotoPicker({ files, onChange, disabled }) {
   );
 }
 
+function AvatarPicker({ files, onChange, disabled }) {
+  const { t } = useTranslate('persona');
+
+  return (
+    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>
+      <Typography variant="subtitle2" sx={{ alignSelf: 'flex-start' }}>
+        {t('label.avatar')}
+      </Typography>
+      <UploadAvatar
+        value={files[0] ?? null}
+        onDrop={(accepted) => accepted[0] && onChange([accepted[0]])}
+        accept={AVATAR_ACCEPT}
+        disabled={disabled}
+        uploadCaption={t('label.avatarUpload')}
+        updateCaption={t('label.avatarUpdate')}
+        helperText={
+          <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
+            {t('message.avatarCreateHelper')}
+          </Typography>
+        }
+      />
+    </Box>
+  );
+}
+
 function CardField({ field, value, onChange, disabled }) {
   const { t } = useTranslate('assistant');
+  const { t: tPersona } = useTranslate('persona');
   const { list, options, multiline, maxLength, required } = FIELD_CONFIG[field];
-  const label = t(`field.${field}`);
+  const label = PERSONA_FIELDS.includes(field) ? tPersona(`label.${field}`) : t(`field.${field}`);
 
   if (list) {
     return (
@@ -141,6 +172,7 @@ function CardField({ field, value, onChange, disabled }) {
 /** The form of one action. Nothing is sent to lin-auth before the user presses the button. */
 export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving, busy }) {
   const { t } = useTranslate('assistant');
+  const { t: tPersona } = useTranslate('persona');
   const { name, target, failed } = card;
   const isDanger = DANGER_ACTIONS.includes(name);
   const isPartial = failed.length > 0;
@@ -175,14 +207,22 @@ export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving
         <Alert severity={name === 'DELETE_POST' ? 'warning' : 'info'}>{text('warning')}</Alert>
       )}
 
+      {hasAvatar(card) && (
+        <AvatarPicker
+          files={card.files}
+          onChange={(files) => onChange({ ...card, files })}
+          disabled={busy}
+        />
+      )}
+
       {formFields(card).map((field) => (
         <CardField
           key={field}
           field={field}
           value={card.values[field]}
           onChange={(value) => onChange({ ...card, values: { ...card.values, [field]: value } })}
-          // The persona already exists, so only its details can still be changed here
-          disabled={busy || (isPartlySaved(card) && !FIELD_CONFIG[field].list)}
+          // The persona already exists, so only its photo can still be changed here
+          disabled={busy || isPartlySaved(card)}
         />
       ))}
 
@@ -200,7 +240,9 @@ export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving
         <Alert severity="warning">
           {t(isPartlySaved(card) ? 'card.personaPartlySaved' : 'card.partlySaved')}
           {failed.map(({ field, item, message }) => (
-            <Box key={`${field}:${item}`}>{`${item}: ${message}`}</Box>
+            <Box key={`${field}:${item}`}>
+              {`${field === 'avatar' ? tPersona('label.avatar') : item}: ${message}`}
+            </Box>
           ))}
         </Alert>
       )}

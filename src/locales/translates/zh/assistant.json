@@ -54,14 +54,11 @@
     "listHint": "每输入一项后按 Enter",
     "tooLong": "最多 {{max}} 个字符",
     "partlySaved": "部分项目无法保存：",
-    "personaPartlySaved": "身份已创建，但部分项目无法保存："
+    "personaPartlySaved": "身份已创建，但照片无法保存："
   },
   "field": {
     "title": "标题",
     "description": "正文",
-    "displayName": "名称",
-    "headline": "个人标题",
-    "bio": "简介",
     "skills": "技能",
     "hobbies": "爱好",
     "languages": "语言"

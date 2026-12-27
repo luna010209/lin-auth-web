@@ -17,6 +17,7 @@ import {
   fetchPersona,
   fetchPersonas,
   updatePersona,
+  updatePersonaAvatar,
 } from '../../api/services/personaService';
 import { paths } from '../../routes/paths';
 import { LANGUAGE_OPTIONS, PERSONA_STUDIO_SECTIONS } from '../persona/studio/personaStudioConfig';
@@ -93,14 +94,12 @@ export const ACTIONS = [
   },
   {
     name: 'CREATE_PERSONA',
-    description: 'Creates a new persona for the user',
+    description:
+      'Creates a new persona for the user. The user adds a photo in the form. Skills, hobbies and languages can be added after the persona is created.',
     fields: {
       displayName: { description: 'Name to show, up to 150 characters', required: true },
       headline: { description: 'One line about the person, up to 255 characters' },
       bio: { description: 'Longer text about the person, up to 5000 characters' },
-      skills: { description: 'Skills, separated by commas' },
-      hobbies: { description: 'Hobbies, separated by commas' },
-      languages: { description: `Language codes separated by commas. Only: ${LANGUAGE_CODES}` },
     },
   },
   {
@@ -203,7 +202,7 @@ export const FIELD_CONFIG = {
 const FORM_FIELDS = {
   CREATE_POST: ['title', 'description'],
   UPDATE_POST: ['title', 'description'],
-  CREATE_PERSONA: ['displayName', 'headline', 'bio', 'skills', 'hobbies', 'languages'],
+  CREATE_PERSONA: ['displayName', 'headline', 'bio'],
   UPDATE_PERSONA: ['displayName', 'headline', 'bio'],
   ADD_PERSONA_DETAILS: ['skills', 'hobbies', 'languages'],
 };
@@ -247,7 +246,9 @@ export const formFields = (card) => FORM_FIELDS[card.name] ?? [];
 
 export const hasPhotos = (card) => card.name === 'CREATE_POST';
 
-/** True when the new persona exists, but some of its details are not saved yet. */
+export const hasAvatar = (card) => card.name === 'CREATE_PERSONA';
+
+/** True when the new persona exists, but its photo is not saved yet. */
 export const isPartlySaved = (card) => Boolean(card?.saved?.personaId);
 
 export class TargetNotFoundError extends Error {}
@@ -582,7 +583,7 @@ async function addDetails(personaId, values, saved) {
 }
 
 /**
- * Returns { result, saved, failed }. `failed` holds the details that could not be saved.
+ * Returns { result, saved, failed }. `failed` holds the details or the photo that could not be saved.
  * Throws when nothing was saved.
  */
 export async function runChange(card) {
@@ -615,7 +616,14 @@ export async function runChange(card) {
           bio: values.bio.trim() || null,
         });
       }
-      const failed = await addDetails(saved.personaId, values, saved);
+      const failed = [];
+      if (card.files[0]) {
+        try {
+          await updatePersonaAvatar(saved.personaId, card.files[0]);
+        } catch (error) {
+          failed.push({ field: 'avatar', item: 'photo', message: getApiErrorMessage(error) });
+        }
+      }
       return { result: { personaId: saved.personaId }, saved, failed };
     }
     case 'UPDATE_PERSONA': {

@@ -3,6 +3,7 @@ import { enqueueSnackbar } from 'notistack';
 
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CircularProgress from '@mui/material/CircularProgress';
 import List from '@mui/material/List';
@@ -21,6 +22,7 @@ import { getApiErrorMessage } from '../../../api/axios';
 import { useRouter } from '../../../routes/hooks/useRouter';
 import { useParams } from '../../../routes/hooks/useParams';
 import { useSearchParams } from '../../../routes/hooks/useSearchParams';
+import { RouterLink } from '../../../routes/components/RouterLink';
 import { paths } from '../../../routes/paths';
 import { useTranslate } from '../../../locales';
 import { resolvePersonaAvatarUrl } from '../../../utils/personaMedia';
@@ -131,6 +133,25 @@ export function PersonaStudioView() {
       title={s('title')}
       subtitle={s('subtitle')}
       breadcrumb={breadcrumb}
+      heading={
+        <>
+          <Box>
+            <Button
+              component={RouterLink}
+              href={paths.persona.manage}
+              color="inherit"
+              startIcon={<Iconify icon="solar:arrow-left-linear" />}
+              sx={{ ml: -1 }}
+            >
+              {t('label.manage')}
+            </Button>
+          </Box>
+          <Typography variant="h4">{s('title')}</Typography>
+          <Typography variant="body2" color="text.secondary">
+            {s('subtitle')}
+          </Typography>
+        </>
+      }
       maxWidth="xl"
     >
       <PageDocumentTitle title={`${displayName} · ${s('title')}`} />
