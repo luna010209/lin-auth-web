@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
@@ -18,7 +18,8 @@ import { formatDateTime } from '../../utils/formatTime';
 
 // ----------------------------------------------------------------------
 
-export function AssistantHistory({ currentId, onOpen, onDeleted }) {
+/** The saved chats. A new `refreshKey` adds new chats and titles without closing the older pages. */
+export function AssistantHistory({ currentId, refreshKey, disabled, onOpen, onDeleted }) {
   const { t } = useTranslate('assistant');
   const [items, setItems] = useState([]);
   const [cursor, setCursor] = useState(null);
@@ -47,6 +48,21 @@ export function AssistantHistory({ currentId, onOpen, onDeleted }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  const shownKeyRef = useRef(refreshKey);
+  useEffect(() => {
+    if (refreshKey === undefined || shownKeyRef.current === refreshKey) return;
+    shownKeyRef.current = refreshKey;
+    listConversations()
+      .then((page) => {
+        const fresh = (page?.items ?? []).filter((item) => item.title);
+        const freshIds = new Set(fresh.map((item) => item.id));
+        setItems((current) => [...fresh, ...current.filter((item) => !freshIds.has(item.id))]);
+      })
+      .catch(() => {
+        // The list stays as it was; the next answer or visit loads it again
+      });
+  }, [refreshKey]);
 
   const handleDelete = async (id) => {
     if (!window.confirm(t('history.deleteConfirm'))) return;
@@ -82,6 +98,7 @@ export function AssistantHistory({ currentId, onOpen, onDeleted }) {
             <IconButton
               edge="end"
               onClick={() => handleDelete(item.id)}
+              disabled={disabled}
               aria-label={t('history.delete')}
               title={t('history.delete')}
             >
@@ -92,6 +109,7 @@ export function AssistantHistory({ currentId, onOpen, onDeleted }) {
           <ListItemButton
             selected={item.id === currentId}
             onClick={() => onOpen(item.id)}
+            disabled={disabled}
             sx={{ borderRadius: 1 }}
           >
             <ListItemText

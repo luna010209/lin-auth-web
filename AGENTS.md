@@ -31,7 +31,7 @@ Framework-only tree (no Lin Langa product modules):
 - `src/pages/auth`, `src/pages/home`, `src/pages/error`
 - `src/api/axios.js`, `src/api/services/userService.js`, `src/api/services/personaService.js`
 - `src/sections/persona`, `src/pages/persona` — persona manage (`GET/POST/DELETE /persona`; delete only deactivates the persona)
-- `src/sections/assistant`, `src/api/services/aiService.js` — AI chat panel. `assistantActions.js` lists what the assistant can do. `AssistantMascot.jsx` is the animated mascot; keep its artwork the same as `public/logo/linai_mascot.svg`. `AssistantSymbol.jsx` is the menu icon, from `public/logo/linai_symbol_mono.svg`. lin-ai chooses an action, and this app calls lin-auth after the user confirms.
+- `src/sections/assistant`, `src/api/services/aiService.js` — AI chat: the full page (`/ai`, `AssistantView.jsx`) from the menu and the small panel (`AssistantPanel.jsx`) from the mascot. Both show the same chat from `AssistantProvider.jsx`. `assistantActions.js` lists what the assistant can do. `AssistantMascot.jsx` is the animated mascot; keep its artwork the same as `public/logo/linai_mascot.svg`. `AssistantSymbol.jsx` is the menu icon, from `public/logo/linai_symbol_mono.svg`. lin-ai chooses an action, and this app calls lin-auth after the user confirms.
 
 ## Development Notes
 

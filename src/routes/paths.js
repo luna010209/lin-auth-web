@@ -33,6 +33,13 @@ export const paths = {
     root: '/profile',
   },
 
+  ai: {
+    root: '/ai',
+    /** Route pattern for permissions + router. */
+    chatRoute: '/ai/:conversationId?',
+    chat: (conversationId) => (conversationId == null ? '/ai' : `/ai/${conversationId}`),
+  },
+
   admin: {
     dashboard: '/admin/dashboard',
   },

@@ -27,6 +27,7 @@ export const ROUTE_PERMISSIONS = [
   { path: paths.profile.root, access: ACCESS.AUTH },
   { path: paths.persona.manage, access: ACCESS.AUTH },
   { path: paths.persona.studioRoute, access: ACCESS.AUTH },
+  { path: paths.ai.chatRoute, access: ACCESS.AUTH },
   { path: paths.admin.dashboard, access: ACCESS.ADMIN },
 ];
 
