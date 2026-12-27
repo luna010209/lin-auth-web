@@ -1,18 +1,17 @@
-import { useEffect, useMemo, useRef } from 'react';
-
 import Alert from '@mui/material/Alert';
 import Autocomplete from '@mui/material/Autocomplete';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 
 import { UploadAvatar } from '../../components/hookForm/rhfUpload/UploadAvatar';
-import { Iconify } from '../../components/iconify';
+import { PhotoPicker } from '../../components/photoPicker/PhotoPicker';
+import { useHeicConverter } from '../../hooks/useHeicConverter';
 import { useTranslate } from '../../locales';
 import { formatDateTime } from '../../utils/formatTime';
+import { MAX_POST_PHOTOS, PHOTO_ACCEPT } from '../../utils/photoFile';
 import {
   FIELD_CONFIG,
   canSubmit,
@@ -25,82 +24,11 @@ import {
 
 // ----------------------------------------------------------------------
 
-const MAX_IMAGES = 10;
-const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-const AVATAR_ACCEPT = { 'image/jpeg': [], 'image/png': [], 'image/webp': [] };
 /** The same labels as in the persona form on the page. */
 const PERSONA_FIELDS = ['displayName', 'headline', 'bio'];
 const DANGER_ACTIONS = ['DELETE_POST', 'DEACTIVATE_PERSONA', 'REMOVE_PERSONA_DETAIL'];
 
-function PhotoPicker({ files, onChange, disabled }) {
-  const { t } = useTranslate('assistant');
-  const inputRef = useRef(null);
-  const previews = useMemo(() => files.map((file) => URL.createObjectURL(file)), [files]);
-
-  useEffect(() => () => previews.forEach((url) => URL.revokeObjectURL(url)), [previews]);
-
-  const addFiles = (event) => {
-    const picked = Array.from(event.target.files ?? []).filter((f) => IMAGE_TYPES.includes(f.type));
-    event.target.value = '';
-    onChange([...files, ...picked].slice(0, MAX_IMAGES));
-  };
-
-  return (
-    <Box>
-      {previews.length > 0 && (
-        <Box sx={{ display: 'flex', gap: 1, overflowX: 'auto', pb: 1 }}>
-          {previews.map((url, index) => (
-            <Box key={url} sx={{ position: 'relative', flexShrink: 0 }}>
-              <Box
-                component="img"
-                src={url}
-                alt=""
-                sx={{ display: 'block', height: 80, borderRadius: 1, objectFit: 'cover' }}
-              />
-              <IconButton
-                size="small"
-                disabled={disabled}
-                onClick={() => onChange(files.filter((_, i) => i !== index))}
-                aria-label={t('card.removePhoto')}
-                sx={{
-                  position: 'absolute',
-                  top: 2,
-                  right: 2,
-                  p: 0.25,
-                  color: 'common.white',
-                  bgcolor: 'rgba(0, 0, 0, 0.6)',
-                  '&:hover': { bgcolor: 'rgba(0, 0, 0, 0.8)' },
-                }}
-              >
-                <Iconify icon="mingcute:close-line" width={14} />
-              </IconButton>
-            </Box>
-          ))}
-        </Box>
-      )}
-
-      <input
-        ref={inputRef}
-        type="file"
-        hidden
-        multiple
-        accept={IMAGE_TYPES.join(',')}
-        onChange={addFiles}
-      />
-      <Button
-        size="small"
-        color="inherit"
-        onClick={() => inputRef.current?.click()}
-        disabled={disabled || files.length >= MAX_IMAGES}
-        startIcon={<Iconify icon="solar:gallery-add-linear" />}
-      >
-        {t('card.addPhotos')}
-      </Button>
-    </Box>
-  );
-}
-
-function AvatarPicker({ files, onChange, disabled }) {
+function AvatarPicker({ files, onPick, disabled, converting }) {
   const { t } = useTranslate('persona');
 
   return (
@@ -110,14 +38,14 @@ function AvatarPicker({ files, onChange, disabled }) {
       </Typography>
       <UploadAvatar
         value={files[0] ?? null}
-        onDrop={(accepted) => accepted[0] && onChange([accepted[0]])}
-        accept={AVATAR_ACCEPT}
+        onDrop={(accepted) => accepted[0] && onPick(accepted[0])}
+        accept={PHOTO_ACCEPT}
         disabled={disabled}
         uploadCaption={t('label.avatarUpload')}
         updateCaption={t('label.avatarUpdate')}
         helperText={
           <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center' }}>
-            {t('message.avatarCreateHelper')}
+            {t(converting ? 'message.photoPreparing' : 'message.avatarCreateHelper')}
           </Typography>
         }
       />
@@ -170,13 +98,21 @@ function CardField({ field, value, onChange, disabled }) {
 }
 
 /** The form of one action. Nothing is sent to lin-auth before the user presses the button. */
-export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving, busy }) {
+export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving, busy: chatBusy }) {
   const { t } = useTranslate('assistant');
   const { t: tPersona } = useTranslate('persona');
+  const { convert, converting } = useHeicConverter();
+  const busy = chatBusy || converting;
   const { name, target, failed } = card;
   const isDanger = DANGER_ACTIONS.includes(name);
   const isPartial = failed.length > 0;
   const text = (key) => t(`action.${name}.${key}`);
+
+  /** The chat can change the card while a photo is converted, so this works on the newest card. */
+  const changeFiles = (update) =>
+    onChange((current) =>
+      current?.name === name ? { ...current, files: update(current.files) } : current
+    );
 
   return (
     <Stack
@@ -210,8 +146,12 @@ export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving
       {hasAvatar(card) && (
         <AvatarPicker
           files={card.files}
-          onChange={(files) => onChange({ ...card, files })}
+          onPick={async (file) => {
+            const ready = await convert([file]);
+            if (ready.length) changeFiles(() => ready);
+          }}
           disabled={busy}
+          converting={converting}
         />
       )}
 
@@ -229,8 +169,13 @@ export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving
       {hasPhotos(card) && (
         <PhotoPicker
           files={card.files}
-          onChange={(files) => onChange({ ...card, files })}
+          onAdd={async (picked) => {
+            const ready = await convert(picked);
+            changeFiles((files) => [...files, ...ready].slice(0, MAX_POST_PHOTOS));
+          }}
+          onRemove={(index) => changeFiles((files) => files.filter((_, i) => i !== index))}
           disabled={busy}
+          converting={converting}
         />
       )}
 

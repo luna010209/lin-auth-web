@@ -14,7 +14,9 @@ import { RejectionFiles } from '../../components/hookForm/rhfUpload/components/R
 import { Iconify } from '../../components/iconify';
 import { getApiErrorMessage } from '../../api/axios';
 import { updatePersonaAvatar } from '../../api/services/personaService';
+import { useHeicConverter } from '../../hooks/useHeicConverter';
 import { useTranslate } from '../../locales';
+import { PHOTO_ACCEPT } from '../../utils/photoFile';
 
 // ----------------------------------------------------------------------
 
@@ -31,6 +33,7 @@ export function PersonaAvatarUpload({
 
   const [pendingFile, setPendingFile] = useState(null);
   const [saving, setSaving] = useState(false);
+  const { convert, converting } = useHeicConverter();
   /** Shown after successful upload (same CDN path may be cached). */
   const [savedPreviewUrl, setSavedPreviewUrl] = useState(null);
   const savedPreviewUrlRef = useRef(null);
@@ -64,10 +67,10 @@ export function PersonaAvatarUpload({
 
   const { getRootProps, getInputProps, isDragActive, isDragReject, fileRejections } = useDropzone({
     multiple: false,
-    disabled: disabled || saving || !personaId,
-    accept: { 'image/jpeg': [], 'image/png': [], 'image/webp': [] },
-    onDrop: (accepted) => {
-      const file = accepted?.[0];
+    disabled: disabled || saving || converting || !personaId,
+    accept: PHOTO_ACCEPT,
+    onDrop: async (accepted) => {
+      const [file] = await convert(accepted);
       if (file) setPendingFile(file);
     },
   });
@@ -171,14 +174,14 @@ export function PersonaAvatarUpload({
       </Box>
 
       <Typography variant="caption" color="text.secondary" sx={{ textAlign: 'center', px: 1 }}>
-        {m('avatarHelper')}
+        {m(converting ? 'photoPreparing' : 'avatarHelper')}
       </Typography>
 
       {hasPending && (
         <Button
           size="small"
           variant="contained"
-          disabled={saving}
+          disabled={saving || converting}
           onClick={handleSaveAvatar}
           startIcon={saving ? <CircularProgress size={16} color="inherit" /> : undefined}
         >

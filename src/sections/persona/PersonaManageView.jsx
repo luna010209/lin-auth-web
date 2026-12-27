@@ -33,7 +33,9 @@ import { useAuthContext } from '../../auth/hooks';
 import { useRouter } from '../../routes/hooks/useRouter';
 import { useSearchParams } from '../../routes/hooks/useSearchParams';
 import { paths } from '../../routes/paths';
+import { useHeicConverter } from '../../hooks/useHeicConverter';
 import { useTranslate } from '../../locales';
+import { PHOTO_ACCEPT } from '../../utils/photoFile';
 
 // ----------------------------------------------------------------------
 
@@ -65,6 +67,7 @@ export function PersonaManageView() {
   const [loading, setLoading] = useState(true);
   const [createOpen, setCreateOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const { convert, converting } = useHeicConverter();
   const [editPersonaId, setEditPersonaId] = useState(null);
   const [avatarCacheBustById, setAvatarCacheBustById] = useState({});
 
@@ -333,10 +336,15 @@ export function PersonaManageView() {
               </Typography>
               <Field.UploadAvatar
                 name="avatar"
-                helperText={m('avatarCreateHelper')}
+                helperText={m(converting ? 'photoPreparing' : 'avatarCreateHelper')}
                 uploadCaption={l('avatarUpload')}
                 updateCaption={l('avatarUpdate')}
-                accept={{ 'image/jpeg': [], 'image/png': [], 'image/webp': [] }}
+                accept={PHOTO_ACCEPT}
+                disabled={converting}
+                onDrop={async (accepted) => {
+                  const [file] = await convert(accepted);
+                  if (file) methods.setValue('avatar', file, { shouldValidate: true });
+                }}
               />
             </Box>
 
@@ -350,7 +358,7 @@ export function PersonaManageView() {
                 {l('cancel')}
               </Button>
             )}
-            <Button type="submit" variant="contained" disabled={saving}>
+            <Button type="submit" variant="contained" disabled={saving || converting}>
               {saving ? l('creating') : l('create')}
             </Button>
           </DialogActions>

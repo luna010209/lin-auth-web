@@ -29,7 +29,9 @@
   "message": {
     "onboardingBanner": "You need at least one public profile. This is what others see — it is not created automatically from account info.",
     "onboardingHint": "Public profile is separate from account information (email, password, private fields). Choose what you show to everyone.",
-    "avatarHelper": "Choose a photo, then click Save photo (JPEG, PNG, or WebP).",
+    "avatarHelper": "Choose a photo, then click Save photo (JPEG, PNG, WebP, or HEIC).",
+    "photoPreparing": "Preparing the photo…",
+    "photoReadFail": "Could not read {{name}}. Try another photo.",
     "avatarCreateHelper": "Optional. You can add a photo later.",
     "manageSubtitle": "Click a card to edit. Avatars appear on your public profile.",
     "avatarUpdateSuccess": "Avatar updated.",

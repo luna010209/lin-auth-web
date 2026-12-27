@@ -29,7 +29,9 @@
   "message": {
     "onboardingBanner": "Bạn cần ít nhất một profile công khai. Đây là phần mọi người nhìn thấy — không tự tạo từ thông tin tài khoản; hãy tạo và chỉnh rõ ràng.",
     "onboardingHint": "Profile công khai khác với Thông tin tài khoản (email, mật khẩu, thông tin riêng). Bạn chọn tên, ảnh và nội dung để hiển thị cho mọi người.",
-    "avatarHelper": "Chọn ảnh rồi bấm Lưu ảnh (JPEG, PNG hoặc WebP).",
+    "avatarHelper": "Chọn ảnh rồi bấm Lưu ảnh (JPEG, PNG, WebP hoặc HEIC).",
+    "photoPreparing": "Đang chuẩn bị ảnh…",
+    "photoReadFail": "Không thể đọc {{name}}. Hãy thử ảnh khác.",
     "avatarCreateHelper": "Không bắt buộc. Bạn có thể thêm ảnh sau.",
     "manageSubtitle": "Bấm vào từng thẻ để chỉnh sửa. Ảnh đại diện hiển thị trên profile công khai.",
     "avatarUpdateSuccess": "Đã cập nhật ảnh đại diện.",

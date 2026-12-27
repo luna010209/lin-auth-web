@@ -3,6 +3,7 @@ import { enqueueSnackbar } from 'notistack';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
 import Stack from '@mui/material/Stack';
@@ -10,13 +11,14 @@ import Stack from '@mui/material/Stack';
 import { getApiErrorMessage } from '../../api/axios';
 import { createPersonaPostWithMedia } from '../../api/services/personaResources';
 import { Iconify } from '../../components/iconify';
+import { useHeicConverter } from '../../hooks/useHeicConverter';
 import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
 import { useTranslate } from '../../locales';
+import { PHOTO_ACCEPT_ATTR, isPhoto } from '../../utils/photoFile';
 
 // ----------------------------------------------------------------------
 
 const MAX_IMAGES = 10;
-const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
 /** "What's new?" box at the top of the feed. The ref points at the text input. */
 export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted }, inputRef) {
@@ -25,18 +27,20 @@ export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted 
   const [text, setText] = useState('');
   const [files, setFiles] = useState([]);
   const [posting, setPosting] = useState(false);
+  const { convert, converting } = useHeicConverter();
 
   const previews = useMemo(() => files.map((file) => URL.createObjectURL(file)), [files]);
 
   useEffect(() => () => previews.forEach((url) => URL.revokeObjectURL(url)), [previews]);
 
-  const addFiles = (event) => {
-    const picked = Array.from(event.target.files ?? []).filter((f) => IMAGE_TYPES.includes(f.type));
+  const addFiles = async (event) => {
+    const picked = Array.from(event.target.files ?? []).filter(isPhoto);
     event.target.value = '';
-    setFiles((current) => [...current, ...picked].slice(0, MAX_IMAGES));
+    const ready = await convert(picked.slice(0, MAX_IMAGES - files.length));
+    setFiles((current) => [...current, ...ready].slice(0, MAX_IMAGES));
   };
 
-  const canPost = (text.trim() || files.length > 0) && !posting;
+  const canPost = (text.trim() || files.length > 0) && !posting && !converting;
 
   const submit = async () => {
     if (!canPost) return;
@@ -122,17 +126,21 @@ export const PostComposer = forwardRef(function PostComposer({ viewer, onPosted 
             type="file"
             hidden
             multiple
-            accept={IMAGE_TYPES.join(',')}
+            accept={PHOTO_ACCEPT_ATTR}
             onChange={addFiles}
           />
           <IconButton
             onClick={() => fileInputRef.current?.click()}
-            disabled={files.length >= MAX_IMAGES || posting}
+            disabled={files.length >= MAX_IMAGES || posting || converting}
             aria-label={t('composer.addImages')}
             title={t('composer.addImages')}
             sx={{ color: 'text.secondary' }}
           >
-            <Iconify icon="solar:gallery-add-linear" width={22} />
+            {converting ? (
+              <CircularProgress size={22} color="inherit" />
+            ) : (
+              <Iconify icon="solar:gallery-add-linear" width={22} />
+            )}
           </IconButton>
 
           <Box sx={{ flexGrow: 1 }} />

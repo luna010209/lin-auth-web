@@ -26,7 +26,9 @@
   "message": {
     "onboardingBanner": "使用 Lin 产品至少需要一个人 persona。现在创建，之后可以添加更多。",
     "onboardingHint": "这是您在 Lin 上的公开身份。可添加照片并随时编辑。",
-    "avatarHelper": "请上传照片（仅支持 JPEG、PNG、JPG 或 WebP）。",
+    "avatarHelper": "请上传照片（仅支持 JPEG、PNG、JPG、WebP 或 HEIC）。",
+    "photoPreparing": "正在准备照片…",
+    "photoReadFail": "无法读取 {{name}}。请换一张照片。",
     "avatarCreateHelper": "可选。您可以稍后添加照片。",
     "loadFail": "Could not load personas.",
     "loadDetailFail": "Could not load persona details.",

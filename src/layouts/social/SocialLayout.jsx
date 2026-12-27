@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
 import GlobalStyles from '@mui/material/GlobalStyles';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
@@ -11,7 +12,9 @@ import { useTranslate } from '../../locales';
 import { RouterLink } from '../../routes/components/RouterLink';
 import { usePathname } from '../../routes/hooks/usePathname';
 import { paths } from '../../routes/paths';
+import { AssistantMascot } from '../../sections/assistant/AssistantMascot';
 import { AssistantPanel } from '../../sections/assistant/AssistantPanel';
+import { AssistantSymbol } from '../../sections/assistant/AssistantSymbol';
 import { ActivePersonaProvider } from '../../sections/persona/context/ActivePersonaContext';
 import { PageHeaderProvider } from '../page';
 import { MoreMenu } from './MoreMenu';
@@ -57,7 +60,8 @@ const NAV_ITEMS = [
 const bodyVars = (theme) => ({
   body: {
     '--layout-dashboard-content-pt': theme.spacing(3),
-    '--layout-dashboard-content-pb': theme.spacing(8),
+    // Enough to scroll the last buttons out from under the mascot
+    '--layout-dashboard-content-pb': theme.spacing(13),
     '--layout-dashboard-content-px': theme.spacing(3),
   },
 });
@@ -99,8 +103,34 @@ function AssistantButton({ active, onClick, label, tooltipPlacement }) {
           '&:hover': { color: 'text.primary' },
         }}
       >
-        <Iconify icon={active ? 'solar:stars-bold' : 'solar:stars-linear'} width={28} />
+        <AssistantSymbol />
       </IconButton>
+    </Tooltip>
+  );
+}
+
+/** Lin AI's mascot in the bottom right corner. It stays there while the page scrolls and opens the chat. */
+function MascotButton({ onClick, label }) {
+  return (
+    <Tooltip title={label} placement="left">
+      <ButtonBase
+        onClick={onClick}
+        aria-label={label}
+        sx={(theme) => ({
+          position: 'fixed',
+          right: { xs: 12, md: 24 },
+          bottom: { xs: `calc(${BAR_HEIGHT + 12}px + env(safe-area-inset-bottom))`, md: 24 },
+          width: { xs: 56, md: 64 },
+          height: { xs: 56, md: 64 },
+          borderRadius: '50%',
+          zIndex: theme.zIndex.fab,
+          bgcolor: 'background.paper',
+          boxShadow: theme.vars.customShadows.z12,
+          '& svg': { width: '84%', height: '84%' },
+        })}
+      >
+        <AssistantMascot />
+      </ButtonBase>
     </Tooltip>
   );
 }
@@ -235,6 +265,10 @@ export function SocialLayout({ children }) {
           </Box>
         </Box>
 
+        <MascotButton
+          onClick={() => setAssistantOpen(true)}
+          label={t('shell.nav.assistant')}
+        />
         <AssistantPanel open={assistantOpen} onClose={() => setAssistantOpen(false)} />
       </ActivePersonaProvider>
     </PageHeaderProvider>

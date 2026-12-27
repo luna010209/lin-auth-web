@@ -18,6 +18,7 @@ import { alpha } from '@mui/material/styles';
 
 import { Iconify } from '../../../../components/iconify';
 import { EmptyContent } from '../../../../components/emptyContent/EmptyContent';
+import { PhotoPicker } from '../../../../components/photoPicker/PhotoPicker';
 import { getApiErrorMessage } from '../../../../api/axios';
 import {
   createPersonaPostWithMedia,
@@ -33,8 +34,11 @@ import {
   updatePersonaPost,
 } from '../../../../api/services/personaResources';
 import { POST_REACTIONS } from '../personaStudioConfig';
+import { useHeicConverter } from '../../../../hooks/useHeicConverter';
 import { useTranslate } from '../../../../locales';
 import { formatDateTime } from '../../../../utils/formatTime';
+import { MAX_POST_PHOTOS } from '../../../../utils/photoFile';
+import { PostMedia } from '../../../feed/PostMedia';
 
 function PostCard({ post, personaId, s, onRefresh }) {
   const [expanded, setExpanded] = useState(false);
@@ -68,7 +72,10 @@ function PostCard({ post, personaId, s, onRefresh }) {
       {post.description && (
         <Typography variant="body2" sx={{ mt: 1.5, whiteSpace: 'pre-wrap' }}>{post.description}</Typography>
       )}
-      <Stack direction="row" sx={{ mt: 2, flexWrap: 'wrap', gap: 1 }}>
+      <Box sx={{ maxWidth: 600 }}>
+        <PostMedia images={post.images} videos={post.videos} />
+      </Box>
+      <Stack direction="row" sx={{ mt: 2, flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
         <Button size="small" startIcon={<Iconify icon="solar:chat-round-line-bold" />} onClick={toggleComments}>
           {s('posts.comments')}
         </Button>
@@ -148,6 +155,9 @@ export function PersonaStudioPostsSection({ personaId }) {
   const [composerOpen, setComposerOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [files, setFiles] = useState([]);
+  const [publishing, setPublishing] = useState(false);
+  const { convert, converting } = useHeicConverter();
   const [feedMode, setFeedMode] = useState('SOCIAL');
 
   const load = useCallback(async () => {
@@ -171,22 +181,27 @@ export function PersonaStudioPostsSection({ personaId }) {
   }, [load]);
 
   const handleCreate = async () => {
-    if (!title.trim() && !description.trim()) {
+    if (!title.trim() && !description.trim() && !files.length) {
       enqueueSnackbar(s('posts.contentRequired'), { variant: 'warning' });
       return;
     }
     try {
-      await createPersonaPostWithMedia(personaId, {
-        title: title.trim() || undefined,
-        description: description.trim() || undefined,
-      });
+      setPublishing(true);
+      await createPersonaPostWithMedia(
+        personaId,
+        { title: title.trim() || undefined, description: description.trim() || undefined },
+        files
+      );
       enqueueSnackbar(s('posts.published'), { variant: 'success' });
       setComposerOpen(false);
       setTitle('');
       setDescription('');
+      setFiles([]);
       if (tab === 0) load();
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, s('saveFail')), { variant: 'error' });
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -214,9 +229,19 @@ export function PersonaStudioPostsSection({ personaId }) {
           <Stack spacing={2}>
             <TextField label={s('posts.title')} value={title} onChange={(e) => setTitle(e.target.value)} fullWidth />
             <TextField label={s('description')} value={description} onChange={(e) => setDescription(e.target.value)} multiline minRows={3} fullWidth />
+            <PhotoPicker
+              files={files}
+              onAdd={async (picked) => {
+                const ready = await convert(picked);
+                setFiles((current) => [...current, ...ready].slice(0, MAX_POST_PHOTOS));
+              }}
+              onRemove={(index) => setFiles((current) => current.filter((_, i) => i !== index))}
+              disabled={publishing || converting}
+              converting={converting}
+            />
             <Stack direction="row" spacing={1} sx={{ justifyContent: 'flex-end' }}>
               <Button onClick={() => setComposerOpen(false)}>{s('cancel')}</Button>
-              <Button variant="contained" onClick={handleCreate}>{s('posts.publish')}</Button>
+              <Button variant="contained" onClick={handleCreate} disabled={publishing || converting}>{s('posts.publish')}</Button>
             </Stack>
           </Stack>
         </Card>

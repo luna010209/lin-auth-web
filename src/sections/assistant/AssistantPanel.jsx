@@ -18,6 +18,7 @@ import { useTranslate } from '../../locales';
 import { RouterLink } from '../../routes/components/RouterLink';
 import { AssistantActionCard } from './AssistantActionCard';
 import { AssistantHistory } from './AssistantHistory';
+import { AssistantMascot } from './AssistantMascot';
 import { isPartlySaved } from './assistantActions';
 import { useAssistant } from './useAssistant';
 
@@ -27,6 +28,32 @@ import { useAssistant } from './useAssistant';
 const MAX_MESSAGE_LENGTH = 4000;
 const NOTE_SEVERITY = { note: 'success', info: 'info', problem: 'warning' };
 const SUGGESTIONS = ['writePost', 'improvePersona', 'findPosts'];
+/** How the mascot reacts to a new chat entry, and for how long. */
+const REACTIONS = {
+  assistant: { mood: 'talk', duration: 2000 },
+  link: { mood: 'talk', duration: 2000 },
+  note: { mood: 'happy', duration: 2500 },
+};
+
+/** The mascot's mood. A finished change is shown first, even while its result is still being saved. */
+function useMascotMood(lastEntry, busy, isTyping) {
+  const [endedId, setEndedId] = useState(null);
+  const entryId = lastEntry?.id;
+  // Messages from an opened chat are not new, so the mascot does not react to them
+  const reaction = entryId?.startsWith('new-') ? REACTIONS[lastEntry.kind] : undefined;
+  const duration = reaction?.duration;
+
+  useEffect(() => {
+    if (!duration) return undefined;
+    const timer = setTimeout(() => setEndedId(entryId), duration);
+    return () => clearTimeout(timer);
+  }, [entryId, duration]);
+
+  const mood = endedId === entryId ? undefined : reaction?.mood;
+  if (mood === 'happy') return mood;
+  if (busy) return 'think';
+  return mood ?? (isTyping ? 'listen' : 'idle');
+}
 
 /** Shows the full address, but moves inside the app without loading it again. */
 function PageLink({ path, onClick }) {
@@ -102,9 +129,15 @@ function ChatEntry({ kind, text, path, onOpenLink }) {
   );
 }
 
-function Composer({ onSend, disabled, placeholder, sendLabel }) {
+function Composer({ onSend, onTypingChange, disabled, placeholder, sendLabel }) {
   const [text, setText] = useState('');
-  const canSend = Boolean(text.trim()) && !disabled;
+  const hasText = Boolean(text.trim());
+  const canSend = hasText && !disabled;
+
+  useEffect(() => {
+    onTypingChange(hasText);
+    return () => onTypingChange(false);
+  }, [hasText, onTypingChange]);
 
   const submit = () => {
     if (!canSend) return;
@@ -152,6 +185,7 @@ export function AssistantPanel({ open, onClose }) {
   const { t } = useTranslate('assistant');
   const chat = useAssistant();
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const listRef = useRef(null);
   // The list is created again each time the panel opens, so it has to start at the newest message.
   const setListRef = useCallback((node) => {
@@ -161,8 +195,11 @@ export function AssistantPanel({ open, onClose }) {
 
   const { persona, entries, status, error, card } = chat;
   const busy = status !== 'idle';
-  const lastEntryId = entries.at(-1)?.id;
+  const lastEntry = entries.at(-1);
+  const lastEntryId = lastEntry?.id;
   const cardName = card?.name;
+  const mood = useMascotMood(lastEntry, busy, isTyping);
+  const showWelcome = entries.length === 0 && !busy && !error;
 
   useEffect(() => {
     const list = listRef.current;
@@ -189,8 +226,9 @@ export function AssistantPanel({ open, onClose }) {
           </Button>
         )}
 
-        {entries.length === 0 && !busy && !error && (
+        {showWelcome && (
           <Stack spacing={2} sx={{ py: 6, alignItems: 'center', textAlign: 'center' }}>
+            <AssistantMascot mood={mood} size={120} />
             <Typography variant="h6">{t('empty.title')}</Typography>
             <Typography variant="body2" color="text.secondary">
               {t('empty.description')}
@@ -257,6 +295,7 @@ export function AssistantPanel({ open, onClose }) {
 
       <Composer
         onSend={chat.send}
+        onTypingChange={setIsTyping}
         disabled={busy || !persona || isPartlySaved(card)}
         placeholder={t(persona ? 'placeholder' : 'noPersona')}
         sendLabel={t('send')}
@@ -287,6 +326,7 @@ export function AssistantPanel({ open, onClose }) {
       >
         {historyOpen &&
           headerButton('solar:arrow-left-linear', t('back'), () => setHistoryOpen(false))}
+        {!historyOpen && !showWelcome && <AssistantMascot mood={mood} />}
         <Box sx={{ flexGrow: 1, minWidth: 0, px: 0.5 }}>
           <Typography variant="subtitle1" noWrap>
             {t(historyOpen ? 'history.title' : 'title')}

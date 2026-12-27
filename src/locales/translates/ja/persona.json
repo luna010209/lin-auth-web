@@ -26,7 +26,9 @@
   "message": {
     "onboardingBanner": "Lin の製品を使うにはペルソナが最低1つ必要です。今作成し、あとから追加できます。",
     "onboardingHint": "Lin での公開アイデンティティです。写真を追加し、いつでも編集できます。",
-    "avatarHelper": "写真をアップロードしてください（JPEG、PNG、JPG、WebPのみ）。",
+    "avatarHelper": "写真をアップロードしてください（JPEG、PNG、JPG、WebP、HEICのみ）。",
+    "photoPreparing": "写真を準備しています…",
+    "photoReadFail": "{{name}} を読み込めませんでした。別の写真をお試しください。",
     "avatarCreateHelper": "任意です。写真は後から追加できます。",
     "loadFail": "Could not load personas.",
     "loadDetailFail": "Could not load persona details.",

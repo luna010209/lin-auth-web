@@ -26,7 +26,9 @@
   "message": {
     "onboardingBanner": "Lin 제품을 사용하려면 페르소나가 최소 하나 필요합니다. 지금 만들고 나중에 더 추가할 수 있습니다.",
     "onboardingHint": "Lin에서의 공개 신원입니다. 사진을 추가하고 언제든 수정할 수 있습니다.",
-    "avatarHelper": "사진을 업로드하세요 (JPEG, PNG, JPG, WebP만 가능).",
+    "avatarHelper": "사진을 업로드하세요 (JPEG, PNG, JPG, WebP, HEIC만 가능).",
+    "photoPreparing": "사진을 준비하는 중…",
+    "photoReadFail": "{{name}} 파일을 읽을 수 없습니다. 다른 사진을 선택해 주세요.",
     "avatarCreateHelper": "선택 사항입니다. 사진은 나중에 추가할 수 있습니다.",
     "loadFail": "Could not load personas.",
     "loadDetailFail": "Could not load persona details.",

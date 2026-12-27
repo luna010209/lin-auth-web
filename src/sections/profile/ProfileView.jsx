@@ -158,7 +158,7 @@ export function ProfileView() {
               px: { xs: 1, sm: 2 },
               borderBottom: 1,
               borderColor: 'divider',
-              '& .MuiTabs-flexContainer': {
+              '& .MuiTabs-list': {
                 gap: { xs: 3, sm: 5 },
               },
               '& .MuiTab-root': {

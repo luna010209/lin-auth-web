@@ -20,6 +20,7 @@ import {
 } from '../../../../api/services/personaResources';
 import { usePersonaCollection } from '../hooks/usePersonaCollection';
 import { StudioItemDialog } from '../components/StudioItemDialog';
+import { useHeicConverter } from '../../../../hooks/useHeicConverter';
 import { useTranslate } from '../../../../locales';
 
 const emptyForm = { name: '', issuingOrganization: '', issueDate: '', expirationDate: '' };
@@ -33,6 +34,14 @@ export function PersonaStudioCertificatesSection({ personaId }) {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [file, setFile] = useState(null);
+  const { convert, converting } = useHeicConverter();
+
+  const pickFile = async (event) => {
+    const picked = Array.from(event.target.files ?? []);
+    event.target.value = '';
+    const [ready] = await convert(picked);
+    if (ready) setFile(ready);
+  };
 
   const move = async (index, dir) => {
     const swap = index + dir;
@@ -132,16 +141,16 @@ export function PersonaStudioCertificatesSection({ personaId }) {
           ))}
         </Box>
       )}
-      <StudioItemDialog open={dialogOpen} title={editingId ? s('certificates.editTitle') : s('certificates.addTitle')} onClose={() => setDialogOpen(false)} onSubmit={handleSave} saving={saving} saveLabel={s('save')} cancelLabel={s('cancel')}>
+      <StudioItemDialog open={dialogOpen} title={editingId ? s('certificates.editTitle') : s('certificates.addTitle')} onClose={() => setDialogOpen(false)} onSubmit={handleSave} saving={saving || converting} saveLabel={s('save')} cancelLabel={s('cancel')}>
         <TextField required label={s('certificates.name')} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} fullWidth />
         <TextField label={s('certificates.issuer')} value={form.issuingOrganization} onChange={(e) => setForm({ ...form, issuingOrganization: e.target.value })} fullWidth />
         <Stack direction="row" spacing={2}>
           <TextField type="date" label={s('certificates.issueDate')} value={form.issueDate} onChange={(e) => setForm({ ...form, issueDate: e.target.value })} InputLabelProps={{ shrink: true }} fullWidth />
           <TextField type="date" label={s('certificates.expiry')} value={form.expirationDate} onChange={(e) => setForm({ ...form, expirationDate: e.target.value })} InputLabelProps={{ shrink: true }} fullWidth />
         </Stack>
-        <Button component="label" variant="outlined" fullWidth>
-          {file ? file.name : s('certificates.pickFile')}
-          <input hidden type="file" accept="image/*,application/pdf" onChange={(e) => setFile(e.target.files?.[0] || null)} />
+        <Button component="label" variant="outlined" fullWidth disabled={converting}>
+          {converting ? t('message.photoPreparing') : file?.name || s('certificates.pickFile')}
+          <input hidden type="file" accept="image/*,application/pdf" onChange={pickFile} />
         </Button>
       </StudioItemDialog>
     </Box>
