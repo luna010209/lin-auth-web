@@ -3,6 +3,7 @@ import { enqueueSnackbar } from 'notistack';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
@@ -37,10 +38,12 @@ const actionSx = {
 /**
  * One post in the feed. `author` is resolved by the feed (API fields, or one of
  * the viewer's own personas); reactions and saves update optimistically via `onPatch`.
+ * `onView` adds the button that opens the post. `detail` is the look inside the pop-up:
+ * larger photos and open comments.
  */
-export function PostCard({ post, author, viewer, onPatch }) {
+export function PostCard({ post, author, viewer, onPatch, onView, detail = false }) {
   const { t } = useTranslate('feed');
-  const [commentsOpen, setCommentsOpen] = useState(false);
+  const [commentsOpen, setCommentsOpen] = useState(detail);
 
   const reactionCount = post.reactionCount ?? 0;
   const commentCount = post.commentCount ?? 0;
@@ -84,7 +87,7 @@ export function PostCard({ post, author, viewer, onPatch }) {
         py: 2,
         display: 'flex',
         gap: 1.5,
-        borderBottom: `1px solid ${theme.vars.palette.divider}`,
+        ...(!detail && { borderBottom: `1px solid ${theme.vars.palette.divider}` }),
       })}
     >
       <PersonaAvatar persona={author} size={40} />
@@ -97,6 +100,18 @@ export function PostCard({ post, author, viewer, onPatch }) {
           <Typography variant="caption" color="text.disabled" sx={{ flexShrink: 0 }}>
             {shortTimeAgo(post.createdAt)}
           </Typography>
+          {onView && (
+            <IconButton
+              size="small"
+              onClick={() => onView(post.id)}
+              aria-label={t('post.view')}
+              title={t('post.view')}
+              aria-haspopup="dialog"
+              sx={{ alignSelf: 'center', ml: 'auto !important', mr: -0.75, my: -0.75 }}
+            >
+              <Iconify icon="solar:full-screen-square-outline" />
+            </IconButton>
+          )}
         </Stack>
 
         {author?.headline?.trim() && (
@@ -120,7 +135,7 @@ export function PostCard({ post, author, viewer, onPatch }) {
           </Typography>
         )}
 
-        <PostMedia images={post.images} videos={post.videos} />
+        <PostMedia images={post.images} videos={post.videos} large={detail} />
 
         {post.music?.title && (
           <Stack

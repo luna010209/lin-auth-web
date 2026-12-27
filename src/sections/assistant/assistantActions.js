@@ -2,6 +2,7 @@ import { getApiErrorMessage } from '../../api/axios';
 import {
   createPersonaPostWithMedia,
   deletePersonaPost,
+  getPersonaPost,
   listPersonaFeed,
   listPersonaPosts,
   personaHobbyApi,
@@ -169,9 +170,9 @@ export const ACTIONS = [
     fields: {
       page: {
         description:
-          'HOME is the feed, PERSONAS is the list of all personas, PERSONA is the page of one persona, ACCOUNT is the private account',
+          'HOME is the feed, PERSONAS is the list of all personas, PERSONA is the page of one persona, ACCOUNT is the private account, POST is one post',
         required: true,
-        options: ['HOME', 'PERSONAS', 'PERSONA', 'ACCOUNT'],
+        options: ['HOME', 'PERSONAS', 'PERSONA', 'ACCOUNT', 'POST'],
       },
       personaId: {
         description: 'Id of the persona, only for PERSONA. Leave out for the current persona',
@@ -179,6 +180,10 @@ export const ACTIONS = [
       section: {
         description: 'Part of the persona page, only for PERSONA. Posts are in posts',
         options: STUDIO_SECTIONS,
+      },
+      postId: {
+        description:
+          'Id of the post, always needed for POST. Without an id, search for the post first',
       },
     },
   },
@@ -429,7 +434,8 @@ export function toDraft(card) {
 
 /**
  * Returns { path, page, name }, or null when there is no such page.
- * Throws TargetNotFoundError when the persona is not one of the user's active ones.
+ * Throws TargetNotFoundError when the persona is not one of the user's active ones, and
+ * lin-auth's own error when the persona cannot see the post.
  */
 export async function resolvePage(data, currentPersonaId) {
   switch (data?.page) {
@@ -447,6 +453,12 @@ export async function resolvePage(data, currentPersonaId) {
         page: 'PERSONA',
         name: persona.displayName ?? '',
       };
+    }
+    case 'POST': {
+      const postId = Number(data.postId);
+      if (!postId) return null;
+      const post = await getPersonaPost(currentPersonaId, postId);
+      return { path: paths.main.post(post.id), page: 'POST', name: post.title ?? '' };
     }
     default:
       return null;

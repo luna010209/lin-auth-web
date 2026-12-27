@@ -4,7 +4,6 @@ import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
-import CircularProgress from '@mui/material/CircularProgress';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
 import Link from '@mui/material/Link';
@@ -237,7 +236,7 @@ export function AssistantChat({
 
         {busy && status !== 'saving' && (
           <Stack direction="row" spacing={1} role="status" sx={{ alignItems: 'center' }}>
-            <CircularProgress size={16} color="inherit" />
+            <AssistantMascot mood="think" />
             <Typography variant="body2" color="text.secondary">
               {t(`status.${status}`)}
             </Typography>

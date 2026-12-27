@@ -53,6 +53,10 @@
     "success": "Đã đăng bài."
   },
   "post": {
+    "title": "Bài viết",
+    "view": "Xem bài viết",
+    "close": "Đóng",
+    "loadFail": "Không tải được bài viết này.",
     "unknownAuthor": "Persona không xác định",
     "react": "Bày tỏ cảm xúc",
     "comment": "Bình luận",

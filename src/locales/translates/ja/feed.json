@@ -53,6 +53,10 @@
     "success": "投稿しました。"
   },
   "post": {
+    "title": "投稿",
+    "view": "投稿を見る",
+    "close": "閉じる",
+    "loadFail": "投稿を読み込めませんでした。",
     "unknownAuthor": "不明なペルソナ",
     "react": "リアクション",
     "comment": "コメント",

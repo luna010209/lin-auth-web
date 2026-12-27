@@ -11,7 +11,7 @@ const REACTIONS = {
 
 
 /** The mascot's mood. A finished change is shown first, even while its result is still being saved. */
-function useMascotMood(lastEntry, busy, isTyping) {
+function useMascotMood(lastEntry, saving, isTyping) {
   const [endedId, setEndedId] = useState(null);
   const entryId = lastEntry?.id;
   // Messages from an opened chat are not new, so the mascot does not react to them
@@ -26,7 +26,7 @@ function useMascotMood(lastEntry, busy, isTyping) {
 
   const mood = endedId === entryId ? undefined : reaction?.mood;
   if (mood === 'happy') return mood;
-  if (busy) return 'think';
+  if (saving) return 'think';
   return mood ?? (isTyping ? 'listen' : 'idle');
 }
 
@@ -36,7 +36,8 @@ export function useChatMood({ entries, status, error }) {
   const busy = status !== 'idle';
 
   return {
-    mood: useMascotMood(entries.at(-1), busy, isTyping),
+    // While the chat waits for an answer, the mascot next to "Thinking..." thinks instead of this one
+    mood: useMascotMood(entries.at(-1), status === 'saving', isTyping),
     showWelcome: entries.length === 0 && !busy && !error,
     setIsTyping,
   };

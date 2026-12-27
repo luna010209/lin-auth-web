@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -20,6 +21,7 @@ import { useActivePersona } from '../persona/context/ActivePersonaContext';
 import { FEED_MODES, FEED_SORTS } from './feedUtils';
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
+import { PostDialog } from './PostDialog';
 
 // ----------------------------------------------------------------------
 
@@ -59,6 +61,7 @@ export function FeedView() {
   const { t } = useTranslate('feed');
   const router = useRouter();
   const searchParams = useSearchParams();
+  const location = useLocation();
   const { personas, activePersona, loading: personaLoading, dataVersion } = useActivePersona();
 
   const [mode, setMode] = useState(readStoredMode);
@@ -151,6 +154,18 @@ export function FeedView() {
     router.replace(paths.main.home);
   }, [router, viewerId, wantsCompose]);
 
+  // ?postId=12 opens that post in a pop-up on top of the feed.
+  const openPostId = Number(searchParams?.get('postId')) || null;
+
+  const openPost = (postId) =>
+    router.push(paths.main.post(postId), { state: { fromFeed: true } });
+
+  // After a click in the feed, closing is the same as the Back button. A link has no feed to go back to.
+  const closePost = () => {
+    if (location.state?.fromFeed) router.back();
+    else router.replace(paths.main.home);
+  };
+
   const changeMode = (next) => {
     setMode(next);
     try {
@@ -220,6 +235,7 @@ export function FeedView() {
             author={resolveAuthor(post)}
             viewer={activePersona}
             onPatch={patchPost}
+            onView={openPost}
           />
         ))}
 
@@ -325,6 +341,18 @@ export function FeedView() {
 
         {renderBody()}
       </Box>
+
+      {openPostId != null && activePersona && (
+        <PostDialog
+          key={`${activePersona.id}-${openPostId}`}
+          postId={openPostId}
+          feedPost={feed.items.find((item) => item.id === openPostId)}
+          viewer={activePersona}
+          resolveAuthor={resolveAuthor}
+          onPatch={patchPost}
+          onClose={closePost}
+        />
+      )}
     </>
   );
 }

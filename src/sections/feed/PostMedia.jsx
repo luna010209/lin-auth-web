@@ -2,8 +2,11 @@ import Box from '@mui/material/Box';
 
 // ----------------------------------------------------------------------
 
-/** Photos and videos of a post: one item fills the width, several scroll sideways. */
-export function PostMedia({ images = [], videos = [] }) {
+/**
+ * Photos and videos of a post: one item fills the width, several scroll sideways.
+ * `large` shows them bigger and a single one without cutting it.
+ */
+export function PostMedia({ images = [], videos = [], large = false }) {
   const items = [
     ...videos.filter((v) => v.videoUrl).map((v) => ({ kind: 'video', key: `v${v.id}`, ...v })),
     ...images.filter((i) => i.photoUrl).map((i) => ({ kind: 'image', key: `i${i.id}`, ...i })),
@@ -21,8 +24,8 @@ export function PostMedia({ images = [], videos = [] }) {
     bgcolor: 'background.neutral',
     border: `1px solid ${theme.vars.palette.divider}`,
     ...(single
-      ? { width: 1, maxHeight: 520, objectFit: 'cover' }
-      : { height: 260, width: 'auto', maxWidth: '85%', flexShrink: 0, objectFit: 'cover', scrollSnapAlign: 'start' }),
+      ? { width: 1, maxHeight: large ? '70vh' : 520, objectFit: large ? 'contain' : 'cover' }
+      : { height: large ? { xs: 320, sm: 440 } : 260, width: 'auto', maxWidth: '85%', flexShrink: 0, objectFit: 'cover', scrollSnapAlign: 'start' }),
   });
 
   return (

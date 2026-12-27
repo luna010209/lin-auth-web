@@ -53,6 +53,10 @@
     "success": "게시물을 올렸습니다."
   },
   "post": {
+    "title": "게시물",
+    "view": "게시물 보기",
+    "close": "닫기",
+    "loadFail": "게시물을 불러오지 못했습니다.",
     "unknownAuthor": "알 수 없는 페르소나",
     "react": "반응",
     "comment": "댓글",

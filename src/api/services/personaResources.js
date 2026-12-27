@@ -75,6 +75,10 @@ export const setPersonaProduct = async (personaId, product) =>
 export const listPersonaPosts = async (personaId, params = {}) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/post`, { params }));
 
+/** Any post the persona can see, not only its own. */
+export const getPersonaPost = async (personaId, postId) =>
+  unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/post/${postId}`));
+
 /** Build POST /persona/{id}/post body (title, description, optional image files). */
 export async function buildPersonaPostCreateBody({ title, description, imageFiles = [] } = {}) {
   const body = {};

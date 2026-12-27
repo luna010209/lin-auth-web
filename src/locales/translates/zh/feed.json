@@ -53,6 +53,10 @@
     "success": "帖子已发布。"
   },
   "post": {
+    "title": "帖子",
+    "view": "查看帖子",
+    "close": "关闭",
+    "loadFail": "无法加载此帖子。",
     "unknownAuthor": "未知身份",
     "react": "回应",
     "comment": "评论",

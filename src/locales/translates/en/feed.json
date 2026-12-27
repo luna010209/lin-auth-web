@@ -53,6 +53,10 @@
     "success": "Post published."
   },
   "post": {
+    "title": "Post",
+    "view": "View post",
+    "close": "Close",
+    "loadFail": "Couldn't load this post.",
     "unknownAuthor": "Unknown persona",
     "react": "React",
     "comment": "Comments",
