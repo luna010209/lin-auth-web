@@ -21,8 +21,8 @@
     "title": "Trang chủ",
     "modeLabel": "Bảng tin",
     "mode": {
-      "SOCIAL": "Xã hội",
-      "PROFESSIONAL": "Công việc",
+      "SOCIAL": "Lin Life",
+      "PROFESSIONAL": "Lin Business",
       "BOTH": "Cả hai"
     },
     "sort": {
@@ -35,12 +35,12 @@
     "end": "Bạn đã xem hết",
     "empty": {
       "SOCIAL": {
-        "title": "Chưa có gì ở đây",
-        "description": "Bài viết từ các persona bạn theo dõi sẽ hiện ở đây. Hãy viết bài đầu tiên để bắt đầu."
+        "title": "Chưa có bài viết nào",
+        "description": "Chưa có bài viết nào ở đây. Hãy viết bài đầu tiên."
       },
       "PROFESSIONAL": {
-        "title": "Chưa có bài viết công việc",
-        "description": "Bài viết từ các kết nối đã chấp nhận sẽ hiện ở đây."
+        "title": "Chưa có bài viết nào",
+        "description": "Chưa có bài viết nào ở đây. Hãy viết bài đầu tiên."
       }
     }
   },
@@ -52,11 +52,19 @@
     "addImages": "Thêm ảnh",
     "removeImage": "Xoá ảnh",
     "fail": "Không đăng được bài viết.",
-    "success": "Đã đăng bài."
+    "success": "Đã đăng bài.",
+    "changeNetwork": {
+      "title": "Đổi loại persona?",
+      "text": "{{name}} chỉ dùng {{current}}. Đổi sang Cả hai để đăng ở đây?",
+      "note": "Sau đó mọi người có thể theo dõi và kết nối với {{name}}.",
+      "confirm": "Đổi sang Cả hai",
+      "cancel": "Giữ {{current}}"
+    }
   },
   "post": {
     "title": "Bài viết",
     "view": "Xem bài viết",
+    "edit": "Sửa bài viết",
     "close": "Đóng",
     "loadFail": "Không tải được bài viết này.",
     "unknownAuthor": "Persona không xác định",
@@ -66,6 +74,14 @@
     "unsave": "Bỏ lưu",
     "reactFail": "Không lưu được cảm xúc.",
     "saveFail": "Không cập nhật được bài đã lưu."
+  },
+  "edit": {
+    "title": "Tiêu đề (không bắt buộc)",
+    "text": "Nội dung",
+    "save": "Lưu",
+    "cancel": "Huỷ",
+    "success": "Đã cập nhật bài viết.",
+    "fail": "Không cập nhật được bài viết."
   },
   "reaction": {
     "LIKE": "Thích",
@@ -83,5 +99,12 @@
     "sendFail": "Không gửi được bình luận.",
     "delete": "Xóa",
     "deleteFail": "Không xóa được bình luận."
+  },
+  "guest": {
+    "login": "Đăng nhập",
+    "signUp": "Đăng ký",
+    "promptTitle": "Đăng nhập để tham gia",
+    "promptText": "Bạn có thể đọc mọi thứ mà không cần tài khoản. Hãy đăng nhập để thích, lưu, bình luận và đăng bài.",
+    "commentLogin": "Đăng nhập để bình luận"
   }
 }

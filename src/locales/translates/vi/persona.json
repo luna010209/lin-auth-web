@@ -7,7 +7,7 @@
     "displayName": "Tên hiển thị",
     "headline": "Mô tả ngắn",
     "bio": "Bio",
-    "network": "Loại",
+    "network": "Dùng cho",
     "createdAt": "Ngày tạo",
     "updatedAt": "Cập nhật",
     "detailTitle": "Chi tiết profile công khai",
@@ -28,7 +28,7 @@
     "creating": "Đang tạo..."
   },
   "message": {
-    "networkHelper": "Xã hội: mọi người có thể theo dõi bạn. Công việc: mọi người có thể kết nối với bạn. Bạn có thể đổi sau.",
+    "networkHelper": "Lin Life: mọi người có thể theo dõi bạn. Lin Business: mọi người có thể kết nối với bạn. Bạn có thể đổi sau.",
     "networkOff": "Bài đăng thuộc loại bạn tắt sẽ bị ẩn, không bị xoá. Chúng sẽ hiện lại khi bạn bật lại.",
     "onboardingBanner": "Bạn cần ít nhất một profile công khai. Đây là phần mọi người nhìn thấy — không tự tạo từ thông tin tài khoản; hãy tạo và chỉnh rõ ràng.",
     "onboardingHint": "Profile công khai khác với Thông tin tài khoản (email, mật khẩu, thông tin riêng). Bạn chọn tên, ảnh và nội dung để hiển thị cho mọi người.",

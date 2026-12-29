@@ -54,14 +54,19 @@
     "listHint": "Press Enter after each one",
     "tooLong": "Up to {{max}} characters",
     "partlySaved": "Some details could not be saved:",
-    "personaPartlySaved": "The persona was created, but the photo could not be saved:"
+    "personaPartlySaved": "The persona was created, but the photo could not be saved:",
+    "wrongDates": "The end date is before the start date."
   },
   "field": {
     "title": "Title",
     "description": "Text",
     "skills": "Skills",
     "hobbies": "Hobbies",
-    "languages": "Languages"
+    "languages": "Languages",
+    "projectDescription": "Description",
+    "url": "Link",
+    "startDate": "Start date",
+    "endDate": "End date"
   },
   "action": {
     "CREATE_POST": {
@@ -110,6 +115,22 @@
       "title": "Remove detail",
       "submit": "Remove",
       "done": "Detail removed."
+    },
+    "CREATE_PERSONA_PROJECT": {
+      "title": "New project",
+      "submit": "Add",
+      "done": "Project added."
+    },
+    "UPDATE_PERSONA_PROJECT": {
+      "title": "Edit project",
+      "submit": "Save",
+      "done": "Project updated."
+    },
+    "DELETE_PERSONA_PROJECT": {
+      "title": "Delete project",
+      "submit": "Delete",
+      "done": "Project deleted.",
+      "warning": "This project will be deleted. This cannot be undone."
     }
   },
   "page": {

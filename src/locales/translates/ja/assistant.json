@@ -54,14 +54,19 @@
     "listHint": "1つ入力するごとにEnterを押してください",
     "tooLong": "{{max}}文字まで",
     "partlySaved": "一部の項目を保存できませんでした:",
-    "personaPartlySaved": "ペルソナは作成されましたが、写真を保存できませんでした:"
+    "personaPartlySaved": "ペルソナは作成されましたが、写真を保存できませんでした:",
+    "wrongDates": "終了日が開始日より前になっています。"
   },
   "field": {
     "title": "タイトル",
     "description": "本文",
     "skills": "スキル",
     "hobbies": "趣味",
-    "languages": "言語"
+    "languages": "言語",
+    "projectDescription": "説明",
+    "url": "リンク",
+    "startDate": "開始日",
+    "endDate": "終了日"
   },
   "action": {
     "CREATE_POST": {
@@ -110,6 +115,22 @@
       "title": "項目を削除",
       "submit": "削除",
       "done": "項目を削除しました。"
+    },
+    "CREATE_PERSONA_PROJECT": {
+      "title": "新しいプロジェクト",
+      "submit": "追加",
+      "done": "プロジェクトを追加しました。"
+    },
+    "UPDATE_PERSONA_PROJECT": {
+      "title": "プロジェクトを編集",
+      "submit": "保存",
+      "done": "プロジェクトを更新しました。"
+    },
+    "DELETE_PERSONA_PROJECT": {
+      "title": "プロジェクトを削除",
+      "submit": "削除",
+      "done": "プロジェクトを削除しました。",
+      "warning": "このプロジェクトが削除されます。元に戻せません。"
     }
   },
   "page": {

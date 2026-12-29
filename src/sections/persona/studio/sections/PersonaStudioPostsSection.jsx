@@ -14,10 +14,16 @@ import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogContentText from '@mui/material/DialogContentText';
+import DialogTitle from '@mui/material/DialogTitle';
 import { alpha } from '@mui/material/styles';
 
 import { Iconify } from '../../../../components/iconify';
 import { EmptyContent } from '../../../../components/emptyContent/EmptyContent';
+import { NetworkLabels } from '../../../../components/networkToggle/NetworkLabels';
 import { NetworkToggle } from '../../../../components/networkToggle/NetworkToggle';
 import { PhotoPicker } from '../../../../components/photoPicker/PhotoPicker';
 import { getApiErrorMessage } from '../../../../api/axios';
@@ -34,17 +40,17 @@ import {
   unsavePost,
   updatePersonaPost,
 } from '../../../../api/services/personaResources';
+import { updatePersona } from '../../../../api/services/personaService';
 import { POST_REACTIONS } from '../personaStudioConfig';
 import { useHeicConverter } from '../../../../hooks/useHeicConverter';
 import { useTranslate } from '../../../../locales';
 import { formatDateTime } from '../../../../utils/formatTime';
-import { feedsOf, postChoicesOf } from '../../../../utils/network';
+import { NETWORK_CHOICES, feedsOf, postChoicesOf } from '../../../../utils/network';
 import { MAX_POST_PHOTOS } from '../../../../utils/photoFile';
 import { PostMedia } from '../../../feed/PostMedia';
 import { useActivePersona } from '../../context/ActivePersonaContext';
 
 function PostCard({ post, personaId, s, onRefresh }) {
-  const { t: tFeed } = useTranslate('feed');
   const [expanded, setExpanded] = useState(false);
   const [comments, setComments] = useState([]);
   const [commentBody, setCommentBody] = useState('');
@@ -72,10 +78,7 @@ function PostCard({ post, personaId, s, onRefresh }) {
           <Typography variant="caption" color="text.secondary">{formatDateTime(post.createdAt)}</Typography>
         </Box>
         <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
-          {post.network &&
-            feedsOf(post.network).map((feed) => (
-              <Chip key={feed} size="small" variant="outlined" label={tFeed(`feed.mode.${feed}`)} />
-            ))}
+          {post.network && <NetworkLabels network={post.network} />}
           {post.saved && <Chip size="small" color="warning" label={s('posts.saved')} />}
         </Stack>
       </Stack>
@@ -164,12 +167,15 @@ export function PersonaStudioPostsSection({ personaId }) {
   const [loading, setLoading] = useState(true);
   const [composerOpen, setComposerOpen] = useState(false);
   const { t: tFeed } = useTranslate('feed');
-  const { personas } = useActivePersona();
-  const personaNetwork = personas.find((persona) => persona.id === personaId)?.network;
-  const networks = postChoicesOf(personaNetwork);
+  const { personas, refresh } = useActivePersona();
+  const currentPersona = personas.find((persona) => persona.id === personaId);
+  const personaNetwork = currentPersona?.network;
+  const validNetworks = postChoicesOf(personaNetwork);
   const feeds = feedsOf(personaNetwork);
   const [chosenNetwork, setNetwork] = useState(null);
-  const network = networks.includes(chosenNetwork) ? chosenNetwork : networks[0];
+  const network = validNetworks.includes(chosenNetwork) ? chosenNetwork : validNetworks[0];
+  const [pendingNetwork, setPendingNetwork] = useState(null);
+  const [upgrading, setUpgrading] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [files, setFiles] = useState([]);
@@ -227,7 +233,36 @@ export function PersonaStudioPostsSection({ personaId }) {
     }
   };
 
+  const handleNetworkChange = (next) => {
+    if (validNetworks.includes(next)) {
+      setNetwork(next);
+    } else {
+      setPendingNetwork(next);
+    }
+  };
+
+  const confirmUpgrade = async () => {
+    if (!currentPersona) return;
+    try {
+      setUpgrading(true);
+      await updatePersona(currentPersona.id, {
+        displayName: currentPersona.displayName,
+        headline: currentPersona.headline,
+        bio: currentPersona.bio,
+        network: 'BOTH',
+      });
+      await refresh();
+      setNetwork(pendingNetwork);
+    } catch (error) {
+      enqueueSnackbar(getApiErrorMessage(error, ''), { variant: 'error' });
+    } finally {
+      setUpgrading(false);
+      setPendingNetwork(null);
+    }
+  };
+
   return (
+    <>
     <Box>
       <Stack direction="row" sx={{ mb: 2, justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h5">{s('nav.posts')}</Typography>
@@ -252,9 +287,9 @@ export function PersonaStudioPostsSection({ personaId }) {
           <Stack spacing={2}>
             <NetworkToggle
               label={tFeed('composer.postTo')}
-              options={networks}
+              options={NETWORK_CHOICES}
               value={network}
-              onChange={setNetwork}
+              onChange={handleNetworkChange}
               disabled={publishing}
             />
             <TextField label={s('posts.title')} value={title} onChange={(e) => setTitle(e.target.value)} fullWidth />
@@ -288,5 +323,26 @@ export function PersonaStudioPostsSection({ personaId }) {
         </Stack>
       )}
     </Box>
+
+      <Dialog open={!!pendingNetwork} onClose={() => setPendingNetwork(null)}>
+        <DialogTitle>{tFeed('composer.changeNetwork.title')}</DialogTitle>
+        <DialogContent>
+          <DialogContentText>
+            {tFeed('composer.changeNetwork.text', { name: currentPersona?.displayName, current: personaNetwork ? tFeed(`feed.mode.${personaNetwork}`) : '' })}
+          </DialogContentText>
+          <DialogContentText sx={{ mt: 1, color: 'text.secondary' }}>
+            {tFeed('composer.changeNetwork.note', { name: currentPersona?.displayName })}
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setPendingNetwork(null)} disabled={upgrading}>
+            {tFeed('composer.changeNetwork.cancel', { current: personaNetwork ? tFeed(`feed.mode.${personaNetwork}`) : '' })}
+          </Button>
+          <Button onClick={confirmUpgrade} variant="contained" disabled={upgrading}>
+            {upgrading ? <CircularProgress size={18} color="inherit" /> : tFeed('composer.changeNetwork.confirm')}
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
   );
 }

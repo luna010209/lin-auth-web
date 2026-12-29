@@ -1,10 +1,10 @@
 import { Navigate } from 'react-router-dom';
 import { paths } from '../paths';
 
-/** Public entry: send users to the app home (auth handled on private routes). */
+/** Public entry: send everyone to the feed. */
 export const publicRoutes = [
   {
     path: '/',
-    element: <Navigate to={paths.persona.manage} replace />,
+    element: <Navigate to={paths.main.home} replace />,
   },
 ];

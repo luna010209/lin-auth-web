@@ -54,14 +54,19 @@
     "listHint": "每输入一项后按 Enter",
     "tooLong": "最多 {{max}} 个字符",
     "partlySaved": "部分项目无法保存：",
-    "personaPartlySaved": "身份已创建，但照片无法保存："
+    "personaPartlySaved": "身份已创建，但照片无法保存：",
+    "wrongDates": "结束日期早于开始日期。"
   },
   "field": {
     "title": "标题",
     "description": "正文",
     "skills": "技能",
     "hobbies": "爱好",
-    "languages": "语言"
+    "languages": "语言",
+    "projectDescription": "描述",
+    "url": "链接",
+    "startDate": "开始日期",
+    "endDate": "结束日期"
   },
   "action": {
     "CREATE_POST": {
@@ -110,6 +115,22 @@
       "title": "移除项目",
       "submit": "移除",
       "done": "项目已移除。"
+    },
+    "CREATE_PERSONA_PROJECT": {
+      "title": "新项目",
+      "submit": "添加",
+      "done": "项目已添加。"
+    },
+    "UPDATE_PERSONA_PROJECT": {
+      "title": "编辑项目",
+      "submit": "保存",
+      "done": "项目已更新。"
+    },
+    "DELETE_PERSONA_PROJECT": {
+      "title": "删除项目",
+      "submit": "删除",
+      "done": "项目已删除。",
+      "warning": "此项目将被删除，此操作无法撤销。"
     }
   },
   "page": {

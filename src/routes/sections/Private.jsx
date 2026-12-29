@@ -3,6 +3,7 @@ import { AuthGuard } from '../../auth/guard';
 import { PersonaOnboardingGuard } from '../../auth/guard/PersonaOnboardingGuard';
 import { ProfileCompletionGuard } from '../../auth/guard/ProfileCompletionGuard';
 import { createPermissionLoader } from '../permissions';
+import { GuestHome } from './layout/GuestHome';
 import PrivateLayout from './layout/PrivateLayout';
 import { paths } from '../paths';
 
@@ -15,17 +16,19 @@ const ProfilePage = lazy(() => import('src/pages/profile/Profile'));
 const AssistantPage = lazy(() => import('src/pages/ai/Assistant'));
 const AdminDashboardPage = lazy(() => import('src/pages/admin/Dashboard'));
 
-/** Private paths: auth required */
+/** Private paths: auth required, except home, which guests can read */
 export const privateRoutes = [
   {
     element: (
-      <AuthGuard>
-        <ProfileCompletionGuard>
-          <PersonaOnboardingGuard>
-            <PrivateLayout />
-          </PersonaOnboardingGuard>
-        </ProfileCompletionGuard>
-      </AuthGuard>
+      <GuestHome>
+        <AuthGuard>
+          <ProfileCompletionGuard>
+            <PersonaOnboardingGuard>
+              <PrivateLayout />
+            </PersonaOnboardingGuard>
+          </ProfileCompletionGuard>
+        </AuthGuard>
+      </GuestHome>
     ),
     loader: createPermissionLoader,
     children: [

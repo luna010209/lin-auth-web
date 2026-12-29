@@ -23,7 +23,7 @@ export const ACCESS = {
 // Route permissions
 // ------------------------------------
 export const ROUTE_PERMISSIONS = [
-  { path: paths.main.home, access: ACCESS.AUTH },
+  { path: paths.main.home, access: ACCESS.PUBLIC },
   { path: paths.profile.root, access: ACCESS.AUTH },
   { path: paths.persona.manage, access: ACCESS.AUTH },
   { path: paths.persona.studioRoute, access: ACCESS.AUTH },

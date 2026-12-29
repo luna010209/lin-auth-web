@@ -7,7 +7,7 @@
     "displayName": "Display name",
     "headline": "Headline",
     "bio": "Bio",
-    "network": "유형",
+    "network": "용도",
     "createdAt": "Created",
     "updatedAt": "Updated",
     "detailTitle": "Persona details",
@@ -25,7 +25,7 @@
     "creating": "만드는 중..."
   },
   "message": {
-    "networkHelper": "소셜: 다른 사람이 나를 팔로우할 수 있습니다. 프로페셔널: 다른 사람과 연결할 수 있습니다. 나중에 변경할 수 있습니다.",
+    "networkHelper": "Lin Life: 다른 사람이 나를 팔로우할 수 있습니다. Lin Business: 다른 사람과 연결할 수 있습니다. 나중에 변경할 수 있습니다.",
     "networkOff": "끈 유형의 게시물은 삭제되지 않고 숨겨집니다. 다시 켜면 다시 표시됩니다.",
     "onboardingBanner": "Lin 제품을 사용하려면 페르소나가 최소 하나 필요합니다. 지금 만들고 나중에 더 추가할 수 있습니다.",
     "onboardingHint": "Lin에서의 공개 신원입니다. 사진을 추가하고 언제든 수정할 수 있습니다.",

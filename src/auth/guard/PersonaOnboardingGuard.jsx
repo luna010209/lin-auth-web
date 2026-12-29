@@ -15,47 +15,36 @@ export function PersonaOnboardingGuard({ children }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { user, loading: authLoading } = useAuthContext();
-  const [check, setCheck] = useState({ ready: false, hasPersona: true });
-
-  useEffect(() => {
-    if (authLoading || !user || isProfileIncomplete(user)) {
-      setCheck({ ready: true, hasPersona: true });
-      return undefined;
-    }
-
-    let cancelled = false;
-
-    fetchPersonas()
-      .then((list) => {
-        if (cancelled) return;
-        const hasPersona = Array.isArray(list) && list.length > 0;
-        setCheck({ ready: true, hasPersona });
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setCheck({ ready: true, hasPersona: true });
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [authLoading, user]);
-
-  if (authLoading || !check.ready) {
-    return children;
-  }
-
-  if (!user || isProfileIncomplete(user)) {
-    return children;
-  }
+  const [hasPersona, setHasPersona] = useState(true);
 
   const onProfile =
     pathname === paths.profile.root || pathname.startsWith(`${paths.profile.root}/`);
   const onPersona =
     pathname === paths.persona.manage || pathname.startsWith(`${paths.persona.manage}/`);
+  const needsPersona =
+    !authLoading && Boolean(user) && !isProfileIncomplete(user) && !onProfile && !onPersona;
 
-  if (!check.hasPersona && !onPersona && !onProfile) {
+  // Checks again after the profile and persona pages, where the first persona is created.
+  useEffect(() => {
+    if (!needsPersona) return undefined;
+
+    let cancelled = false;
+
+    fetchPersonas()
+      .then((list) => {
+        if (!cancelled) setHasPersona(Array.isArray(list) && list.length > 0);
+      })
+      .catch(() => {
+        if (!cancelled) setHasPersona(true);
+      });
+
+    return () => {
+      cancelled = true;
+      setHasPersona(true);
+    };
+  }, [needsPersona, user]);
+
+  if (needsPersona && !hasPersona) {
     const params = new URLSearchParams({ onboarding: '1' });
     if (searchParams?.get('compose') === '1') {
       params.set('compose', '1');

@@ -26,9 +26,10 @@ function writeStoredId(userKey, id) {
   }
 }
 
-/** Loads the signed-in user's personas and tracks which one they are currently acting as. */
+/** Loads the signed-in user's personas and tracks which one they are currently acting as. A guest has none. */
 export function ActivePersonaProvider({ children }) {
   const { user } = useAuthContext();
+  const signedIn = Boolean(user);
   const userKey = user?.id ?? user?.username ?? 'anonymous';
 
   const [personas, setPersonas] = useState([]);
@@ -38,6 +39,11 @@ export function ActivePersonaProvider({ children }) {
   const [dataVersion, setDataVersion] = useState(0);
 
   const refresh = useCallback(async () => {
+    if (!signedIn) {
+      setPersonas([]);
+      setLoading(false);
+      return;
+    }
     try {
       const list = await fetchPersonas();
       setPersonas(Array.isArray(list) ? list : []);
@@ -46,7 +52,7 @@ export function ActivePersonaProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [signedIn]);
 
   useEffect(() => {
     setActiveId(readStoredId(userKey));

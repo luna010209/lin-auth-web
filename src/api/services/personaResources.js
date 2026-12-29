@@ -1,4 +1,4 @@
-import { authPrivateApi, unwrapApiData } from '../axios';
+import { authPrivateApi, authPublicApi, unwrapApiData } from '../axios';
 import { fileToApiByteArray } from '../../utils/fileBytes';
 
 // ----------------------------------------------------------------------
@@ -132,6 +132,16 @@ export const deletePersonaPost = async (personaId, postId) => {
 
 export const listPersonaFeed = async (personaId, params = {}) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/feed`, { params }));
+
+// For people who are not logged in
+export const listPublicFeed = async (params = {}) =>
+  unwrapApiData(await authPublicApi.get('/public/feed', { params }));
+
+export const getPublicPost = async (postId) =>
+  unwrapApiData(await authPublicApi.get(`/public/post/${postId}`));
+
+export const listPublicPostComments = async (postId, params = {}) =>
+  unwrapApiData(await authPublicApi.get(`/public/post/${postId}/comment`, { params }));
 
 export const listSavedPosts = async (personaId, params = {}) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/saved-post`, { params }));

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
@@ -16,7 +16,7 @@ import { useTranslate } from '../../locales';
 import { RouterLink } from '../../routes/components/RouterLink';
 import { AssistantActionCard } from './AssistantActionCard';
 import { AssistantMascot } from './AssistantMascot';
-import { isPartlySaved } from './assistantActions';
+import { isAppPage, isPartlySaved } from './assistantActions';
 
 // ----------------------------------------------------------------------
 
@@ -38,6 +38,40 @@ function PageLink({ path, onClick }) {
     >
       {`${window.location.origin}${path}`}
     </Link>
+  );
+}
+
+/** An answer of the assistant. Only pages of this app are links; other addresses and images stay text. */
+function AnswerText({ text, onOpenLink }) {
+  const components = useMemo(
+    () => ({
+      a: ({ href, children }) =>
+        isAppPage(href) ? (
+          <Link
+            component={RouterLink}
+            href={href}
+            onClick={onOpenLink}
+            underline="always"
+            sx={{ color: 'inherit', fontWeight: 600 }}
+          >
+            {children}
+          </Link>
+        ) : (
+          children
+        ),
+      img: ({ alt }) => alt,
+    }),
+    [onOpenLink]
+  );
+
+  return (
+    <MarkdownContent
+      enableGfm
+      components={components}
+      sx={{ '& ul, & ol': { pl: 2.5, my: 0.75 } }}
+    >
+      {text}
+    </MarkdownContent>
   );
 }
 
@@ -91,9 +125,7 @@ function ChatEntry({ kind, text, path, onOpenLink }) {
       {isUser ? (
         text
       ) : (
-        <MarkdownContent enableGfm sx={{ '& ul, & ol': { pl: 2.5, my: 0.75 } }}>
-          {text}
-        </MarkdownContent>
+        <AnswerText text={text} onOpenLink={onOpenLink} />
       )}
     </Box>
   );

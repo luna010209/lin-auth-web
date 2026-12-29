@@ -1,24 +1,10 @@
-import { m } from 'framer-motion';
 import { merge } from 'es-toolkit';
-import { IconButton } from '@mui/material';
-import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import LoginIcon from '@mui/icons-material/Login';
-import PersonAddIcon from '@mui/icons-material/PersonAdd';
 
-import { allLangs } from '../locales/allLangs';
-import { LanguagePopover } from './components/language/LanguagePopover';
+import { NoAuthHeaderActions } from './components/NoAuthHeaderActions';
 import { Logo } from '../components/logo';
 import { HeaderSection, LayoutSection } from './core';
-import { SettingsButton } from './components/SettingsButton';
 import { useSettingsContext } from '../components/settings';
-import { transitionTap, varHover, varTap } from '../components/animate/variants';
-import { useRouter } from '../routes/hooks/useRouter';
-import { paths } from '../routes/paths';
-
-// ----------------------------------------------------------------------
-
-const MotionIconButton = m.create(IconButton);
 
 // ----------------------------------------------------------------------
 
@@ -33,7 +19,6 @@ export function NoAuthLayout({
 }) {
 
   const settings = useSettingsContext();
-  const route = useRouter();
 
   const renderHeader = () => {
     const headerSlotProps = {
@@ -50,34 +35,7 @@ export function NoAuthLayout({
 
     const headerSlots = {
       leftArea: <Logo isSingle={false} />,
-      rightArea: (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 } }}>
-
-          <LanguagePopover data={allLangs} />
-
-          <MotionIconButton
-            whileTap={varTap(0.96)}
-            whileHover={varHover(1.08)}
-            transition={transitionTap()}
-            onClick={() => route.push(paths.auth.login)}
-            sx={{ width: 40, height: 40, color: 'primary.dark' }}
-          >
-            <LoginIcon />
-          </MotionIconButton>
-
-          <MotionIconButton
-            whileTap={varTap(0.96)}
-            whileHover={varHover(1.08)}
-            transition={transitionTap()}
-            onClick={() => route.push(paths.auth.signUp)}
-            sx={{ width: 40, height: 40, color: 'primary.dark' }}
-          >
-            <PersonAddIcon />
-          </MotionIconButton>
-
-          <SettingsButton />
-        </Box>
-      ),
+      rightArea: <NoAuthHeaderActions />,
     };
 
     return (

@@ -13,6 +13,7 @@ import {
   createPostComment,
   deletePostComment,
   listPostComments,
+  listPublicPostComments,
 } from '../../api/services/personaResources';
 import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
 import { useTranslate } from '../../locales';
@@ -22,23 +23,29 @@ import { shortTimeAgo } from './feedUtils';
 
 const PAGE_SIZE = 20;
 
-export function PostComments({ post, viewer, onCommentAdded, onCommentDeleted }) {
+/** A guest has no `viewer`: they read the comments and get a login button instead of the form. */
+export function PostComments({ post, viewer, onLogin, onCommentAdded, onCommentDeleted }) {
   const { t } = useTranslate('feed');
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [body, setBody] = useState('');
   const [sending, setSending] = useState(false);
 
+  const viewerId = viewer?.id ?? null;
+
   const load = useCallback(async () => {
     try {
-      const page = await listPostComments(viewer.id, post.id, { limit: PAGE_SIZE });
+      const params = { limit: PAGE_SIZE };
+      const page = await (viewerId == null
+        ? listPublicPostComments(post.id, params)
+        : listPostComments(viewerId, post.id, params));
       setComments(page?.items ?? []);
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, t('comments.loadFail')), { variant: 'error' });
     } finally {
       setLoading(false);
     }
-  }, [post.id, t, viewer.id]);
+  }, [post.id, t, viewerId]);
 
   useEffect(() => {
     load();
@@ -64,25 +71,31 @@ export function PostComments({ post, viewer, onCommentAdded, onCommentDeleted })
 
   return (
     <Box sx={{ mt: 1.5 }}>
-      <Stack
-        component="form"
-        direction="row"
-        spacing={1.5}
-        onSubmit={submit}
-        sx={{ alignItems: 'center' }}
-      >
-        <PersonaAvatar persona={viewer} size={28} />
-        <InputBase
-          value={body}
-          onChange={(event) => setBody(event.target.value)}
-          placeholder={t('comments.placeholder', { name: post.personaName || '' }).trim()}
-          inputProps={{ 'aria-label': t('comments.label'), maxLength: 2000 }}
-          sx={{ flexGrow: 1, typography: 'body2' }}
-        />
-        <Button type="submit" size="small" disabled={!body.trim() || sending}>
-          {t('comments.send')}
+      {viewer ? (
+        <Stack
+          component="form"
+          direction="row"
+          spacing={1.5}
+          onSubmit={submit}
+          sx={{ alignItems: 'center' }}
+        >
+          <PersonaAvatar persona={viewer} size={28} />
+          <InputBase
+            value={body}
+            onChange={(event) => setBody(event.target.value)}
+            placeholder={t('comments.placeholder', { name: post.personaName || '' }).trim()}
+            inputProps={{ 'aria-label': t('comments.label'), maxLength: 2000 }}
+            sx={{ flexGrow: 1, typography: 'body2' }}
+          />
+          <Button type="submit" size="small" disabled={!body.trim() || sending}>
+            {t('comments.send')}
+          </Button>
+        </Stack>
+      ) : (
+        <Button size="small" onClick={onLogin} sx={{ ml: -0.5 }}>
+          {t('guest.commentLogin')}
         </Button>
-      </Stack>
+      )}
 
       {loading ? (
         <Box sx={{ py: 2, display: 'flex', justifyContent: 'center' }}>
@@ -91,7 +104,7 @@ export function PostComments({ post, viewer, onCommentAdded, onCommentDeleted })
       ) : (
         <Stack spacing={1.5} sx={{ mt: comments.length ? 2 : 0 }}>
           {comments.map((comment) => {
-            const isOwn = Number(comment.personaId) === Number(viewer.id);
+            const isOwn = viewerId != null && Number(comment.personaId) === Number(viewerId);
             return (
               <Stack key={comment.id} direction="row" spacing={1.5}>
                 <PersonaAvatar persona={{ displayName: comment.personaName }} size={28} />

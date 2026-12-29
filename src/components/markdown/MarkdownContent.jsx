@@ -37,7 +37,8 @@ const markdownSx = {
   },
 };
 
-export function MarkdownContent({ children, sx, enableGfm = false }) {
+/** `components` replaces how react-markdown shows an element, such as a link. */
+export function MarkdownContent({ children, sx, enableGfm = false, components }) {
   const text = String(children ?? '')
     .replace(/\u00A0/g, ' ')
     .trim();
@@ -50,7 +51,9 @@ export function MarkdownContent({ children, sx, enableGfm = false }) {
 
   return (
     <Box sx={{ ...markdownSx, ...sx }}>
-      <ReactMarkdown remarkPlugins={remarkPlugins}>{text}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={remarkPlugins} components={components}>
+        {text}
+      </ReactMarkdown>
     </Box>
   );
 }

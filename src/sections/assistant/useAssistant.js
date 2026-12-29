@@ -246,11 +246,12 @@ export function useAssistant() {
       if (failed.length > 0) {
         if (isCurrent()) setCard({ ...card, saved, failed, error: null });
       } else {
+        const path = resultPath(card, result) ?? undefined;
         if (isCurrent()) {
           setCard(null);
-          addEntry('note', t(`action.${name}.done`), resultPath(card, result));
+          addEntry('note', t(`action.${name}.done`), path);
         }
-        await saveResult(conversationId, name, { success: true, ...result });
+        await saveResult(conversationId, name, { success: true, path, ...result });
       }
       await refreshApp(name);
     } catch (cause) {

@@ -20,8 +20,10 @@ import {
   formFields,
   hasAvatar,
   hasPhotos,
+  hasWrongDates,
   isPartlySaved,
   isPersonaAction,
+  isProjectAction,
   isTooLong,
 } from './assistantActions';
 
@@ -29,7 +31,8 @@ import {
 
 /** The same labels as in the persona form on the page. */
 const PERSONA_FIELDS = ['displayName', 'headline', 'bio'];
-const DANGER_ACTIONS = ['DELETE_POST', 'DEACTIVATE_PERSONA', 'REMOVE_PERSONA_DETAIL'];
+const DELETE_ACTIONS = ['DELETE_POST', 'DELETE_PERSONA_PROJECT'];
+const DANGER_ACTIONS = [...DELETE_ACTIONS, 'DEACTIVATE_PERSONA', 'REMOVE_PERSONA_DETAIL'];
 
 function AvatarPicker({ files, onPick, disabled, converting }) {
   const { t } = useTranslate('persona');
@@ -60,8 +63,10 @@ function CardField({ card, field, value, onChange, disabled }) {
   const { t } = useTranslate('assistant');
   const { t: tFeed } = useTranslate('feed');
   const { t: tPersona } = useTranslate('persona');
-  const { list, choices, options, multiline, maxLength, required } = FIELD_CONFIG[field];
-  const label = PERSONA_FIELDS.includes(field) ? tPersona(`label.${field}`) : t(`field.${field}`);
+  const { list, choices, options, multiline, date, maxLength, required } = FIELD_CONFIG[field];
+  const labelKey =
+    field === 'description' && isProjectAction(card.name) ? 'projectDescription' : field;
+  const label = PERSONA_FIELDS.includes(field) ? tPersona(`label.${field}`) : t(`field.${labelKey}`);
 
   if (choices) {
     return isPersonaAction(card.name) ? (
@@ -96,6 +101,24 @@ function CardField({ card, field, value, onChange, disabled }) {
         renderInput={(params) => (
           <TextField {...params} label={label} helperText={options ? null : t('card.listHint')} />
         )}
+      />
+    );
+  }
+
+  if (date) {
+    const wrongDates = field === 'endDate' && hasWrongDates(card);
+    return (
+      <TextField
+        type="date"
+        size="small"
+        fullWidth
+        label={label}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        disabled={disabled}
+        error={wrongDates}
+        helperText={wrongDates ? t('card.wrongDates') : null}
+        slotProps={{ inputLabel: { shrink: true } }}
       />
     );
   }
@@ -162,8 +185,10 @@ export function AssistantActionCard({ card, onChange, onSubmit, onCancel, saving
         )}
       </Box>
 
-      {(name === 'DELETE_POST' || name === 'DEACTIVATE_PERSONA') && (
-        <Alert severity={name === 'DELETE_POST' ? 'warning' : 'info'}>{text('warning')}</Alert>
+      {(DELETE_ACTIONS.includes(name) || name === 'DEACTIVATE_PERSONA') && (
+        <Alert severity={DELETE_ACTIONS.includes(name) ? 'warning' : 'info'}>
+          {text('warning')}
+        </Alert>
       )}
 
       {hasAvatar(card) && (

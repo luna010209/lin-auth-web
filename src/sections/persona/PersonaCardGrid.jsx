@@ -10,6 +10,7 @@ import Avatar from '@mui/material/Avatar';
 import { alpha } from '@mui/material/styles';
 
 import { Iconify } from '../../components/iconify';
+import { NetworkLabels } from '../../components/networkToggle/NetworkLabels';
 import { resolvePersonaAvatarUrl } from '../../utils/personaMedia';
 import { formatDateTime } from '../../utils/formatTime';
 
@@ -100,6 +101,7 @@ function PersonaCard({ persona, labels, onOpen, onDelete, deleteDisabled, avatar
               <Typography variant="subtitle1" noWrap sx={{ fontWeight: 700 }}>
                 {name}
               </Typography>
+              <NetworkLabels network={persona.network} sx={{ my: 0.75 }} />
               {persona.headline?.trim() && (
                 <Typography variant="body2" color="primary.main" sx={{ mt: 0.25 }} noWrap>
                   {persona.headline}

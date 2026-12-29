@@ -21,8 +21,8 @@
     "title": "홈",
     "modeLabel": "피드",
     "mode": {
-      "SOCIAL": "소셜",
-      "PROFESSIONAL": "프로페셔널",
+      "SOCIAL": "Lin Life",
+      "PROFESSIONAL": "Lin Business",
       "BOTH": "둘 다"
     },
     "sort": {
@@ -36,11 +36,11 @@
     "empty": {
       "SOCIAL": {
         "title": "아직 게시물이 없습니다",
-        "description": "팔로우한 페르소나의 게시물이 여기에 표시됩니다. 첫 게시물을 작성해 보세요."
+        "description": "아직 게시물이 없습니다. 첫 게시물을 작성해 보세요."
       },
       "PROFESSIONAL": {
-        "title": "아직 프로페셔널 게시물이 없습니다",
-        "description": "수락된 연결의 게시물이 여기에 표시됩니다."
+        "title": "아직 게시물이 없습니다",
+        "description": "아직 게시물이 없습니다. 첫 게시물을 작성해 보세요."
       }
     }
   },
@@ -52,11 +52,19 @@
     "addImages": "사진 추가",
     "removeImage": "사진 삭제",
     "fail": "게시물을 올리지 못했습니다.",
-    "success": "게시물을 올렸습니다."
+    "success": "게시물을 올렸습니다.",
+    "changeNetwork": {
+      "title": "페르소나 유형 변경?",
+      "text": "{{name}}은(는) {{current}}만 사용합니다. 여기에 게시하려면 둘 다로 변경할까요?",
+      "note": "변경 후 다른 사람들이 {{name}}을(를) 팔로우하고 연결할 수 있습니다.",
+      "confirm": "둘 다로 변경",
+      "cancel": "{{current}} 유지"
+    }
   },
   "post": {
     "title": "게시물",
     "view": "게시물 보기",
+    "edit": "게시물 수정",
     "close": "닫기",
     "loadFail": "게시물을 불러오지 못했습니다.",
     "unknownAuthor": "알 수 없는 페르소나",
@@ -66,6 +74,14 @@
     "unsave": "저장 취소",
     "reactFail": "반응을 저장하지 못했습니다.",
     "saveFail": "저장한 게시물을 업데이트하지 못했습니다."
+  },
+  "edit": {
+    "title": "제목 (선택)",
+    "text": "내용",
+    "save": "저장",
+    "cancel": "취소",
+    "success": "게시물을 수정했습니다.",
+    "fail": "게시물을 수정하지 못했습니다."
   },
   "reaction": {
     "LIKE": "좋아요",
@@ -81,5 +97,12 @@
     "send": "답글",
     "loadFail": "댓글을 불러오지 못했습니다.",
     "sendFail": "댓글을 보내지 못했습니다."
+  },
+  "guest": {
+    "login": "로그인",
+    "signUp": "회원가입",
+    "promptTitle": "로그인하고 참여하세요",
+    "promptText": "계정 없이도 모든 글을 읽을 수 있습니다. 좋아요, 저장, 댓글, 글쓰기는 로그인이 필요합니다.",
+    "commentLogin": "로그인하고 댓글 쓰기"
   }
 }

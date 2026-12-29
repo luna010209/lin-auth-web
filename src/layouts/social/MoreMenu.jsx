@@ -23,7 +23,7 @@ import { paths } from '../../routes/paths';
 export function MoreMenu({ anchorOrigin, transformOrigin, sx }) {
   const { t } = useTranslate('feed');
   const router = useRouter();
-  const { logout } = useAuthContext();
+  const { authenticated, logout } = useAuthContext();
   const settings = useSettingsContext();
   const { mode, setMode } = useColorScheme();
   const { language, updateLanguage } = useLanguages();
@@ -91,14 +91,19 @@ export function MoreMenu({ anchorOrigin, transformOrigin, sx }) {
           ))}
         </MenuList>
 
-        <Divider sx={{ my: 0.5 }} />
+        {authenticated && <Divider sx={{ my: 0.5 }} />}
 
-        <MenuList disablePadding>
-          <MenuItem onClick={handleLogout} sx={{ gap: 1.5, borderRadius: 1, color: 'error.main' }}>
-            <Iconify icon="solar:logout-2-linear" width={20} />
-            <Typography variant="body2">{t('shell.logout')}</Typography>
-          </MenuItem>
-        </MenuList>
+        {authenticated && (
+          <MenuList disablePadding>
+            <MenuItem
+              onClick={handleLogout}
+              sx={{ gap: 1.5, borderRadius: 1, color: 'error.main' }}
+            >
+              <Iconify icon="solar:logout-2-linear" width={20} />
+              <Typography variant="body2">{t('shell.logout')}</Typography>
+            </MenuItem>
+          </MenuList>
+        )}
       </Popover>
     </>
   );

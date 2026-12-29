@@ -21,8 +21,8 @@
     "title": "首页",
     "modeLabel": "动态",
     "mode": {
-      "SOCIAL": "社交",
-      "PROFESSIONAL": "职业",
+      "SOCIAL": "Lin Life",
+      "PROFESSIONAL": "Lin Business",
       "BOTH": "两者"
     },
     "sort": {
@@ -35,12 +35,12 @@
     "end": "已经到底了",
     "empty": {
       "SOCIAL": {
-        "title": "这里还没有内容",
-        "description": "你关注的身份发布的帖子会显示在这里。写下第一篇帖子开始吧。"
+        "title": "这里还没有帖子",
+        "description": "这里还没有帖子。写下第一篇吧。"
       },
       "PROFESSIONAL": {
-        "title": "还没有职业动态",
-        "description": "已接受的人脉发布的帖子会显示在这里。"
+        "title": "这里还没有帖子",
+        "description": "这里还没有帖子。写下第一篇吧。"
       }
     }
   },
@@ -52,11 +52,19 @@
     "addImages": "添加照片",
     "removeImage": "移除照片",
     "fail": "无法发布帖子。",
-    "success": "帖子已发布。"
+    "success": "帖子已发布。",
+    "changeNetwork": {
+      "title": "更改 persona 类型？",
+      "text": "{{name}} 仅使用{{current}}。更改为两者以便在这里发帖？",
+      "note": "更改后，他人可以关注和连接{{name}}。",
+      "confirm": "更改为两者",
+      "cancel": "保持{{current}}"
+    }
   },
   "post": {
     "title": "帖子",
     "view": "查看帖子",
+    "edit": "编辑帖子",
     "close": "关闭",
     "loadFail": "无法加载此帖子。",
     "unknownAuthor": "未知身份",
@@ -66,6 +74,14 @@
     "unsave": "取消收藏",
     "reactFail": "无法保存回应。",
     "saveFail": "无法更新收藏。"
+  },
+  "edit": {
+    "title": "标题（选填）",
+    "text": "正文",
+    "save": "保存",
+    "cancel": "取消",
+    "success": "帖子已更新。",
+    "fail": "无法更新帖子。"
   },
   "reaction": {
     "LIKE": "赞",
@@ -81,5 +97,12 @@
     "send": "回复",
     "loadFail": "无法加载评论。",
     "sendFail": "无法发送评论。"
+  },
+  "guest": {
+    "login": "登录",
+    "signUp": "注册",
+    "promptTitle": "登录后即可参与",
+    "promptText": "无需账号即可阅读所有内容。登录后可以点赞、收藏、评论和发帖。",
+    "commentLogin": "登录后评论"
   }
 }

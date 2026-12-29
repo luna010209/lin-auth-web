@@ -7,7 +7,7 @@
     "displayName": "Display name",
     "headline": "Headline",
     "bio": "Bio",
-    "network": "类型",
+    "network": "用于",
     "createdAt": "Created",
     "updatedAt": "Updated",
     "detailTitle": "Persona details",
@@ -25,7 +25,7 @@
     "creating": "创建中..."
   },
   "message": {
-    "networkHelper": "社交：他人可以关注您。职业：他人可以与您建立连接。您可以稍后更改。",
+    "networkHelper": "Lin Life：他人可以关注您。Lin Business：他人可以与您建立连接。您可以稍后更改。",
     "networkOff": "您关闭的类型的帖子将被隐藏，不会被删除。重新开启后会再次显示。",
     "onboardingBanner": "使用 Lin 产品至少需要一个人 persona。现在创建，之后可以添加更多。",
     "onboardingHint": "这是您在 Lin 上的公开身份。可添加照片并随时编辑。",

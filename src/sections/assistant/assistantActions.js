@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 import { getApiErrorMessage } from '../../api/axios';
 import {
   createPersonaPostWithMedia,
@@ -7,6 +9,7 @@ import {
   listPersonaPosts,
   personaHobbyApi,
   personaLanguageApi,
+  personaProjectApi,
   personaSkillApi,
   updatePersonaPost,
 } from '../../api/services/personaResources';
@@ -21,7 +24,7 @@ import {
   updatePersonaAvatar,
 } from '../../api/services/personaService';
 import { paths } from '../../routes/paths';
-import { NETWORK_CHOICES, feedsOf, postChoicesOf } from '../../utils/network';
+import { NETWORKS, NETWORK_CHOICES, feedsOf, postChoicesOf } from '../../utils/network';
 import { LANGUAGE_OPTIONS, PERSONA_STUDIO_SECTIONS } from '../persona/studio/personaStudioConfig';
 
 // ----------------------------------------------------------------------
@@ -35,8 +38,13 @@ export const OPEN_PAGE = 'OPEN_PAGE';
 
 const PERSONA_ID = { description: 'Id of the persona', required: true };
 const POST_ID = { description: 'Id of the post', required: true };
+const PROJECT_PERSONA_ID = {
+  description: 'Id of the persona that has the project. Leave out for the current persona',
+};
+const PROJECT_ID = { description: 'Id of the project', required: true };
 
-export const SERVICE = 'Personal profiles (personas) and posts for followers (SOCIAL) or work connections (PROFESSIONAL)';
+export const SERVICE =
+  'Personal profiles (personas) with skills and projects, and posts for life (SOCIAL=Lin Life) or business (PROFESSIONAL=Lin Business)';
 
 export const ACTIONS = [
   {
@@ -47,7 +55,7 @@ export const ACTIONS = [
     fields: {
       network: {
         description:
-          'SOCIAL finds posts from people the persona follows, PROFESSIONAL finds posts about work from its connections. Only use what the current persona can use. Leave out for its first feed',
+          'SOCIAL finds Lin Life posts, PROFESSIONAL finds Lin Business posts. Every persona can read both. Leave out for the first feed of the persona',
         options: ['SOCIAL', 'PROFESSIONAL'],
       },
     },
@@ -69,7 +77,7 @@ export const ACTIONS = [
     fields: {
       network: {
         description:
-          'Where the post appears. SOCIAL is a short, personal post for followers, PROFESSIONAL is a post about work for connections, BOTH shows one post in both feeds. Only use what the current persona can use. Leave out when the user did not make it clear; the user chooses in the form',
+          'Where the post appears. SOCIAL=Lin Life is a personal post, PROFESSIONAL=Lin Business is a business post, BOTH shows one post in both feeds. The user can post to any type; if the persona needs an upgrade the app will ask. Leave out when the user did not make it clear; the user chooses in the form',
         required: true,
         options: NETWORK_CHOICES,
       },
@@ -117,7 +125,7 @@ export const ACTIONS = [
       bio: { description: 'Longer text about the person, up to 5000 characters' },
       network: {
         description:
-          'Type of the persona. SOCIAL is for personal posts and followers, PROFESSIONAL is for work posts and connections, BOTH is for the two together. Leave out for SOCIAL',
+          'Type of the persona. SOCIAL=Lin Life is for personal posts and followers, PROFESSIONAL=Lin Business is for business posts and connections, BOTH is for the two together. Leave out for SOCIAL',
         options: NETWORK_CHOICES,
       },
     },
@@ -139,7 +147,7 @@ export const ACTIONS = [
       },
       network: {
         description:
-          'New type. Posts of a type that is turned off are hidden, not deleted. Leave out when it does not change',
+          'New type. SOCIAL=Lin Life, PROFESSIONAL=Lin Business. Posts of a type that is turned off are hidden, not deleted. Leave out when it does not change',
         options: NETWORK_CHOICES,
       },
     },
@@ -187,6 +195,54 @@ export const ACTIONS = [
     },
   },
   {
+    name: 'FIND_PERSONA_PROJECTS',
+    description:
+      'Finds the projects (portfolio) of a persona, with their ids. When descriptionCut is true, the text is not complete, so do not write a new one from it.',
+    confirm: false,
+    fields: { personaId: PROJECT_PERSONA_ID },
+  },
+  {
+    name: 'CREATE_PERSONA_PROJECT',
+    description: 'Adds one project to the portfolio of a persona',
+    fields: {
+      personaId: PROJECT_PERSONA_ID,
+      title: { description: 'Name of the project, up to 255 characters', required: true },
+      description: { description: 'What the project is and what the person did' },
+      url: { description: 'Web address of the project from the user, starting with https://' },
+      startDate: {
+        description:
+          'Start date as YYYY-MM-DD. When the user gives only a month, use its first day. Leave out when it is not known',
+      },
+      endDate: {
+        description:
+          'End date as YYYY-MM-DD. When the user gives only a month, use its last day. Leave out when it is not known or the project is not finished',
+      },
+    },
+  },
+  {
+    name: 'UPDATE_PERSONA_PROJECT',
+    description: 'Changes one project of a persona. To remove a value, the user clears it in the form.',
+    fields: {
+      personaId: PROJECT_PERSONA_ID,
+      projectId: PROJECT_ID,
+      title: { description: 'New name, up to 255 characters. Leave out when it does not change' },
+      description: { description: 'The complete new text. Leave out when it does not change' },
+      url: {
+        description:
+          'New web address from the user, starting with https://. Leave out when it does not change',
+      },
+      startDate: {
+        description: 'New start date as YYYY-MM-DD. Leave out when it does not change',
+      },
+      endDate: { description: 'New end date as YYYY-MM-DD. Leave out when it does not change' },
+    },
+  },
+  {
+    name: 'DELETE_PERSONA_PROJECT',
+    description: 'Permanently deletes one project of a persona',
+    fields: { personaId: PROJECT_PERSONA_ID, projectId: PROJECT_ID },
+  },
+  {
     name: OPEN_PAGE,
     description:
       'Shows the user a link to a page of this app. Use it when the user asks for a link or wants to open a page. The app writes the link, so do not write an address in the reply. Only the user can open these pages; they cannot be shared.',
@@ -227,7 +283,12 @@ export const FIELD_CONFIG = {
   skills: { list: true },
   hobbies: { list: true },
   languages: { list: true, options: LANGUAGE_OPTIONS },
+  url: { maxLength: 255 },
+  startDate: { date: true },
+  endDate: { date: true },
 };
+
+const PROJECT_FIELDS = ['title', 'description', 'url', 'startDate', 'endDate'];
 
 const FORM_FIELDS = {
   CREATE_POST: ['network', 'title', 'description'],
@@ -235,6 +296,8 @@ const FORM_FIELDS = {
   CREATE_PERSONA: ['displayName', 'headline', 'bio', 'network'],
   UPDATE_PERSONA: ['displayName', 'headline', 'bio', 'network'],
   ADD_PERSONA_DETAILS: ['skills', 'hobbies', 'languages'],
+  CREATE_PERSONA_PROJECT: PROJECT_FIELDS,
+  UPDATE_PERSONA_PROJECT: PROJECT_FIELDS,
 };
 
 /** Fields the user cannot type. Without them the assistant has to ask or search first. */
@@ -246,6 +309,8 @@ const ID_FIELDS = {
   ACTIVATE_PERSONA: ['personaId'],
   ADD_PERSONA_DETAILS: ['personaId'],
   REMOVE_PERSONA_DETAIL: ['personaId', 'type', 'detailId'],
+  UPDATE_PERSONA_PROJECT: ['projectId'],
+  DELETE_PERSONA_PROJECT: ['projectId'],
 };
 
 const DETAIL_LISTS = [
@@ -272,6 +337,8 @@ export const isSearch = (name) =>
 
 export const isPersonaAction = (name) => name.includes('PERSONA');
 
+export const isProjectAction = (name) => name.endsWith('_PERSONA_PROJECT');
+
 export const formFields = (card) => FORM_FIELDS[card.name] ?? [];
 
 export const hasPhotos = (card) => card.name === 'CREATE_POST';
@@ -295,6 +362,12 @@ function toItems(field, text) {
       seen.add(key);
       return true;
     });
+}
+
+/** The AI's date, or an empty text when there is no such day. */
+function toDate(value) {
+  const text = String(value ?? '').trim();
+  return dayjs(text).format('YYYY-MM-DD') === text ? text : '';
 }
 
 const MAX_POST_PAGES = 10;
@@ -354,7 +427,8 @@ export async function prepareCard(action, currentPersona) {
     const persona = await findPersona(fetchInactivePersonas(), data.personaId);
     target = { id: persona.id, label: persona.displayName ?? '' };
   } else if (name !== 'CREATE_POST' && name !== 'CREATE_PERSONA') {
-    const persona = await findPersona(fetchPersonas(), data.personaId);
+    const personaId = data.personaId || (isProjectAction(name) ? currentPersonaId : null);
+    const persona = await findPersona(fetchPersonas(), personaId);
     target = { id: persona.id, label: persona.displayName ?? '' };
     original = {
       displayName: persona.displayName ?? '',
@@ -378,12 +452,27 @@ export async function prepareCard(action, currentPersona) {
     target = { ...target, detail: { id: row.id, type: data.type, label: list.nameOf(row) } };
   }
 
+  if (isProjectAction(name)) {
+    original = Object.fromEntries(PROJECT_FIELDS.map((field) => [field, '']));
+    if (name !== 'CREATE_PERSONA_PROJECT') {
+      const project = (await personaProjectApi.list(target.id))?.find((item) =>
+        sameId(item.id, data.projectId)
+      );
+      if (!project) throw new TargetNotFoundError();
+      target = { ...target, detail: { id: project.id, label: project.title } };
+      PROJECT_FIELDS.forEach((field) => {
+        original[field] = project[field] ?? '';
+      });
+    }
+  }
+
   const values = {};
   (FORM_FIELDS[name] ?? []).forEach((field) => {
-    const { list, choices } = FIELD_CONFIG[field];
+    const { list, choices, date } = FIELD_CONFIG[field];
     values[field] = list
       ? toItems(field, data[field])
       : String(data[field] ?? original[field] ?? '');
+    if (date) values[field] = toDate(data[field]) || original[field];
     // Without a valid choice the field is empty, so the user has to choose
     if (choices && !networks.includes(values[field])) {
       values[field] = original[field] ?? (networks.length === 1 ? networks[0] : '');
@@ -421,6 +510,9 @@ export const isTooLong = (field, value) => {
   return maxLength != null && value.length > maxLength;
 };
 
+export const hasWrongDates = ({ values }) =>
+  Boolean(values.startDate && values.endDate) && values.endDate < values.startDate;
+
 export function canSubmit(card) {
   const fields = formFields(card);
   if (!fields.length) return true;
@@ -430,12 +522,12 @@ export function canSubmit(card) {
     const value = card.values[field];
     return !isTooLong(field, value) && (!FIELD_CONFIG[field].required || value.trim());
   });
-  if (!isValid) return false;
+  if (!isValid || hasWrongDates(card)) return false;
 
   if (card.name === 'ADD_PERSONA_DETAILS') {
     return fields.some((field) => card.values[field].length > 0);
   }
-  if (card.name === 'UPDATE_POST' || card.name === 'UPDATE_PERSONA') {
+  if (['UPDATE_POST', 'UPDATE_PERSONA', 'UPDATE_PERSONA_PROJECT'].includes(card.name)) {
     return fields.some((field) => card.values[field].trim() !== card.original[field].trim());
   }
   return true;
@@ -456,7 +548,10 @@ export function toDraft(card) {
 
   const ids = ID_FIELDS[card.name] ?? [];
   if (ids.includes('postId')) data.postId = String(card.target.id);
-  if (ids.includes('personaId')) data.personaId = String(card.target.id);
+  if (ids.includes('personaId') || isProjectAction(card.name)) {
+    data.personaId = String(card.target.id);
+  }
+  if (ids.includes('projectId')) data.projectId = String(card.target.detail.id);
   if (ids.includes('detailId')) {
     data.type = card.target.detail.type;
     data.detailId = String(card.target.detail.id);
@@ -502,13 +597,23 @@ export async function resolvePage(data, currentPersonaId) {
   }
 }
 
+/** The pages an answer may link to. It can repeat text from other users' posts, so other addresses are not links. */
+const APP_PAGE =
+  /^(\/home(\?postId=\d+)?|\/persona(\/\d+\/studio(\?section=[a-z]+)?)?|\/profile)$/;
+
+export const isAppPage = (path) => APP_PAGE.test(path ?? '');
+
 /** Where the user can see a finished change, or null when there is nothing left to see. */
 export function resultPath(card, result) {
   switch (card.name) {
     case 'CREATE_POST':
     case 'UPDATE_POST':
-      return paths.persona.studio(card.personaId, 'posts');
+      return paths.main.post(result.postId);
+    case 'CREATE_PERSONA_PROJECT':
+    case 'UPDATE_PERSONA_PROJECT':
+      return paths.persona.studio(result.personaId, 'projects');
     case 'DELETE_POST':
+    case 'DELETE_PERSONA_PROJECT':
     case 'DEACTIVATE_PERSONA':
       return null;
     default:
@@ -517,7 +622,7 @@ export function resultPath(card, result) {
 }
 
 // ----------------------------------------------------------------------
-// Searches
+// Searches. Each item gets the path of its page when it has one, so the assistant can link to it.
 
 const MAX_RESULT_LENGTH = 9500;
 const MAX_TEXT_LENGTH = 8000;
@@ -536,6 +641,7 @@ function postsResult(posts) {
     result = {
       posts: posts.map((post) => ({
         id: post.id,
+        path: paths.main.post(post.id),
         title: post.title,
         network: post.network,
         author: post.personaName,
@@ -548,13 +654,15 @@ function postsResult(posts) {
   return result;
 }
 
-function personasResult(personas) {
+/** A deactivated persona has no page. */
+function personasResult(personas, active) {
   let maxLength = MAX_TEXT_LENGTH;
   let result;
   do {
     result = {
       personas: personas.map(({ id, displayName, headline, bio, network }) => ({
         id,
+        path: active ? paths.persona.studio(id) : undefined,
         displayName,
         headline,
         network,
@@ -566,13 +674,34 @@ function personasResult(personas) {
   return result;
 }
 
+function projectsResult(personaId, projects) {
+  const path = paths.persona.studio(personaId, 'projects');
+  let maxLength = MAX_TEXT_LENGTH;
+  let result;
+  do {
+    result = {
+      personaId,
+      projects: projects.map(({ id, title, description, url, startDate, endDate }) => ({
+        id,
+        path,
+        title,
+        url,
+        startDate,
+        endDate,
+        ...cutText(description, maxLength),
+      })),
+    };
+    maxLength = Math.floor(maxLength / 2);
+  } while (JSON.stringify(result).length > MAX_RESULT_LENGTH && maxLength > 0);
+  return result;
+}
+
 async function search(name, data, persona) {
   const personaId = persona.id;
   switch (name) {
     case 'FIND_POSTS_FOR_ME': {
-      const feeds = feedsOf(persona.network);
       const page = await listPersonaFeed(personaId, {
-        mode: feeds.includes(data.network) ? data.network : feeds[0],
+        mode: NETWORKS.includes(data.network) ? data.network : feedsOf(persona.network)[0],
         sort: 'FOR_YOU',
         limit: 10,
       });
@@ -585,20 +714,30 @@ async function search(name, data, persona) {
       });
       return postsResult(page?.items ?? []);
     }
-    case 'FIND_PERSONAS':
+    case 'FIND_PERSONAS': {
+      const active = data.active !== 'false';
       return personasResult(
-        (await (data.active === 'false' ? fetchInactivePersonas() : fetchPersonas())) ?? []
+        (await (active ? fetchPersonas() : fetchInactivePersonas())) ?? [],
+        active
       );
+    }
     case 'FIND_PERSONA_DETAILS': {
       const id = data.personaId || personaId;
       await fetchPersona(id);
       const details = await fetchDetails(id);
-      return Object.fromEntries(
-        DETAIL_LISTS.map(({ field, nameOf }) => [
-          field,
-          details[field].map((row) => ({ id: row.id, name: nameOf(row) })),
-        ])
-      );
+      return {
+        path: paths.persona.studio(id),
+        ...Object.fromEntries(
+          DETAIL_LISTS.map(({ field, nameOf }) => [
+            field,
+            details[field].map((row) => ({ id: row.id, name: nameOf(row) })),
+          ])
+        ),
+      };
+    }
+    case 'FIND_PERSONA_PROJECTS': {
+      const id = data.personaId || personaId;
+      return projectsResult(id, (await personaProjectApi.list(id)) ?? []);
     }
     default:
       throw new Error(`Unknown search: ${name}`);
@@ -708,6 +847,24 @@ export async function runChange(card) {
     case 'REMOVE_PERSONA_DETAIL':
       await detailList(DETAIL_TYPES[target.detail.type]).api.remove(target.id, target.detail.id);
       return { result: { personaId: target.id, removed: target.detail.label }, failed: [] };
+
+    case 'CREATE_PERSONA_PROJECT':
+    case 'UPDATE_PERSONA_PROJECT': {
+      // lin-auth replaces the whole project, so every field is sent
+      const body = Object.fromEntries(
+        PROJECT_FIELDS.map((field) => [field, values[field].trim() || null])
+      );
+      let projectId = target.detail?.id;
+      if (name === 'CREATE_PERSONA_PROJECT') {
+        projectId = await personaProjectApi.create(target.id, body);
+      } else {
+        await personaProjectApi.update(target.id, projectId, body);
+      }
+      return { result: { personaId: target.id, projectId }, failed: [] };
+    }
+    case 'DELETE_PERSONA_PROJECT':
+      await personaProjectApi.remove(target.id, target.detail.id);
+      return { result: { personaId: target.id, projectId: target.detail.id }, failed: [] };
 
     default:
       throw new Error(`Unknown action: ${name}`);

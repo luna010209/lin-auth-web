@@ -10,6 +10,7 @@ import Popover from '@mui/material/Popover';
 import Typography from '@mui/material/Typography';
 
 import { Iconify } from '../../components/iconify';
+import { NetworkLabels } from '../../components/networkToggle/NetworkLabels';
 import { useTranslate } from '../../locales';
 import { RouterLink } from '../../routes/components/RouterLink';
 import { paths } from '../../routes/paths';
@@ -88,10 +89,19 @@ export function PersonaSwitcher({ size = 36, anchorOrigin, transformOrigin }) {
                 <PersonaAvatar persona={persona} size={36} />
                 <ListItemText
                   primary={persona.displayName?.trim() || t('shell.unnamed')}
-                  secondary={persona.headline?.trim() || null}
+                  secondary={
+                    <>
+                      <NetworkLabels network={persona.network} sx={{ my: 0.25 }} />
+                      {persona.headline?.trim() && (
+                        <Typography variant="caption" component="div" noWrap>
+                          {persona.headline}
+                        </Typography>
+                      )}
+                    </>
+                  }
                   slotProps={{
                     primary: { variant: 'subtitle2', noWrap: true },
-                    secondary: { variant: 'caption', noWrap: true },
+                    secondary: { component: 'div' },
                   }}
                 />
                 {selected && (

@@ -54,14 +54,19 @@
     "listHint": "Nhấn Enter sau mỗi mục",
     "tooLong": "Tối đa {{max}} ký tự",
     "partlySaved": "Không thể lưu một số thông tin:",
-    "personaPartlySaved": "Đã tạo persona, nhưng không thể lưu ảnh:"
+    "personaPartlySaved": "Đã tạo persona, nhưng không thể lưu ảnh:",
+    "wrongDates": "Ngày kết thúc sớm hơn ngày bắt đầu."
   },
   "field": {
     "title": "Tiêu đề",
     "description": "Nội dung",
     "skills": "Kỹ năng",
     "hobbies": "Sở thích",
-    "languages": "Ngôn ngữ"
+    "languages": "Ngôn ngữ",
+    "projectDescription": "Mô tả",
+    "url": "Liên kết",
+    "startDate": "Ngày bắt đầu",
+    "endDate": "Ngày kết thúc"
   },
   "action": {
     "CREATE_POST": {
@@ -110,6 +115,22 @@
       "title": "Xóa thông tin",
       "submit": "Xóa",
       "done": "Đã xóa thông tin."
+    },
+    "CREATE_PERSONA_PROJECT": {
+      "title": "Dự án mới",
+      "submit": "Thêm",
+      "done": "Đã thêm dự án."
+    },
+    "UPDATE_PERSONA_PROJECT": {
+      "title": "Sửa dự án",
+      "submit": "Lưu",
+      "done": "Đã cập nhật dự án."
+    },
+    "DELETE_PERSONA_PROJECT": {
+      "title": "Xóa dự án",
+      "submit": "Xóa",
+      "done": "Đã xóa dự án.",
+      "warning": "Dự án này sẽ bị xóa. Không thể hoàn tác."
     }
   },
   "page": {

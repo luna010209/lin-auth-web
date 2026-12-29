@@ -9,21 +9,24 @@ import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import { getApiErrorMessage } from '../../api/axios';
-import { getPersonaPost } from '../../api/services/personaResources';
+import { getPersonaPost, getPublicPost } from '../../api/services/personaResources';
 import { Iconify } from '../../components/iconify';
 import { useTranslate } from '../../locales';
 import { PostCard } from './PostCard';
 
 // ----------------------------------------------------------------------
 
-/** One post in a pop-up. `feedPost` is the post when the feed has it; otherwise it is loaded here. */
-export function PostDialog({ postId, feedPost, viewer, resolveAuthor, onPatch, onClose }) {
+/**
+ * One post in a pop-up. `feedPost` is the post when the feed has it; otherwise it is loaded here.
+ * A guest has no `viewer`.
+ */
+export function PostDialog({ postId, feedPost, viewer, resolveAuthor, isOwn, onPatch, onLogin, onClose }) {
   const { t } = useTranslate('feed');
   const fullScreen = useMediaQuery((theme) => theme.breakpoints.down('sm'));
   const [loadedPost, setLoadedPost] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const viewerId = viewer.id;
+  const viewerId = viewer?.id ?? null;
   const inFeed = Boolean(feedPost);
   const post = feedPost ?? loadedPost;
 
@@ -31,7 +34,7 @@ export function PostDialog({ postId, feedPost, viewer, resolveAuthor, onPatch, o
     if (inFeed) return undefined;
     let ignore = false;
 
-    getPersonaPost(viewerId, postId)
+    (viewerId == null ? getPublicPost(postId) : getPersonaPost(viewerId, postId))
       .then((result) => {
         if (!ignore) setLoadedPost(result);
       })
@@ -56,7 +59,9 @@ export function PostDialog({ postId, feedPost, viewer, resolveAuthor, onPatch, o
           post={post}
           author={resolveAuthor(post)}
           viewer={viewer}
+          own={isOwn(post)}
           onPatch={patchPost}
+          onLogin={onLogin}
           detail
         />
       );

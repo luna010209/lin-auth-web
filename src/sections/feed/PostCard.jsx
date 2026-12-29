@@ -15,10 +15,12 @@ import {
   unsavePost,
 } from '../../api/services/personaResources';
 import { Iconify } from '../../components/iconify';
+import { NetworkLabels } from '../../components/networkToggle/NetworkLabels';
 import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
 import { useTranslate } from '../../locales';
 import { compactCount, shortTimeAgo } from './feedUtils';
 import { PostComments } from './PostComments';
+import { PostEditForm } from './PostEditForm';
 import { PostMedia } from './PostMedia';
 import { ReactionButton } from './ReactionButton';
 
@@ -39,16 +41,22 @@ const actionSx = {
  * One post in the feed. `author` is resolved by the feed (API fields, or one of
  * the viewer's own personas); reactions and saves update optimistically via `onPatch`.
  * `onView` adds the button that opens the post. `detail` is the look inside the pop-up:
- * larger photos and open comments.
+ * larger photos and open comments. A guest has no `viewer`; their actions call `onLogin`.
+ * `own` is true for a post of any of the user's personas and adds the edit button.
  */
-export function PostCard({ post, author, viewer, onPatch, onView, detail = false }) {
+export function PostCard({ post, author, viewer, onPatch, onView, onLogin, own = false, detail = false }) {
   const { t } = useTranslate('feed');
   const [commentsOpen, setCommentsOpen] = useState(detail);
+  const [editing, setEditing] = useState(false);
 
   const reactionCount = post.reactionCount ?? 0;
   const commentCount = post.commentCount ?? 0;
 
   const changeReaction = async (next) => {
+    if (!viewer) {
+      onLogin();
+      return;
+    }
     const previous = { myReaction: post.myReaction ?? null, reactionCount };
     if (next === previous.myReaction) return;
 
@@ -65,6 +73,10 @@ export function PostCard({ post, author, viewer, onPatch, onView, detail = false
   };
 
   const toggleSave = async () => {
+    if (!viewer) {
+      onLogin();
+      return;
+    }
     const previous = Boolean(post.saved);
     onPatch(post.id, { saved: !previous });
 
@@ -100,18 +112,34 @@ export function PostCard({ post, author, viewer, onPatch, onView, detail = false
           <Typography variant="caption" color="text.disabled" sx={{ flexShrink: 0 }}>
             {shortTimeAgo(post.createdAt)}
           </Typography>
-          {onView && (
-            <IconButton
-              size="small"
-              onClick={() => onView(post.id)}
-              aria-label={t('post.view')}
-              title={t('post.view')}
-              aria-haspopup="dialog"
-              sx={{ alignSelf: 'center', ml: 'auto !important', mr: -0.75, my: -0.75 }}
-            >
-              <Iconify icon="solar:full-screen-square-outline" />
-            </IconButton>
+          {post.network && (
+            <NetworkLabels network={post.network} compact sx={{ alignSelf: 'center' }} />
           )}
+          <Box
+            sx={{ display: 'flex', alignSelf: 'center', ml: 'auto !important', mr: '-6px !important', my: -0.75 }}
+          >
+            {own && !editing && (
+              <IconButton
+                size="small"
+                onClick={() => setEditing(true)}
+                aria-label={t('post.edit')}
+                title={t('post.edit')}
+              >
+                <Iconify icon="solar:pen-new-square-linear" />
+              </IconButton>
+            )}
+            {onView && (
+              <IconButton
+                size="small"
+                onClick={() => onView(post.id)}
+                aria-label={t('post.view')}
+                title={t('post.view')}
+                aria-haspopup="dialog"
+              >
+                <Iconify icon="solar:full-screen-square-outline" />
+              </IconButton>
+            )}
+          </Box>
         </Stack>
 
         {author?.headline?.trim() && (
@@ -120,13 +148,24 @@ export function PostCard({ post, author, viewer, onPatch, onView, detail = false
           </Typography>
         )}
 
-        {post.title && (
+        {editing && (
+          <PostEditForm
+            post={post}
+            onSaved={(patch) => {
+              onPatch(post.id, patch);
+              setEditing(false);
+            }}
+            onCancel={() => setEditing(false)}
+          />
+        )}
+
+        {!editing && post.title && (
           <Typography variant="subtitle1" sx={{ mt: 0.75, overflowWrap: 'anywhere' }}>
             {post.title}
           </Typography>
         )}
 
-        {post.description && (
+        {!editing && post.description && (
           <Typography
             variant="body2"
             sx={{ mt: 0.5, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
@@ -185,6 +224,7 @@ export function PostCard({ post, author, viewer, onPatch, onView, detail = false
           <PostComments
             post={post}
             viewer={viewer}
+            onLogin={onLogin}
             onCommentAdded={() => onPatch(post.id, { commentCount: commentCount + 1 })}
             onCommentDeleted={() =>
               onPatch(post.id, { commentCount: Math.max(0, commentCount - 1) })

@@ -21,8 +21,8 @@
     "title": "ホーム",
     "modeLabel": "フィード",
     "mode": {
-      "SOCIAL": "ソーシャル",
-      "PROFESSIONAL": "プロフェッショナル",
+      "SOCIAL": "Lin Life",
+      "PROFESSIONAL": "Lin Business",
       "BOTH": "両方"
     },
     "sort": {
@@ -36,11 +36,11 @@
     "empty": {
       "SOCIAL": {
         "title": "まだ投稿がありません",
-        "description": "フォロー中のペルソナの投稿がここに表示されます。最初の投稿を書いてみましょう。"
+        "description": "まだ投稿がありません。最初の投稿を書いてみましょう。"
       },
       "PROFESSIONAL": {
-        "title": "プロフェッショナルの投稿はまだありません",
-        "description": "承認済みのつながりの投稿がここに表示されます。"
+        "title": "まだ投稿がありません",
+        "description": "まだ投稿がありません。最初の投稿を書いてみましょう。"
       }
     }
   },
@@ -52,11 +52,19 @@
     "addImages": "写真を追加",
     "removeImage": "写真を削除",
     "fail": "投稿できませんでした。",
-    "success": "投稿しました。"
+    "success": "投稿しました。",
+    "changeNetwork": {
+      "title": "ペルソナタイプを変更しますか？",
+      "text": "{{name}}は{{current}}のみです。ここに投稿するために両方に変更しますか？",
+      "note": "変更後は他の人が{{name}}をフォローしたりつながれます。",
+      "confirm": "両方に変更",
+      "cancel": "{{current}}のまま"
+    }
   },
   "post": {
     "title": "投稿",
     "view": "投稿を見る",
+    "edit": "投稿を編集",
     "close": "閉じる",
     "loadFail": "投稿を読み込めませんでした。",
     "unknownAuthor": "不明なペルソナ",
@@ -66,6 +74,14 @@
     "unsave": "保存を解除",
     "reactFail": "リアクションを保存できませんでした。",
     "saveFail": "保存済みの投稿を更新できませんでした。"
+  },
+  "edit": {
+    "title": "タイトル（任意）",
+    "text": "本文",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "success": "投稿を更新しました。",
+    "fail": "投稿を更新できませんでした。"
   },
   "reaction": {
     "LIKE": "いいね",
@@ -81,5 +97,12 @@
     "send": "返信",
     "loadFail": "コメントを読み込めませんでした。",
     "sendFail": "コメントを送信できませんでした。"
+  },
+  "guest": {
+    "login": "ログイン",
+    "signUp": "登録",
+    "promptTitle": "ログインして参加しましょう",
+    "promptText": "アカウントがなくてもすべて読めます。いいね、保存、コメント、投稿にはログインが必要です。",
+    "commentLogin": "ログインしてコメントする"
   }
 }

@@ -10,7 +10,8 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import { getApiErrorMessage } from '../../api/axios';
-import { listPersonaFeed } from '../../api/services/personaResources';
+import { listPersonaFeed, listPublicFeed } from '../../api/services/personaResources';
+import { useAuthContext } from '../../auth/hooks';
 import { PageDocumentTitle } from '../../components/documentTitle/PageDocumentTitle';
 import { useTranslate } from '../../locales';
 import { useRouter } from '../../routes/hooks/useRouter';
@@ -20,6 +21,7 @@ import { FEED_MODE_KEY } from '../../storage/keys';
 import { NETWORKS, feedsOf } from '../../utils/network';
 import { useActivePersona } from '../persona/context/ActivePersonaContext';
 import { FEED_SORTS } from './feedUtils';
+import { LoginDialog } from './LoginDialog';
 import { PostCard } from './PostCard';
 import { PostComposer } from './PostComposer';
 import { PostDialog } from './PostDialog';
@@ -31,9 +33,9 @@ const PAGE_SIZE = 15;
 function readStoredMode() {
   try {
     const stored = localStorage.getItem(FEED_MODE_KEY);
-    return NETWORKS.includes(stored) ? stored : NETWORKS[0];
+    return NETWORKS.includes(stored) ? stored : null;
   } catch {
-    return NETWORKS[0];
+    return null;
   }
 }
 
@@ -63,6 +65,7 @@ export function FeedView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const location = useLocation();
+  const { authenticated } = useAuthContext();
   const { personas, activePersona, loading: personaLoading, dataVersion } = useActivePersona();
 
   const [chosenMode, setChosenMode] = useState(readStoredMode);
@@ -71,23 +74,30 @@ export function FeedView() {
   const [status, setStatus] = useState('loading'); // loading | ready | error
   const [errorMessage, setErrorMessage] = useState('');
   const [loadingMore, setLoadingMore] = useState(false);
+  const [loginOpen, setLoginOpen] = useState(false);
 
   const composerRef = useRef(null);
   const sentinelRef = useRef(null);
   const requestRef = useRef(0);
 
   const viewerId = activePersona?.id ?? null;
-  // A persona may use only one of the feeds
-  const feeds = feedsOf(activePersona?.network);
-  const mode = feeds.includes(chosenMode) ? chosenMode : feeds[0];
+  const canRead = !authenticated || viewerId != null;
+  // Everyone can read both feeds; a persona starts with one it uses
+  const mode = chosenMode ?? feedsOf(activePersona?.network)[0];
+
+  const fetchPage = useCallback(
+    (params) =>
+      viewerId == null ? listPublicFeed(params) : listPersonaFeed(viewerId, params),
+    [viewerId]
+  );
 
   const loadFirstPage = useCallback(async () => {
-    if (viewerId == null) return;
+    if (!canRead) return;
     const requestId = ++requestRef.current;
     setStatus('loading');
 
     try {
-      const page = await listPersonaFeed(viewerId, { mode, sort, limit: PAGE_SIZE });
+      const page = await fetchPage({ mode, sort, limit: PAGE_SIZE });
       if (requestId !== requestRef.current) return;
       setFeed({
         items: page?.items ?? [],
@@ -100,19 +110,19 @@ export function FeedView() {
       setErrorMessage(getApiErrorMessage(error, t('feed.loadFail')));
       setStatus('error');
     }
-  }, [mode, sort, t, viewerId]);
+  }, [canRead, fetchPage, mode, sort, t]);
 
   useEffect(() => {
     loadFirstPage();
   }, [loadFirstPage, dataVersion]);
 
   const loadMore = useCallback(async () => {
-    if (viewerId == null || loadingMore || !feed.hasNext || !feed.nextCursor) return;
+    if (loadingMore || !feed.hasNext || !feed.nextCursor) return;
     const requestId = requestRef.current;
     setLoadingMore(true);
 
     try {
-      const page = await listPersonaFeed(viewerId, {
+      const page = await fetchPage({
         mode,
         sort,
         limit: PAGE_SIZE,
@@ -133,7 +143,7 @@ export function FeedView() {
     } finally {
       setLoadingMore(false);
     }
-  }, [feed.hasNext, feed.nextCursor, loadingMore, mode, sort, viewerId]);
+  }, [feed.hasNext, feed.nextCursor, fetchPage, loadingMore, mode, sort]);
 
   useEffect(() => {
     const node = sentinelRef.current;
@@ -170,6 +180,8 @@ export function FeedView() {
     else router.replace(paths.main.home);
   };
 
+  const askLogin = () => setLoginOpen(true);
+
   const changeMode = (next) => {
     setChosenMode(next);
     try {
@@ -196,6 +208,8 @@ export function FeedView() {
     () => new Map(personas.map((persona) => [persona.id, persona])),
     [personas]
   );
+
+  const isOwn = (post) => ownPersonaById.has(post.personaId);
 
   const resolveAuthor = (post) => {
     const own = ownPersonaById.get(post.personaId);
@@ -244,8 +258,10 @@ export function FeedView() {
             post={post}
             author={resolveAuthor(post)}
             viewer={activePersona}
+            own={isOwn(post)}
             onPatch={patchPost}
             onView={openPost}
+            onLogin={askLogin}
           />
         ))}
 
@@ -282,7 +298,13 @@ export function FeedView() {
         <Box
           sx={(theme) => ({
             position: 'sticky',
-            top: { xs: 60, md: 0 },
+            // Below the top bar, which guests also have on a wide screen (1px over it, so no gap shows)
+            top: authenticated
+              ? { xs: 60, md: 0 }
+              : {
+                  xs: 'calc(var(--layout-header-mobile-height) - 1px)',
+                  md: 'calc(var(--layout-header-desktop-height) - 1px)',
+                },
             zIndex: theme.zIndex.appBar - 1,
             px: { xs: 2, sm: 3 },
             py: 1.5,
@@ -298,7 +320,7 @@ export function FeedView() {
             aria-label={t('feed.modeLabel')}
             sx={{ p: 0.5, display: 'flex', borderRadius: 999, bgcolor: 'background.neutral' }}
           >
-            {feeds.map((value) => {
+            {NETWORKS.map((value) => {
               const selected = value === mode;
               return (
                 <ButtonBase
@@ -357,17 +379,21 @@ export function FeedView() {
         {renderBody()}
       </Box>
 
-      {openPostId != null && activePersona && (
+      {openPostId != null && canRead && (
         <PostDialog
-          key={`${activePersona.id}-${openPostId}`}
+          key={`${viewerId}-${openPostId}`}
           postId={openPostId}
           feedPost={feed.items.find((item) => item.id === openPostId)}
           viewer={activePersona}
           resolveAuthor={resolveAuthor}
+          isOwn={isOwn}
           onPatch={patchPost}
+          onLogin={askLogin}
           onClose={closePost}
         />
       )}
+
+      <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
     </>
   );
 }
