@@ -55,10 +55,11 @@
     "success": "帖子已发布。",
     "changeNetwork": {
       "title": "更改 persona 类型？",
-      "text": "{{name}} 仅使用{{current}}。更改为两者以便在这里发帖？",
+      "text": "{{name}} 仅使用{{current}}。更改以便在这里发帖？",
       "note": "更改后，他人可以关注和连接{{name}}。",
       "confirm": "更改为两者",
-      "cancel": "保持{{current}}"
+      "cancel": "保持{{current}}",
+      "confirmTarget": "更改为{{target}}"
     }
   },
   "post": {

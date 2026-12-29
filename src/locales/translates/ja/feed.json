@@ -55,10 +55,11 @@
     "success": "投稿しました。",
     "changeNetwork": {
       "title": "ペルソナタイプを変更しますか？",
-      "text": "{{name}}は{{current}}のみです。ここに投稿するために両方に変更しますか？",
+      "text": "{{name}}は{{current}}のみです。ここに投稿するために変更しますか？",
       "note": "変更後は他の人が{{name}}をフォローしたりつながれます。",
       "confirm": "両方に変更",
-      "cancel": "{{current}}のまま"
+      "cancel": "{{current}}のまま",
+      "confirmTarget": "{{target}}に変更"
     }
   },
   "post": {

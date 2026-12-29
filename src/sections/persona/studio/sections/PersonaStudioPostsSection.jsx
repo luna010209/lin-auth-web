@@ -175,7 +175,7 @@ export function PersonaStudioPostsSection({ personaId }) {
   const [chosenNetwork, setNetwork] = useState(null);
   const network = validNetworks.includes(chosenNetwork) ? chosenNetwork : validNetworks[0];
   const [pendingNetwork, setPendingNetwork] = useState(null);
-  const [upgrading, setUpgrading] = useState(false);
+  const [upgradingTo, setUpgradingTo] = useState(null);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [files, setFiles] = useState([]);
@@ -241,22 +241,22 @@ export function PersonaStudioPostsSection({ personaId }) {
     }
   };
 
-  const confirmUpgrade = async () => {
+  const confirmUpgrade = async (targetNetwork) => {
     if (!currentPersona) return;
     try {
-      setUpgrading(true);
+      setUpgradingTo(targetNetwork);
       await updatePersona(currentPersona.id, {
         displayName: currentPersona.displayName,
         headline: currentPersona.headline,
         bio: currentPersona.bio,
-        network: 'BOTH',
+        network: targetNetwork,
       });
       await refresh();
       setNetwork(pendingNetwork);
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, ''), { variant: 'error' });
     } finally {
-      setUpgrading(false);
+      setUpgradingTo(null);
       setPendingNetwork(null);
     }
   };
@@ -335,11 +335,20 @@ export function PersonaStudioPostsSection({ personaId }) {
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setPendingNetwork(null)} disabled={upgrading}>
+          <Button onClick={() => setPendingNetwork(null)} disabled={!!upgradingTo}>
             {tFeed('composer.changeNetwork.cancel', { current: personaNetwork ? tFeed(`feed.mode.${personaNetwork}`) : '' })}
           </Button>
-          <Button onClick={confirmUpgrade} variant="contained" disabled={upgrading}>
-            {upgrading ? <CircularProgress size={18} color="inherit" /> : tFeed('composer.changeNetwork.confirm')}
+          {pendingNetwork !== 'BOTH' && (
+            <Button onClick={() => confirmUpgrade(pendingNetwork)} variant="outlined" disabled={!!upgradingTo}>
+              {upgradingTo === pendingNetwork
+                ? <CircularProgress size={18} color="inherit" />
+                : tFeed('composer.changeNetwork.confirmTarget', { target: pendingNetwork ? tFeed(`feed.mode.${pendingNetwork}`) : '' })}
+            </Button>
+          )}
+          <Button onClick={() => confirmUpgrade('BOTH')} variant="contained" disabled={!!upgradingTo}>
+            {upgradingTo === 'BOTH'
+              ? <CircularProgress size={18} color="inherit" />
+              : tFeed('composer.changeNetwork.confirm')}
           </Button>
         </DialogActions>
       </Dialog>

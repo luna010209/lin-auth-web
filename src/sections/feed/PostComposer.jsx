@@ -44,7 +44,7 @@ export const PostComposer = forwardRef(function PostComposer(
   const [text, setText] = useState('');
   const [files, setFiles] = useState([]);
   const [posting, setPosting] = useState(false);
-  const [upgrading, setUpgrading] = useState(false);
+  const [upgradingTo, setUpgradingTo] = useState(null); // null | target network string while API call is in flight
   const [choice, setChoice] = useState(null); // { feedMode, network }, only for the feed it was made in
   const [pendingNetwork, setPendingNetwork] = useState(null); // network the user clicked but can't use yet
 
@@ -75,21 +75,21 @@ export const PostComposer = forwardRef(function PostComposer(
     }
   };
 
-  const confirmUpgrade = async () => {
+  const confirmUpgrade = async (targetNetwork) => {
     try {
-      setUpgrading(true);
+      setUpgradingTo(targetNetwork);
       await updatePersona(viewer.id, {
         displayName: viewer.displayName,
         headline: viewer.headline,
         bio: viewer.bio,
-        network: 'BOTH',
+        network: targetNetwork,
       });
       await refresh();
       setChoice({ feedMode, network: pendingNetwork });
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, t('composer.fail')), { variant: 'error' });
     } finally {
-      setUpgrading(false);
+      setUpgradingTo(null);
       setPendingNetwork(null);
     }
   };
@@ -236,11 +236,20 @@ export const PostComposer = forwardRef(function PostComposer(
           </DialogContentText>
         </DialogContent>
         <DialogActions>
-          <Button onClick={() => setPendingNetwork(null)} disabled={upgrading}>
+          <Button onClick={() => setPendingNetwork(null)} disabled={!!upgradingTo}>
             {t('composer.changeNetwork.cancel', { current: currentLabel })}
           </Button>
-          <Button onClick={confirmUpgrade} variant="contained" disabled={upgrading}>
-            {upgrading ? <CircularProgress size={18} color="inherit" /> : t('composer.changeNetwork.confirm')}
+          {pendingNetwork !== 'BOTH' && (
+            <Button onClick={() => confirmUpgrade(pendingNetwork)} variant="outlined" disabled={!!upgradingTo}>
+              {upgradingTo === pendingNetwork
+                ? <CircularProgress size={18} color="inherit" />
+                : t('composer.changeNetwork.confirmTarget', { target: pendingLabel })}
+            </Button>
+          )}
+          <Button onClick={() => confirmUpgrade('BOTH')} variant="contained" disabled={!!upgradingTo}>
+            {upgradingTo === 'BOTH'
+              ? <CircularProgress size={18} color="inherit" />
+              : t('composer.changeNetwork.confirm')}
           </Button>
         </DialogActions>
       </Dialog>

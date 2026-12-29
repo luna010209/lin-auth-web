@@ -80,7 +80,7 @@ export function PersonaManageView() {
       displayName: '',
       headline: '',
       bio: '',
-      network: 'SOCIAL',
+      network: 'BOTH',
       avatar: null,
     },
   });
@@ -90,7 +90,7 @@ export function PersonaManageView() {
       displayName: user?.displayName?.trim() || '',
       headline: '',
       bio: '',
-      network: 'SOCIAL',
+      network: 'BOTH',
       avatar: null,
     });
     setCreateOpen(true);

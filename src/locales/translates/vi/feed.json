@@ -55,10 +55,11 @@
     "success": "Đã đăng bài.",
     "changeNetwork": {
       "title": "Đổi loại persona?",
-      "text": "{{name}} chỉ dùng {{current}}. Đổi sang Cả hai để đăng ở đây?",
+      "text": "{{name}} chỉ dùng {{current}}. Đổi để đăng ở đây?",
       "note": "Sau đó mọi người có thể theo dõi và kết nối với {{name}}.",
       "confirm": "Đổi sang Cả hai",
-      "cancel": "Giữ {{current}}"
+      "cancel": "Giữ {{current}}",
+      "confirmTarget": "Đổi sang {{target}}"
     }
   },
   "post": {

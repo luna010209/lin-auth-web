@@ -55,10 +55,11 @@
     "success": "게시물을 올렸습니다.",
     "changeNetwork": {
       "title": "페르소나 유형 변경?",
-      "text": "{{name}}은(는) {{current}}만 사용합니다. 여기에 게시하려면 둘 다로 변경할까요?",
+      "text": "{{name}}은(는) {{current}}만 사용합니다. 여기에 게시하려면 변경할까요?",
       "note": "변경 후 다른 사람들이 {{name}}을(를) 팔로우하고 연결할 수 있습니다.",
       "confirm": "둘 다로 변경",
-      "cancel": "{{current}} 유지"
+      "cancel": "{{current}} 유지",
+      "confirmTarget": "{{target}}(으)로 변경"
     }
   },
   "post": {

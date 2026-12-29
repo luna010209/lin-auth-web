@@ -55,10 +55,11 @@
     "success": "Post published.",
     "changeNetwork": {
       "title": "Change persona type?",
-      "text": "{{name}} is {{current}} only. Change it to Both so it can post here?",
+      "text": "{{name}} is {{current}} only. Change it to post here?",
       "note": "People can then follow and connect with {{name}}.",
       "confirm": "Change to Both",
-      "cancel": "Keep {{current}}"
+      "cancel": "Keep {{current}}",
+      "confirmTarget": "Change to {{target}}"
     }
   },
   "post": {
