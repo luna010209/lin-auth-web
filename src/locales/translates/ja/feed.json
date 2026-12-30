@@ -21,8 +21,8 @@
     "title": "ホーム",
     "modeLabel": "フィード",
     "mode": {
-      "SOCIAL": "Lin Life",
-      "PROFESSIONAL": "Lin Business",
+      "LIFE": "Lin Life",
+      "BUSINESS": "Lin Business",
       "BOTH": "両方"
     },
     "sort": {
@@ -34,11 +34,15 @@
     "showMore": "もっと見る",
     "end": "すべて表示しました",
     "empty": {
-      "SOCIAL": {
+      "LIFE": {
         "title": "まだ投稿がありません",
         "description": "まだ投稿がありません。最初の投稿を書いてみましょう。"
       },
-      "PROFESSIONAL": {
+      "BUSINESS": {
+        "title": "まだ投稿がありません",
+        "description": "まだ投稿がありません。最初の投稿を書いてみましょう。"
+      },
+      "BOTH": {
         "title": "まだ投稿がありません",
         "description": "まだ投稿がありません。最初の投稿を書いてみましょう。"
       }

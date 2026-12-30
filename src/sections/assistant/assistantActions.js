@@ -44,7 +44,7 @@ const PROJECT_PERSONA_ID = {
 const PROJECT_ID = { description: 'Id of the project', required: true };
 
 export const SERVICE =
-  'Personal profiles (personas) with skills and projects, and posts for life (SOCIAL=Lin Life) or business (PROFESSIONAL=Lin Business)';
+  'Personal profiles (personas) with skills and projects, and posts for life (LIFE=Lin Life) or business (BUSINESS=Lin Business)';
 
 export const ACTIONS = [
   {
@@ -55,8 +55,8 @@ export const ACTIONS = [
     fields: {
       network: {
         description:
-          'SOCIAL finds Lin Life posts, PROFESSIONAL finds Lin Business posts. Every persona can read both. Leave out for the first feed of the persona',
-        options: ['SOCIAL', 'PROFESSIONAL'],
+          'LIFE finds Lin Life posts, BUSINESS finds Lin Business posts. Every persona can read both. Leave out for the first feed of the persona',
+        options: ['LIFE', 'BUSINESS'],
       },
     },
   },
@@ -77,7 +77,7 @@ export const ACTIONS = [
     fields: {
       network: {
         description:
-          'Where the post appears. SOCIAL=Lin Life is a personal post, PROFESSIONAL=Lin Business is a business post, BOTH shows one post in both feeds. The user can post to any type; if the persona needs an upgrade the app will ask. Leave out when the user did not make it clear; the user chooses in the form',
+          'Where the post appears. LIFE=Lin Life is a personal post, BUSINESS=Lin Business is a business post, BOTH shows one post in both feeds. The user can post to any type; if the persona needs an upgrade the app will ask. Leave out when the user did not make it clear; the user chooses in the form',
         required: true,
         options: NETWORK_CHOICES,
       },
@@ -125,7 +125,7 @@ export const ACTIONS = [
       bio: { description: 'Longer text about the person, up to 5000 characters' },
       network: {
         description:
-          'Type of the persona. SOCIAL=Lin Life is for personal posts and followers, PROFESSIONAL=Lin Business is for business posts and connections, BOTH is for the two together. Leave out for SOCIAL',
+          'Type of the persona. LIFE=Lin Life is for personal posts and followers, BUSINESS=Lin Business is for business posts and connections, BOTH is for the two together. Leave out for SOCIAL',
         options: NETWORK_CHOICES,
       },
     },
@@ -147,7 +147,7 @@ export const ACTIONS = [
       },
       network: {
         description:
-          'New type. SOCIAL=Lin Life, PROFESSIONAL=Lin Business. Posts of a type that is turned off are hidden, not deleted. Leave out when it does not change',
+          'New type. LIFE=Lin Life, BUSINESS=Lin Business. Posts of a type that is turned off are hidden, not deleted. Leave out when it does not change',
         options: NETWORK_CHOICES,
       },
     },
@@ -439,7 +439,7 @@ export async function prepareCard(action, currentPersona) {
   }
 
   // The same start value as in the form on the page
-  if (name === 'CREATE_PERSONA') original = { network: 'SOCIAL' };
+  if (name === 'CREATE_PERSONA') original = { network: 'LIFE' };
 
   if (name === 'ADD_PERSONA_DETAILS') {
     existing = await fetchDetails(target.id);

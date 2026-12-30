@@ -21,8 +21,8 @@
     "title": "홈",
     "modeLabel": "피드",
     "mode": {
-      "SOCIAL": "Lin Life",
-      "PROFESSIONAL": "Lin Business",
+      "LIFE": "Lin Life",
+      "BUSINESS": "Lin Business",
       "BOTH": "둘 다"
     },
     "sort": {
@@ -34,11 +34,15 @@
     "showMore": "더 보기",
     "end": "모두 확인했습니다",
     "empty": {
-      "SOCIAL": {
+      "LIFE": {
         "title": "아직 게시물이 없습니다",
         "description": "아직 게시물이 없습니다. 첫 게시물을 작성해 보세요."
       },
-      "PROFESSIONAL": {
+      "BUSINESS": {
+        "title": "아직 게시물이 없습니다",
+        "description": "아직 게시물이 없습니다. 첫 게시물을 작성해 보세요."
+      },
+      "BOTH": {
         "title": "아직 게시물이 없습니다",
         "description": "아직 게시물이 없습니다. 첫 게시물을 작성해 보세요."
       }

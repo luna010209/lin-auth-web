@@ -21,8 +21,8 @@
     "title": "Home",
     "modeLabel": "Feed",
     "mode": {
-      "SOCIAL": "Lin Life",
-      "PROFESSIONAL": "Lin Business",
+      "LIFE": "Lin Life",
+      "BUSINESS": "Lin Business",
       "BOTH": "Both"
     },
     "sort": {
@@ -34,11 +34,15 @@
     "showMore": "Show more",
     "end": "You're all caught up",
     "empty": {
-      "SOCIAL": {
+      "LIFE": {
         "title": "No posts here yet",
         "description": "No posts here yet. Write the first one."
       },
-      "PROFESSIONAL": {
+      "BUSINESS": {
+        "title": "No posts here yet",
+        "description": "No posts here yet. Write the first one."
+      },
+      "BOTH": {
         "title": "No posts here yet",
         "description": "No posts here yet. Write the first one."
       }

@@ -18,7 +18,7 @@ import { useRouter } from '../../routes/hooks/useRouter';
 import { useSearchParams } from '../../routes/hooks/useSearchParams';
 import { paths } from '../../routes/paths';
 import { FEED_MODE_KEY } from '../../storage/keys';
-import { NETWORKS, feedsOf } from '../../utils/network';
+import { FEED_MODES, NETWORKS } from '../../utils/network';
 import { useActivePersona } from '../persona/context/ActivePersonaContext';
 import { FEED_SORTS } from './feedUtils';
 import { LoginDialog } from './LoginDialog';
@@ -33,7 +33,7 @@ const PAGE_SIZE = 15;
 function readStoredMode() {
   try {
     const stored = localStorage.getItem(FEED_MODE_KEY);
-    return NETWORKS.includes(stored) ? stored : null;
+    return FEED_MODES.includes(stored) ? stored : null;
   } catch {
     return null;
   }
@@ -82,8 +82,8 @@ export function FeedView() {
 
   const viewerId = activePersona?.id ?? null;
   const canRead = !authenticated || viewerId != null;
-  // Everyone can read both feeds; a persona starts with one it uses
-  const mode = chosenMode ?? feedsOf(activePersona?.network)[0];
+  // Everyone can read all feeds; BOTH persona defaults to the combined Both tab
+  const mode = chosenMode ?? (NETWORKS.includes(activePersona?.network) ? activePersona.network : 'BOTH');
 
   const fetchPage = useCallback(
     (params) =>
@@ -193,7 +193,9 @@ export function FeedView() {
 
   // Shows the new post, also when it only went to the other feed.
   const handlePosted = (network) => {
-    if (feedsOf(network).includes(mode)) loadFirstPage();
+    // Post with this network appears in the current mode's tab?
+    const appearsInCurrent = mode === 'BOTH' || network === mode || network === 'BOTH';
+    if (appearsInCurrent) loadFirstPage();
     else changeMode(network);
   };
 
@@ -320,7 +322,7 @@ export function FeedView() {
             aria-label={t('feed.modeLabel')}
             sx={{ p: 0.5, display: 'flex', borderRadius: 999, bgcolor: 'background.neutral' }}
           >
-            {NETWORKS.map((value) => {
+            {FEED_MODES.map((value) => {
               const selected = value === mode;
               return (
                 <ButtonBase

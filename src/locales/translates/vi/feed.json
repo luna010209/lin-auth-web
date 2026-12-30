@@ -21,8 +21,8 @@
     "title": "Trang chủ",
     "modeLabel": "Bảng tin",
     "mode": {
-      "SOCIAL": "Lin Life",
-      "PROFESSIONAL": "Lin Business",
+      "LIFE": "Lin Life",
+      "BUSINESS": "Lin Business",
       "BOTH": "Cả hai"
     },
     "sort": {
@@ -34,11 +34,15 @@
     "showMore": "Xem thêm",
     "end": "Bạn đã xem hết",
     "empty": {
-      "SOCIAL": {
+      "LIFE": {
         "title": "Chưa có bài viết nào",
         "description": "Chưa có bài viết nào ở đây. Hãy viết bài đầu tiên."
       },
-      "PROFESSIONAL": {
+      "BUSINESS": {
+        "title": "Chưa có bài viết nào",
+        "description": "Chưa có bài viết nào ở đây. Hãy viết bài đầu tiên."
+      },
+      "BOTH": {
         "title": "Chưa có bài viết nào",
         "description": "Chưa có bài viết nào ở đây. Hãy viết bài đầu tiên."
       }

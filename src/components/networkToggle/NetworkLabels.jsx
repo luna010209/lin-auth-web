@@ -8,8 +8,8 @@ import { Label } from '../label';
 // ----------------------------------------------------------------------
 
 const STYLES = {
-  SOCIAL: { color: 'warning', icon: 'solar:users-group-rounded-bold' },
-  PROFESSIONAL: { color: 'info', icon: 'solar:case-round-bold' },
+  LIFE: { color: 'warning', icon: 'solar:users-group-rounded-bold' },
+  BUSINESS: { color: 'info', icon: 'solar:case-round-bold' },
 };
 
 /** Shows the type of a persona or a post; Both shows two labels. `compact` leaves only the symbols on a phone. */

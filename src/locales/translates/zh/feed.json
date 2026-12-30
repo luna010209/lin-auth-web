@@ -21,8 +21,8 @@
     "title": "首页",
     "modeLabel": "动态",
     "mode": {
-      "SOCIAL": "Lin Life",
-      "PROFESSIONAL": "Lin Business",
+      "LIFE": "Lin Life",
+      "BUSINESS": "Lin Business",
       "BOTH": "两者"
     },
     "sort": {
@@ -34,11 +34,15 @@
     "showMore": "显示更多",
     "end": "已经到底了",
     "empty": {
-      "SOCIAL": {
+      "LIFE": {
         "title": "这里还没有帖子",
         "description": "这里还没有帖子。写下第一篇吧。"
       },
-      "PROFESSIONAL": {
+      "BUSINESS": {
+        "title": "这里还没有帖子",
+        "description": "这里还没有帖子。写下第一篇吧。"
+      },
+      "BOTH": {
         "title": "这里还没有帖子",
         "description": "这里还没有帖子。写下第一篇吧。"
       }
