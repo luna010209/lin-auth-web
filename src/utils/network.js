@@ -2,10 +2,10 @@
 export const NETWORKS = ['LIFE', 'BUSINESS'];
 
 /** What a persona can be, and where a post can go. */
-export const NETWORK_CHOICES = [...NETWORKS, 'BOTH'];
+export const NETWORK_CHOICES = ['BOTH', ...NETWORKS];
 
-/** All three feed tabs shown in the UI. */
-export const FEED_MODES = [...NETWORKS, 'BOTH'];
+/** Feed tabs shown in the UI. */
+export const FEED_MODES = [...NETWORKS];
 
 /** The feeds of a persona or a post for label display. Without a type it counts as both. */
 export const feedsOf = (network) => (NETWORKS.includes(network) ? [network] : NETWORKS);

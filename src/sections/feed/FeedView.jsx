@@ -33,7 +33,8 @@ const PAGE_SIZE = 15;
 function readStoredMode() {
   try {
     const stored = localStorage.getItem(FEED_MODE_KEY);
-    return FEED_MODES.includes(stored) ? stored : null;
+    // Only restore an explicit single-feed choice; BOTH is the default and not stored.
+    return NETWORKS.includes(stored) ? stored : null;
   } catch {
     return null;
   }
@@ -68,7 +69,6 @@ export function FeedView() {
   const { authenticated } = useAuthContext();
   const { personas, activePersona, loading: personaLoading, dataVersion } = useActivePersona();
 
-  const [chosenMode, setChosenMode] = useState(readStoredMode);
   const [sort, setSort] = useState(FEED_SORTS[0]);
   const [feed, setFeed] = useState({ items: [], nextCursor: null, hasNext: false });
   const [status, setStatus] = useState('loading'); // loading | ready | error
@@ -82,8 +82,11 @@ export function FeedView() {
 
   const viewerId = activePersona?.id ?? null;
   const canRead = !authenticated || viewerId != null;
-  // Everyone can read all feeds; BOTH persona defaults to the combined Both tab
-  const mode = chosenMode ?? (NETWORKS.includes(activePersona?.network) ? activePersona.network : 'BOTH');
+  // URL param wins → localStorage fallback → persona network → first tab
+  const urlMode = searchParams?.get('mode');
+  const mode = (FEED_MODES.includes(urlMode) ? urlMode : null)
+    ?? readStoredMode()
+    ?? (NETWORKS.includes(activePersona?.network) ? activePersona.network : NETWORKS[0]);
 
   const fetchPage = useCallback(
     (params) =>
@@ -183,9 +186,11 @@ export function FeedView() {
   const askLogin = () => setLoginOpen(true);
 
   const changeMode = (next) => {
-    setChosenMode(next);
+    router.replace(`${paths.main.home}?mode=${next}`);
+    // Also keep localStorage as fallback for direct /home navigation with no param.
     try {
-      localStorage.setItem(FEED_MODE_KEY, next);
+      if (NETWORKS.includes(next)) localStorage.setItem(FEED_MODE_KEY, next);
+      else localStorage.removeItem(FEED_MODE_KEY);
     } catch {
       // not persisted
     }

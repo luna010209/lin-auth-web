@@ -49,7 +49,7 @@ export const PostComposer = forwardRef(function PostComposer(
   const [pendingNetwork, setPendingNetwork] = useState(null); // network the user clicked but can't use yet
 
   const validChoices = postChoicesOf(viewer.network);
-  const defaultNetwork = validChoices.includes(feedMode) ? feedMode : validChoices[0];
+  const defaultNetwork = viewer.network;
   const network =
     choice?.feedMode === feedMode && validChoices.includes(choice.network)
       ? choice.network
