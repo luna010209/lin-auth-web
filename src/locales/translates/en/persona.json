@@ -25,7 +25,9 @@
     "avatar": "Avatar",
     "avatarUpload": "Upload photo",
     "avatarUpdate": "Update photo",
-    "creating": "Creating..."
+    "creating": "Creating...",
+    "edit": "Edit profile",
+    "editPersona": "Edit profile"
   },
   "message": {
     "networkHelper": "Lin Life: people can follow you. Lin Business: people can connect with you. You can change this later.",
@@ -55,6 +57,7 @@
     "title": "Persona studio",
     "subtitle": "Shape every public surface — education, work, posts, and more.",
     "openStudio": "Open full studio",
+    "viewProfile": "View profile",
     "unnamed": "Unnamed persona",
     "add": "Add",
     "edit": "Edit",

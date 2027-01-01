@@ -117,6 +117,15 @@ export function PersonaSwitcher({ size = 36, anchorOrigin, transformOrigin }) {
         <MenuList disablePadding>
           <MenuItem
             component={RouterLink}
+            href={paths.persona.profile(activePersona.id)}
+            onClick={close}
+            sx={{ gap: 1.5, borderRadius: 1, color: 'text.secondary' }}
+          >
+            <Iconify icon="solar:eye-linear" width={20} />
+            {t('shell.viewProfile')}
+          </MenuItem>
+          <MenuItem
+            component={RouterLink}
             href={paths.persona.studio(activePersona.id)}
             onClick={close}
             sx={{ gap: 1.5, borderRadius: 1, color: 'text.secondary' }}

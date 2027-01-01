@@ -26,7 +26,8 @@ import {
   fetchPersonas,
   updatePersonaAvatar,
 } from '../../api/services/personaService';
-import { PersonaEditPanel } from './PersonaEditPanel';
+import { PersonaDetailPanel } from './PersonaDetailPanel';
+import { PersonaEditDialog } from './PersonaEditDialog';
 import { PersonaCardGrid } from './PersonaCardGrid';
 import { PersonaNetworkPicker } from './PersonaNetworkPicker';
 import { useActivePersona } from './context/ActivePersonaContext';
@@ -72,6 +73,7 @@ export function PersonaManageView() {
   const [saving, setSaving] = useState(false);
   const { convert, converting } = useHeicConverter();
   const [editPersonaId, setEditPersonaId] = useState(null);
+  const [editDialogId, setEditDialogId] = useState(null);
   const [avatarCacheBustById, setAvatarCacheBustById] = useState({});
 
   const methods = useForm({
@@ -305,12 +307,12 @@ export function PersonaManageView() {
             />
 
             {editPersonaId != null && (
-              <PersonaEditPanel
-                key={dataVersion}
+              <PersonaDetailPanel
+                key={`${editPersonaId}-${dataVersion}`}
                 personaId={editPersonaId}
                 avatarCacheBust={avatarCacheBustById[editPersonaId]}
                 onClose={() => setEditPersonaId(null)}
-                onSaved={handlePersonaSaved}
+                onEdit={(id) => setEditDialogId(id)}
               />
             )}
           </Box>
@@ -377,6 +379,14 @@ export function PersonaManageView() {
           </DialogActions>
         </Form>
       </Dialog>
+
+      <PersonaEditDialog
+        open={editDialogId != null}
+        personaId={editDialogId}
+        avatarCacheBust={editDialogId ? avatarCacheBustById[editDialogId] : undefined}
+        onClose={() => setEditDialogId(null)}
+        onSaved={handlePersonaSaved}
+      />
 
     </>
   );

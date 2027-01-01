@@ -25,7 +25,9 @@
     "avatar": "Ảnh đại diện",
     "avatarUpload": "Tải ảnh lên",
     "avatarUpdate": "Đổi ảnh",
-    "creating": "Đang tạo..."
+    "creating": "Đang tạo...",
+    "edit": "Chỉnh sửa hồ sơ",
+    "editPersona": "Chỉnh sửa hồ sơ"
   },
   "message": {
     "networkHelper": "Lin Life: mọi người có thể theo dõi bạn. Lin Business: mọi người có thể kết nối với bạn. Bạn có thể đổi sau.",
@@ -55,6 +57,7 @@
     "title": "Studio profile",
     "subtitle": "Chỉnh mọi phần hiển thị công khai — học vấn, dự án, bài viết và hơn thế.",
     "openStudio": "Mở studio đầy đủ",
+    "viewProfile": "Xem hồ sơ",
     "unnamed": "Profile chưa đặt tên",
     "add": "Thêm",
     "edit": "Sửa",
