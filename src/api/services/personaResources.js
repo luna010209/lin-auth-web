@@ -190,6 +190,60 @@ export const createPersonaCertificateWithFile = async (personaId, fields, file) 
   return personaCertificateApi.create(personaId, payload);
 };
 
+// ----------------------------------------------------------------------
+// Story
+
+export const listStoryGroups = async (personaId, params = {}) =>
+  unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/story/feed`, { params }));
+
+export const createPersonaStory = async (personaId, body) =>
+  unwrapApiData(await authPrivateApi.post(`/persona/${personaId}/story`, body));
+
+export const createPersonaStoryWithMedia = async (personaId, { network, text }, file) => {
+  const body = { network, text: text?.trim() || undefined };
+  if (file) {
+    body.contentType = file.type || 'image/jpeg';
+    body.content = await fileToApiByteArray(file);
+  }
+  return createPersonaStory(personaId, body);
+};
+
+export const markStoryViewed = async (personaId, storyId) => {
+  await authPrivateApi.post(`/persona/${personaId}/story/${storyId}/view`);
+};
+
+export const deleteStory = async (personaId, storyId) => {
+  await authPrivateApi.delete(`/persona/${personaId}/story/${storyId}`);
+};
+
+// ----------------------------------------------------------------------
+// Reel
+
+export const listReelFeed = async (personaId, params = {}) =>
+  unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/reel/feed`, { params }));
+
+export const createPersonaReel = async (personaId, body) =>
+  unwrapApiData(await authPrivateApi.post(`/persona/${personaId}/reel`, body));
+
+export const createPersonaReelWithMedia = async (personaId, { network, caption, durationSeconds }, file) => {
+  const body = { network, caption: caption?.trim() || undefined, durationSeconds };
+  if (file) {
+    body.contentType = file.type || 'video/mp4';
+    body.content = await fileToApiByteArray(file);
+  }
+  return createPersonaReel(personaId, body);
+};
+
+export const recordReelView = async (personaId, reelId) => {
+  await authPrivateApi.post(`/persona/${personaId}/reel/${reelId}/view`);
+};
+
+export const deleteReel = async (personaId, reelId) => {
+  await authPrivateApi.delete(`/persona/${personaId}/reel/${reelId}`);
+};
+
+// ----------------------------------------------------------------------
+
 export const updatePersonaCertificateWithFile = async (personaId, certificateId, fields, file) => {
   const payload = { ...fields };
   if (file) {

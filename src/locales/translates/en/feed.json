@@ -77,6 +77,30 @@
     "addPhotos": "Click or drag photos here",
     "photoCount": "{{count}} / {{max}} photos"
   },
+  "story": {
+    "createTitle": "Create story",
+    "add": "Your story",
+    "share": "Share",
+    "sharing": "Sharing…",
+    "addMedia": "Add a photo or video",
+    "mediaHint": "Image or short video for your story",
+    "textPlaceholder": "Add text to your story…",
+    "expiresNote": "Disappears after 24 hours",
+    "createSuccess": "Story shared.",
+    "createFail": "Couldn't share your story."
+  },
+  "reel": {
+    "createTitle": "Create reel",
+    "publish": "Publish",
+    "publishing": "Publishing…",
+    "addVideo": "Add a video",
+    "videoHint": "Short vertical video, up to 60 seconds",
+    "captionPlaceholder": "Write a caption…",
+    "maxDuration": "Up to {{seconds}}s video",
+    "tooLong": "Video too long",
+    "createSuccess": "Reel published.",
+    "createFail": "Couldn't publish your reel."
+  },
   "post": {
     "title": "Post",
     "view": "View post",

@@ -23,6 +23,8 @@ import { useActivePersona } from '../persona/context/ActivePersonaContext';
 import { FEED_SORTS } from './feedUtils';
 import { LoginDialog } from './LoginDialog';
 import { PostCard } from './PostCard';
+import { StoryBar } from '../story/StoryBar';
+import { StoryViewer } from '../story/StoryViewer';
 import { PostComposer } from './PostComposer';
 import { PostDialog } from './PostDialog';
 
@@ -75,6 +77,8 @@ export function FeedView() {
   const [errorMessage, setErrorMessage] = useState('');
   const [loadingMore, setLoadingMore] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [storyGroup, setStoryGroup] = useState(null);
+  const [storyGroups, setStoryGroups] = useState([]);
 
   const composerRef = useRef(null);
   const sentinelRef = useRef(null);
@@ -374,6 +378,15 @@ export function FeedView() {
           </Stack>
         </Box>
 
+        {viewerId && (
+          <StoryBar
+            viewerId={viewerId}
+            mode={mode}
+            onGroupsLoaded={setStoryGroups}
+            onOpenStory={(group) => setStoryGroup(group)}
+          />
+        )}
+
         {activePersona && (
           <PostComposer
             ref={composerRef}
@@ -401,6 +414,15 @@ export function FeedView() {
       )}
 
       <LoginDialog open={loginOpen} onClose={() => setLoginOpen(false)} />
+
+      {storyGroup && (
+        <StoryViewer
+          group={storyGroup}
+          groups={storyGroups}
+          viewerId={viewerId}
+          onClose={() => setStoryGroup(null)}
+        />
+      )}
     </>
   );
 }

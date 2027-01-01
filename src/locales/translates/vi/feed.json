@@ -59,6 +59,30 @@
     "addPhotos": "Nhấn hoặc kéo ảnh vào đây",
     "photoCount": "{{count}} / {{max}} ảnh"
   },
+  "story": {
+    "createTitle": "Tạo story",
+    "add": "Story của bạn",
+    "share": "Chia sẻ",
+    "sharing": "Đang chia sẻ…",
+    "addMedia": "Thêm ảnh hoặc video",
+    "mediaHint": "Ảnh hoặc video ngắn cho story",
+    "textPlaceholder": "Thêm chữ vào story…",
+    "expiresNote": "Biến mất sau 24 giờ",
+    "createSuccess": "Đã chia sẻ story.",
+    "createFail": "Không chia sẻ được story."
+  },
+  "reel": {
+    "createTitle": "Tạo reel",
+    "publish": "Đăng",
+    "publishing": "Đang đăng…",
+    "addVideo": "Thêm video",
+    "videoHint": "Video dọc ngắn, tối đa 60 giây",
+    "captionPlaceholder": "Viết mô tả…",
+    "maxDuration": "Video tối đa {{seconds}} giây",
+    "tooLong": "Video quá dài",
+    "createSuccess": "Đã đăng reel.",
+    "createFail": "Không đăng được reel."
+  },
   "composer": {
     "postTo": "Đăng lên",
     "placeholder": "Có gì mới?",

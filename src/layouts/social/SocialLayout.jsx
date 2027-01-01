@@ -56,8 +56,8 @@ const NAV_ITEMS = [
 
 const CREATE_MENU_ITEMS = [
   { key: 'post', icon: 'solar:document-text-linear', available: true },
-  { key: 'reel', icon: 'solar:videocamera-record-linear', available: false },
-  { key: 'story', icon: 'solar:gallery-circle-linear', available: false },
+  { key: 'reel', icon: 'solar:videocamera-record-linear', available: true },
+  { key: 'story', icon: 'solar:gallery-circle-linear', available: true },
 ];
 
 // Pages built on PageLayout still read the dashboard content spacing variables.
@@ -93,7 +93,7 @@ function NavButton({ item, active, label, tooltipPlacement }) {
   );
 }
 
-function CreateButton({ label, tooltipPlacement, onSelectPost }) {
+function CreateButton({ label, tooltipPlacement, onSelect }) {
   const { t } = useTranslate('feed');
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -102,9 +102,7 @@ function CreateButton({ label, tooltipPlacement, onSelectPost }) {
 
   const handleSelect = (item) => {
     handleClose();
-    if (item.key === 'post') {
-      onSelectPost();
-    }
+    if (item.available) onSelect(item.key);
   };
 
   return (
@@ -214,9 +212,12 @@ export function SocialLayout({ children }) {
   const [assistantOpen, setAssistantOpen] = useState(false);
   const isAssistantPage = pathname.startsWith(paths.ai.root);
 
-  const goToCompose = useCallback(
-    () => router.push(paths.main.createPost),
-    [router]
+  const handleCreate = useCallback(
+    (key) => {
+      const routes = { post: paths.main.createPost, reel: paths.main.createReel, story: paths.main.createStory };
+      if (routes[key]) router.push(routes[key]);
+    },
+    [router],
   );
 
   const navButtons = (tooltipPlacement) => (
@@ -229,12 +230,11 @@ export function SocialLayout({ children }) {
             label={t(`shell.nav.${item.key}`)}
             tooltipPlacement={tooltipPlacement}
           />
-          {/* Insert create button after the first nav item (home) */}
           {index === 0 && (
             <CreateButton
               label={t('shell.nav.create')}
               tooltipPlacement={tooltipPlacement}
-              onSelectPost={goToCompose}
+              onSelect={handleCreate}
             />
           )}
         </Box>
