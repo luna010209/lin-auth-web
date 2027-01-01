@@ -12,6 +12,12 @@
     "unnamed": "Persona chưa đặt tên",
     "openStudio": "Mở studio",
     "managePersonas": "Quản lý persona",
+    "create": {
+      "post": "Bài viết",
+      "reel": "Reel",
+      "story": "Story",
+      "comingSoon": "Sắp ra mắt"
+    },
     "more": "Thêm",
     "darkMode": "Chế độ tối",
     "language": "Ngôn ngữ",
@@ -47,6 +53,11 @@
         "description": "Chưa có bài viết nào ở đây. Hãy viết bài đầu tiên."
       }
     }
+  },
+  "createPost": {
+    "title": "Tạo bài viết",
+    "addPhotos": "Nhấn hoặc kéo ảnh vào đây",
+    "photoCount": "{{count}} / {{max}} ảnh"
   },
   "composer": {
     "postTo": "Đăng lên",

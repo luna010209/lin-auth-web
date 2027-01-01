@@ -19,6 +19,7 @@ export const paths = {
     home: '/home',
     /** Home with one post open in a pop-up. */
     post: (postId) => `/home?postId=${postId}`,
+    createPost: '/post/create',
   },
 
   persona: {

@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
+import Chip from '@mui/material/Chip';
 import GlobalStyles from '@mui/material/GlobalStyles';
 import IconButton from '@mui/material/IconButton';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import Tooltip from '@mui/material/Tooltip';
 
 import { Iconify } from '../../components/iconify';
@@ -11,6 +14,7 @@ import { Logo } from '../../components/logo/Logo';
 import { useTranslate } from '../../locales';
 import { RouterLink } from '../../routes/components/RouterLink';
 import { usePathname } from '../../routes/hooks/usePathname';
+import { useRouter } from '../../routes/hooks/useRouter';
 import { paths } from '../../routes/paths';
 import { AssistantMascot } from '../../sections/assistant/AssistantMascot';
 import { AssistantPanel } from '../../sections/assistant/AssistantPanel';
@@ -35,13 +39,6 @@ const NAV_ITEMS = [
     match: (pathname) => pathname === paths.main.home,
   },
   {
-    key: 'create',
-    href: `${paths.main.home}?compose=1`,
-    icon: 'solar:add-square-linear',
-    activeIcon: 'solar:add-square-linear',
-    match: () => false,
-  },
-  {
     key: 'personas',
     href: paths.persona.manage,
     icon: 'solar:users-group-rounded-linear',
@@ -55,6 +52,12 @@ const NAV_ITEMS = [
     activeIcon: 'solar:user-circle-bold',
     match: (pathname) => pathname.startsWith(paths.profile.root),
   },
+];
+
+const CREATE_MENU_ITEMS = [
+  { key: 'post', icon: 'solar:document-text-linear', available: true },
+  { key: 'reel', icon: 'solar:videocamera-record-linear', available: false },
+  { key: 'story', icon: 'solar:gallery-circle-linear', available: false },
 ];
 
 // Pages built on PageLayout still read the dashboard content spacing variables.
@@ -87,6 +90,71 @@ function NavButton({ item, active, label, tooltipPlacement }) {
         <Iconify icon={active ? item.activeIcon : item.icon} width={28} />
       </IconButton>
     </Tooltip>
+  );
+}
+
+function CreateButton({ label, tooltipPlacement, onSelectPost }) {
+  const { t } = useTranslate('feed');
+  const [anchorEl, setAnchorEl] = useState(null);
+
+  const handleClick = (event) => setAnchorEl(event.currentTarget);
+  const handleClose = () => setAnchorEl(null);
+
+  const handleSelect = (item) => {
+    handleClose();
+    if (item.key === 'post') {
+      onSelectPost();
+    }
+  };
+
+  return (
+    <>
+      <Tooltip title={label} placement={tooltipPlacement}>
+        <IconButton
+          onClick={handleClick}
+          aria-label={label}
+          sx={{
+            width: 48,
+            height: 48,
+            borderRadius: 1.5,
+            color: 'text.disabled',
+            '&:hover': { color: 'text.primary' },
+          }}
+        >
+          <Iconify icon="solar:add-square-linear" width={28} />
+        </IconButton>
+      </Tooltip>
+
+      <Menu
+        open={Boolean(anchorEl)}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={tooltipPlacement === 'right'
+          ? { vertical: 'center', horizontal: 'right' }
+          : { vertical: 'top', horizontal: 'center' }}
+        transformOrigin={tooltipPlacement === 'right'
+          ? { vertical: 'center', horizontal: 'left' }
+          : { vertical: 'bottom', horizontal: 'center' }}
+        slotProps={{ paper: { sx: { width: 200 } } }}
+      >
+        {CREATE_MENU_ITEMS.map((item) => (
+          <MenuItem
+            key={item.key}
+            onClick={() => handleSelect(item)}
+            disabled={!item.available}
+            sx={{ gap: 1, py: 1 }}
+          >
+            <Iconify icon={item.icon} width={22} sx={{ flexShrink: 0 }} />
+            <Box component="span" sx={{ flexGrow: 1 }}>
+              {t(`shell.create.${item.key}`)}
+            </Box>
+            {!item.available && (
+              <Chip label={t('shell.create.comingSoon')} size="small" variant="outlined" sx={{ height: 20, fontSize: 11 }} />
+            )}
+          </MenuItem>
+        ))}
+      </Menu>
+    </>
   );
 }
 
@@ -141,20 +209,35 @@ function MascotButton({ onClick, label }) {
 /** App shell for signed-in pages: icon rail on desktop, top + bottom bars on mobile. */
 export function SocialLayout({ children }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { t } = useTranslate('feed');
   const [assistantOpen, setAssistantOpen] = useState(false);
   const isAssistantPage = pathname.startsWith(paths.ai.root);
 
+  const goToCompose = useCallback(
+    () => router.push(paths.main.createPost),
+    [router]
+  );
+
   const navButtons = (tooltipPlacement) => (
     <>
-      {NAV_ITEMS.map((item) => (
-        <NavButton
-          key={item.key}
-          item={item}
-          active={item.match(pathname)}
-          label={t(`shell.nav.${item.key}`)}
-          tooltipPlacement={tooltipPlacement}
-        />
+      {NAV_ITEMS.map((item, index) => (
+        <Box key={item.key} sx={{ display: 'contents' }}>
+          <NavButton
+            item={item}
+            active={item.match(pathname)}
+            label={t(`shell.nav.${item.key}`)}
+            tooltipPlacement={tooltipPlacement}
+          />
+          {/* Insert create button after the first nav item (home) */}
+          {index === 0 && (
+            <CreateButton
+              label={t('shell.nav.create')}
+              tooltipPlacement={tooltipPlacement}
+              onSelectPost={goToCompose}
+            />
+          )}
+        </Box>
       ))}
       <AssistantButton
         active={isAssistantPage}

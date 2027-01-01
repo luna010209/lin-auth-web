@@ -12,6 +12,12 @@
     "unnamed": "이름 없는 페르소나",
     "openStudio": "스튜디오 열기",
     "managePersonas": "페르소나 관리",
+    "create": {
+      "post": "Post",
+      "reel": "Reel",
+      "story": "Story",
+      "comingSoon": "Soon"
+    },
     "more": "더 보기",
     "darkMode": "다크 모드",
     "language": "언어",
@@ -47,6 +53,11 @@
         "description": "아직 게시물이 없습니다. 첫 게시물을 작성해 보세요."
       }
     }
+  },
+  "createPost": {
+    "title": "Create post",
+    "addPhotos": "Click or drag photos here",
+    "photoCount": "{{count}} / {{max}} photos"
   },
   "composer": {
     "postTo": "게시할 피드",

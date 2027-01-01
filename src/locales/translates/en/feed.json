@@ -12,6 +12,12 @@
     "unnamed": "Unnamed persona",
     "openStudio": "Open studio",
     "managePersonas": "Manage personas",
+    "create": {
+      "post": "Post",
+      "reel": "Reel",
+      "story": "Story",
+      "comingSoon": "Soon"
+    },
     "more": "More",
     "darkMode": "Dark mode",
     "language": "Language",
@@ -65,6 +71,11 @@
       "cancel": "Keep {{current}}",
       "confirmTarget": "Change to {{target}}"
     }
+  },
+  "createPost": {
+    "title": "Create post",
+    "addPhotos": "Click or drag photos here",
+    "photoCount": "{{count}} / {{max}} photos"
   },
   "post": {
     "title": "Post",

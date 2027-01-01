@@ -12,6 +12,12 @@
     "unnamed": "名前のないペルソナ",
     "openStudio": "スタジオを開く",
     "managePersonas": "ペルソナを管理",
+    "create": {
+      "post": "Post",
+      "reel": "Reel",
+      "story": "Story",
+      "comingSoon": "Soon"
+    },
     "more": "その他",
     "darkMode": "ダークモード",
     "language": "言語",
@@ -47,6 +53,11 @@
         "description": "まだ投稿がありません。最初の投稿を書いてみましょう。"
       }
     }
+  },
+  "createPost": {
+    "title": "Create post",
+    "addPhotos": "Click or drag photos here",
+    "photoCount": "{{count}} / {{max}} photos"
   },
   "composer": {
     "postTo": "投稿先",

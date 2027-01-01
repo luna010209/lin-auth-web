@@ -12,6 +12,12 @@
     "unnamed": "未命名身份",
     "openStudio": "打开工作室",
     "managePersonas": "管理身份",
+    "create": {
+      "post": "Post",
+      "reel": "Reel",
+      "story": "Story",
+      "comingSoon": "Soon"
+    },
     "more": "更多",
     "darkMode": "深色模式",
     "language": "语言",
@@ -47,6 +53,11 @@
         "description": "这里还没有帖子。写下第一篇吧。"
       }
     }
+  },
+  "createPost": {
+    "title": "Create post",
+    "addPhotos": "Click or drag photos here",
+    "photoCount": "{{count}} / {{max}} photos"
   },
   "composer": {
     "postTo": "发布到",

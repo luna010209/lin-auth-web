@@ -14,6 +14,7 @@ const PersonaManagePage = lazy(() => import('src/pages/persona/Manage'));
 const PersonaStudioPage = lazy(() => import('src/pages/persona/Studio'));
 const ProfilePage = lazy(() => import('src/pages/profile/Profile'));
 const AssistantPage = lazy(() => import('src/pages/ai/Assistant'));
+const CreatePostPage = lazy(() => import('src/pages/post/CreatePost'));
 const AdminDashboardPage = lazy(() => import('src/pages/admin/Dashboard'));
 
 /** Private paths: auth required, except home, which guests can read */
@@ -33,6 +34,7 @@ export const privateRoutes = [
     loader: createPermissionLoader,
     children: [
       { path: paths.main.home, element: <HomePage /> },
+      { path: paths.main.createPost, element: <CreatePostPage /> },
       { path: paths.profile.root, element: <ProfilePage /> },
       { path: paths.persona.manage, element: <PersonaManagePage /> },
       { path: paths.persona.studioRoute, element: <PersonaStudioPage /> },
