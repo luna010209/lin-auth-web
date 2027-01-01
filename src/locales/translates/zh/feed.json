@@ -80,6 +80,12 @@
     "captionPlaceholder": "Write a caption…",
     "maxDuration": "Up to {{seconds}}s video",
     "tooLong": "Video too long",
+    "trim": "Trim",
+    "previewTrim": "Preview trimmed clip",
+    "previewing": "Previewing…",
+    "overlayLabel": "Text overlay",
+    "overlayPlaceholder": "Add text on video…",
+    "overlayPositionLabel": "Position:",
     "createSuccess": "Reel published.",
     "createFail": "Could not publish your reel."
   },
@@ -144,5 +150,20 @@
     "promptTitle": "登录后即可参与",
     "promptText": "无需账号即可阅读所有内容。登录后可以点赞、收藏、评论和发帖。",
     "commentLogin": "登录后评论"
+  },
+  "personaProfile": {
+    "notFound": "Persona not found",
+    "followers": "Followers",
+    "following": "Following",
+    "connections": "Connections",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "connect": "Connect",
+    "pending": "Pending",
+    "connected": "Connected",
+    "connectionSent": "Connection request sent",
+    "posts": "Posts",
+    "noPosts": "No posts yet",
+    "noResults": "No one yet"
   }
 }

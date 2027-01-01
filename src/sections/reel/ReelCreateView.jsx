@@ -3,10 +3,12 @@ import { enqueueSnackbar } from 'notistack';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import CircularProgress from '@mui/material/CircularProgress';
+import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
 import Stack from '@mui/material/Stack';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 
 import { getApiErrorMessage } from '../../api/axios';
@@ -20,11 +22,18 @@ import { useRouter } from '../../routes/hooks/useRouter';
 import { paths } from '../../routes/paths';
 import { useActivePersona } from '../persona/context/ActivePersonaContext';
 import { NETWORK_CHOICES, postChoicesOf } from '../../utils/network';
+import { VideoTrimSlider } from './VideoTrimSlider';
 
 // ----------------------------------------------------------------------
 
 const VIDEO_ACCEPT = 'video/mp4,video/quicktime,video/webm';
 const MAX_DURATION = 60;
+
+const OVERLAY_POSITIONS = [
+  { value: 'top', icon: 'solar:align-top-linear' },
+  { value: 'center', icon: 'solar:align-vertical-center-linear' },
+  { value: 'bottom', icon: 'solar:align-bottom-linear' },
+];
 
 export function ReelCreateView() {
   const { t } = useTranslate('feed');
@@ -40,6 +49,13 @@ export function ReelCreateView() {
   const [dragOver, setDragOver] = useState(false);
   const [choice, setChoice] = useState(null);
 
+  // Trim state
+  const [trimRange, setTrimRange] = useState([0, 0]);
+
+  // Overlay state
+  const [overlayText, setOverlayText] = useState('');
+  const [overlayPosition, setOverlayPosition] = useState('bottom');
+
   const validChoices = viewer ? postChoicesOf(viewer.network) : [];
   const defaultNetwork = viewer?.network ?? 'LIFE';
   const network = choice && validChoices.includes(choice) ? choice : defaultNetwork;
@@ -54,6 +70,7 @@ export function ReelCreateView() {
     if (picked?.type?.startsWith('video/')) {
       setFile(picked);
       setDuration(null);
+      setTrimRange([0, 0]);
     }
   };
 
@@ -70,10 +87,15 @@ export function ReelCreateView() {
 
   const handleLoadedMetadata = () => {
     const v = videoRef.current;
-    if (v) setDuration(Math.round(v.duration));
+    if (v) {
+      const dur = Math.round(v.duration);
+      setDuration(dur);
+      setTrimRange([0, Math.round(v.duration * 1000)]);
+    }
   };
 
-  const canPost = file && !posting && (!duration || duration <= MAX_DURATION);
+  const trimmedDuration = duration != null ? (trimRange[1] - trimRange[0]) / 1000 : null;
+  const canPost = file && !posting && trimmedDuration != null && trimmedDuration <= MAX_DURATION && trimmedDuration > 0;
 
   const submit = async () => {
     if (!canPost) return;
@@ -81,7 +103,15 @@ export function ReelCreateView() {
       setPosting(true);
       await createPersonaReelWithMedia(
         viewer.id,
-        { network, caption: caption.trim(), durationSeconds: duration },
+        {
+          network,
+          caption: caption.trim(),
+          durationSeconds: Math.round(trimmedDuration),
+          trimStartMs: trimRange[0],
+          trimEndMs: trimRange[1],
+          overlayText: overlayText.trim() || undefined,
+          overlayPosition: overlayText.trim() ? overlayPosition : undefined,
+        },
         file,
       );
       enqueueSnackbar(t('reel.createSuccess'), { variant: 'success' });
@@ -92,6 +122,8 @@ export function ReelCreateView() {
       setPosting(false);
     }
   };
+
+  const overlayAlignMap = { top: 'flex-start', center: 'center', bottom: 'flex-end' };
 
   return (
     <>
@@ -130,47 +162,102 @@ export function ReelCreateView() {
 
         {/* Video preview or upload zone */}
         {preview ? (
-          <Box sx={{ position: 'relative', mb: 2, borderRadius: 3, overflow: 'hidden', bgcolor: 'common.black' }}>
-            <Box
-              component="video"
-              ref={videoRef}
-              src={preview}
-              controls
-              playsInline
-              onLoadedMetadata={handleLoadedMetadata}
-              sx={{ width: 1, maxHeight: 520, display: 'block', mx: 'auto' }}
-            />
-            <IconButton
-              onClick={() => { setFile(null); setDuration(null); }}
-              sx={{
-                position: 'absolute',
-                top: 8,
-                right: 8,
-                color: 'common.white',
-                bgcolor: 'rgba(0,0,0,0.5)',
-                backdropFilter: 'blur(4px)',
-                '&:hover': { bgcolor: 'rgba(0,0,0,0.7)' },
-              }}
-            >
-              <Iconify icon="mingcute:close-line" width={20} />
-            </IconButton>
-            {duration != null && (
+          <Box sx={{ mb: 2 }}>
+            {/* Video with overlay preview */}
+            <Box sx={{ position: 'relative', borderRadius: 3, overflow: 'hidden', bgcolor: 'common.black' }}>
               <Box
+                component="video"
+                ref={videoRef}
+                src={preview}
+                controls
+                playsInline
+                onLoadedMetadata={handleLoadedMetadata}
+                sx={{ width: 1, maxHeight: 520, display: 'block', mx: 'auto' }}
+              />
+
+              {/* Overlay text preview on video */}
+              {overlayText.trim() && (
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    inset: 0,
+                    display: 'flex',
+                    alignItems: overlayAlignMap[overlayPosition],
+                    justifyContent: 'center',
+                    p: 2,
+                    pointerEvents: 'none',
+                  }}
+                >
+                  <Box
+                    sx={{
+                      px: 2,
+                      py: 1,
+                      borderRadius: 1.5,
+                      bgcolor: 'rgba(0,0,0,0.55)',
+                      backdropFilter: 'blur(6px)',
+                      maxWidth: '85%',
+                    }}
+                  >
+                    <Typography
+                      variant="subtitle2"
+                      sx={{
+                        color: 'common.white',
+                        textAlign: 'center',
+                        wordBreak: 'break-word',
+                        textShadow: '0 1px 3px rgba(0,0,0,0.5)',
+                      }}
+                    >
+                      {overlayText}
+                    </Typography>
+                  </Box>
+                </Box>
+              )}
+
+              {/* Remove button */}
+              <IconButton
+                onClick={() => { setFile(null); setDuration(null); setTrimRange([0, 0]); }}
                 sx={{
                   position: 'absolute',
-                  bottom: 48,
-                  left: 12,
-                  px: 1,
-                  py: 0.25,
-                  borderRadius: 1,
-                  bgcolor: 'rgba(0,0,0,0.6)',
+                  top: 8,
+                  right: 8,
+                  color: 'common.white',
+                  bgcolor: 'rgba(0,0,0,0.5)',
+                  backdropFilter: 'blur(4px)',
+                  '&:hover': { bgcolor: 'rgba(0,0,0,0.7)' },
                 }}
               >
-                <Typography variant="caption" sx={{ color: 'common.white' }}>
-                  {duration}s
-                  {duration > MAX_DURATION && ` — ${t('reel.tooLong')}`}
-                </Typography>
-              </Box>
+                <Iconify icon="mingcute:close-line" width={20} />
+              </IconButton>
+
+              {/* Duration badge */}
+              {trimmedDuration != null && (
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    bottom: 48,
+                    left: 12,
+                    px: 1,
+                    py: 0.25,
+                    borderRadius: 1,
+                    bgcolor: 'rgba(0,0,0,0.6)',
+                  }}
+                >
+                  <Typography variant="caption" sx={{ color: 'common.white' }}>
+                    {trimmedDuration.toFixed(1)}s
+                    {trimmedDuration > MAX_DURATION && ` — ${t('reel.tooLong')}`}
+                  </Typography>
+                </Box>
+              )}
+            </Box>
+
+            {/* Trim slider */}
+            {duration != null && duration > 1 && (
+              <VideoTrimSlider
+                videoRef={videoRef}
+                duration={duration}
+                trimRange={trimRange}
+                onTrimChange={setTrimRange}
+              />
             )}
           </Box>
         ) : (
@@ -210,6 +297,46 @@ export function ReelCreateView() {
             </Typography>
           </Box>
         )}
+
+        {/* Text overlay input */}
+        <Box sx={{ mb: 2 }}>
+          <Typography variant="caption" fontWeight={600} color="text.secondary" sx={{ mb: 0.5, display: 'block' }}>
+            {t('reel.overlayLabel')}
+          </Typography>
+          <InputBase
+            value={overlayText}
+            onChange={(e) => setOverlayText(e.target.value)}
+            placeholder={t('reel.overlayPlaceholder')}
+            fullWidth
+            inputProps={{ maxLength: 200 }}
+            sx={{
+              typography: 'body2',
+              p: 1.5,
+              borderRadius: 2,
+              border: (theme) => `1px solid ${theme.vars.palette.divider}`,
+              '&.Mui-focused': { borderColor: 'text.primary' },
+            }}
+          />
+          {overlayText.trim() && (
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1 }}>
+              <Typography variant="caption" color="text.secondary">
+                {t('reel.overlayPositionLabel')}
+              </Typography>
+              <ToggleButtonGroup
+                value={overlayPosition}
+                exclusive
+                onChange={(_e, val) => val && setOverlayPosition(val)}
+                size="small"
+              >
+                {OVERLAY_POSITIONS.map((pos) => (
+                  <ToggleButton key={pos.value} value={pos.value} sx={{ px: 1.5, py: 0.5 }}>
+                    <Iconify icon={pos.icon} width={18} />
+                  </ToggleButton>
+                ))}
+              </ToggleButtonGroup>
+            </Stack>
+          )}
+        </Box>
 
         {/* Caption */}
         <InputBase

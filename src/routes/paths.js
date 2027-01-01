@@ -32,6 +32,8 @@ export const paths = {
       const base = `/persona/${personaId}/studio`;
       return section && section !== 'overview' ? `${base}?section=${section}` : base;
     },
+    profileRoute: '/persona/:personaId/profile',
+    profile: (personaId) => `/persona/${personaId}/profile`,
   },
 
   profile: {

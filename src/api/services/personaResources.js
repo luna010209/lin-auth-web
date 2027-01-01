@@ -35,6 +35,32 @@ export const personaCertificateApi = segmentApi('certificate');
 
 // ----------------------------------------------------------------------
 
+// Profile
+
+export const getPublicPersonaProfile = async (personaId) =>
+  unwrapApiData(await authPublicApi.get(`/public/persona/${personaId}`));
+
+export const listPublicPersonaPosts = async (personaId) =>
+  unwrapApiData(await authPublicApi.get(`/public/persona/${personaId}/post`));
+
+export const getPersonaProfile = async (personaId, viewerPersonaId) =>
+  unwrapApiData(
+    await authPrivateApi.get(`/persona/${personaId}/profile`, {
+      params: viewerPersonaId ? { viewerPersonaId } : {},
+    })
+  );
+
+export const listPublicPersonaFollowers = async (personaId) =>
+  unwrapApiData(await authPublicApi.get(`/public/persona/${personaId}/followers`));
+
+export const listPublicPersonaFollowing = async (personaId) =>
+  unwrapApiData(await authPublicApi.get(`/public/persona/${personaId}/following`));
+
+export const listPublicPersonaConnections = async (personaId) =>
+  unwrapApiData(await authPublicApi.get(`/public/persona/${personaId}/connections`));
+
+// Following / Connecting
+
 export const listPersonaFollowing = async (personaId) =>
   unwrapApiData(await authPrivateApi.get(`/persona/${personaId}/following`));
 
@@ -225,8 +251,20 @@ export const listReelFeed = async (personaId, params = {}) =>
 export const createPersonaReel = async (personaId, body) =>
   unwrapApiData(await authPrivateApi.post(`/persona/${personaId}/reel`, body));
 
-export const createPersonaReelWithMedia = async (personaId, { network, caption, durationSeconds }, file) => {
-  const body = { network, caption: caption?.trim() || undefined, durationSeconds };
+export const createPersonaReelWithMedia = async (
+  personaId,
+  { network, caption, durationSeconds, trimStartMs, trimEndMs, overlayText, overlayPosition },
+  file,
+) => {
+  const body = {
+    network,
+    caption: caption?.trim() || undefined,
+    durationSeconds,
+    trimStartMs,
+    trimEndMs,
+    overlayText,
+    overlayPosition,
+  };
   if (file) {
     body.contentType = file.type || 'video/mp4';
     body.content = await fileToApiByteArray(file);

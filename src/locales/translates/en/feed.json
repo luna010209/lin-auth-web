@@ -98,6 +98,12 @@
     "captionPlaceholder": "Write a caption…",
     "maxDuration": "Up to {{seconds}}s video",
     "tooLong": "Video too long",
+    "trim": "Trim",
+    "previewTrim": "Preview trimmed clip",
+    "previewing": "Previewing…",
+    "overlayLabel": "Text overlay",
+    "overlayPlaceholder": "Add text on video…",
+    "overlayPositionLabel": "Position:",
     "createSuccess": "Reel published.",
     "createFail": "Couldn't publish your reel."
   },
@@ -146,5 +152,20 @@
     "promptTitle": "Log in to join in",
     "promptText": "You can read everything without an account. Log in to like, save, comment and post.",
     "commentLogin": "Log in to comment"
+  },
+  "personaProfile": {
+    "notFound": "Persona not found",
+    "followers": "Followers",
+    "following": "Following",
+    "connections": "Connections",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "connect": "Connect",
+    "pending": "Pending",
+    "connected": "Connected",
+    "connectionSent": "Connection request sent",
+    "posts": "Posts",
+    "noPosts": "No posts yet",
+    "noResults": "No one yet"
   }
 }

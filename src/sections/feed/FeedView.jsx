@@ -225,6 +225,7 @@ export function FeedView() {
   const resolveAuthor = (post) => {
     const own = ownPersonaById.get(post.personaId);
     return {
+      id: post.personaId,
       displayName: post.personaName ?? own?.displayName ?? null,
       headline: post.personaHeadline ?? own?.headline ?? null,
       avatarUrl: post.personaAvatarUrl ?? own?.avatarUrl ?? null,

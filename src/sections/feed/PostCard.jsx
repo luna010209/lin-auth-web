@@ -18,6 +18,8 @@ import { Iconify } from '../../components/iconify';
 import { NetworkLabels } from '../../components/networkToggle/NetworkLabels';
 import { PersonaAvatar } from '../../layouts/social/PersonaSwitcher';
 import { useTranslate } from '../../locales';
+import { RouterLink } from '../../routes/components/RouterLink';
+import { paths } from '../../routes/paths';
 import { compactCount, shortTimeAgo } from './feedUtils';
 import { PostComments } from './PostComments';
 import { PostEditForm } from './PostEditForm';
@@ -102,11 +104,23 @@ export function PostCard({ post, author, viewer, onPatch, onView, onLogin, own =
         ...(!detail && { borderBottom: `1px solid ${theme.vars.palette.divider}` }),
       })}
     >
-      <PersonaAvatar persona={author} size={40} />
+      <ButtonBase
+        component={RouterLink}
+        href={author?.id ? paths.persona.profile(author.id) : '#'}
+        sx={{ borderRadius: '50%', flexShrink: 0, alignSelf: 'flex-start' }}
+      >
+        <PersonaAvatar persona={author} size={40} />
+      </ButtonBase>
 
       <Box sx={{ flexGrow: 1, minWidth: 0 }}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'baseline' }}>
-          <Typography variant="subtitle2" noWrap>
+          <Typography
+            component={RouterLink}
+            href={author?.id ? paths.persona.profile(author.id) : '#'}
+            variant="subtitle2"
+            noWrap
+            sx={{ color: 'text.primary', textDecoration: 'none', '&:hover': { textDecoration: 'underline' } }}
+          >
             {authorName}
           </Typography>
           <Typography variant="caption" color="text.disabled" sx={{ flexShrink: 0 }}>

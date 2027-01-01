@@ -17,6 +17,7 @@ const AssistantPage = lazy(() => import('src/pages/ai/Assistant'));
 const CreatePostPage = lazy(() => import('src/pages/post/CreatePost'));
 const CreateStoryPage = lazy(() => import('src/pages/post/CreateStory'));
 const CreateReelPage = lazy(() => import('src/pages/post/CreateReel'));
+const PersonaProfilePage = lazy(() => import('src/pages/persona/PersonaProfile'));
 const AdminDashboardPage = lazy(() => import('src/pages/admin/Dashboard'));
 
 /** Private paths: auth required, except home, which guests can read */
@@ -42,6 +43,7 @@ export const privateRoutes = [
       { path: paths.profile.root, element: <ProfilePage /> },
       { path: paths.persona.manage, element: <PersonaManagePage /> },
       { path: paths.persona.studioRoute, element: <PersonaStudioPage /> },
+      { path: paths.persona.profileRoute, element: <PersonaProfilePage /> },
       { path: paths.ai.chatRoute, element: <AssistantPage /> },
       { path: paths.admin.dashboard, element: <AdminDashboardPage /> },
     ],

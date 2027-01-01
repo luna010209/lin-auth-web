@@ -80,6 +80,12 @@
     "captionPlaceholder": "Write a caption…",
     "maxDuration": "Up to {{seconds}}s video",
     "tooLong": "Video too long",
+    "trim": "Trim",
+    "previewTrim": "Preview trimmed clip",
+    "previewing": "Previewing…",
+    "overlayLabel": "Text overlay",
+    "overlayPlaceholder": "Add text on video…",
+    "overlayPositionLabel": "Position:",
     "createSuccess": "Reel published.",
     "createFail": "Could not publish your reel."
   },
@@ -144,5 +150,20 @@
     "promptTitle": "로그인하고 참여하세요",
     "promptText": "계정 없이도 모든 글을 읽을 수 있습니다. 좋아요, 저장, 댓글, 글쓰기는 로그인이 필요합니다.",
     "commentLogin": "로그인하고 댓글 쓰기"
+  },
+  "personaProfile": {
+    "notFound": "Persona not found",
+    "followers": "Followers",
+    "following": "Following",
+    "connections": "Connections",
+    "follow": "Follow",
+    "unfollow": "Unfollow",
+    "connect": "Connect",
+    "pending": "Pending",
+    "connected": "Connected",
+    "connectionSent": "Connection request sent",
+    "posts": "Posts",
+    "noPosts": "No posts yet",
+    "noResults": "No one yet"
   }
 }

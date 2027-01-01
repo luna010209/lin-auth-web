@@ -52,9 +52,9 @@ export function PersonaSwitcher({ size = 36, anchorOrigin, transformOrigin }) {
         aria-label={t('shell.switchPersona')}
         title={t('shell.switchPersona')}
         sx={(theme) => ({
-          p: '3px',
+          p: '2px',
           borderRadius: '50%',
-          border: `2px solid ${theme.vars.palette.primary.main}`,
+          border: `1.5px solid ${theme.vars.palette.divider}`,
         })}
       >
         <PersonaAvatar persona={activePersona} size={size} />

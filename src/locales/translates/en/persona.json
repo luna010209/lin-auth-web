@@ -173,6 +173,8 @@
       "followers": "Followers",
       "noFollowing": "Not following anyone yet.",
       "noFollowers": "No followers yet.",
+      "connections": "Connections",
+      "noConnections": "No connections yet.",
       "persona": "Persona",
       "unfollow": "Unfollow",
       "followTitle": "Follow another persona",

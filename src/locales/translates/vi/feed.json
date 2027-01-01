@@ -80,6 +80,12 @@
     "captionPlaceholder": "Viết mô tả…",
     "maxDuration": "Video tối đa {{seconds}} giây",
     "tooLong": "Video quá dài",
+    "trim": "Cắt video",
+    "previewTrim": "Xem trước đoạn cắt",
+    "previewing": "Đang xem…",
+    "overlayLabel": "Chữ trên video",
+    "overlayPlaceholder": "Thêm chữ lên video…",
+    "overlayPositionLabel": "Vị trí:",
     "createSuccess": "Đã đăng reel.",
     "createFail": "Không đăng được reel."
   },
@@ -146,5 +152,20 @@
     "promptTitle": "Đăng nhập để tham gia",
     "promptText": "Bạn có thể đọc mọi thứ mà không cần tài khoản. Hãy đăng nhập để thích, lưu, bình luận và đăng bài.",
     "commentLogin": "Đăng nhập để bình luận"
+  },
+  "personaProfile": {
+    "notFound": "Không tìm thấy persona",
+    "followers": "Người theo dõi",
+    "following": "Đang theo dõi",
+    "connections": "Kết nối",
+    "follow": "Theo dõi",
+    "unfollow": "Bỏ theo dõi",
+    "connect": "Kết nối",
+    "pending": "Đang chờ",
+    "connected": "Đã kết nối",
+    "connectionSent": "Đã gửi yêu cầu kết nối",
+    "posts": "Bài viết",
+    "noPosts": "Chưa có bài viết nào",
+    "noResults": "Chưa có ai"
   }
 }
