@@ -69,7 +69,13 @@
     "textPlaceholder": "Add text to your story…",
     "expiresNote": "Disappears after 24 hours",
     "createSuccess": "Story shared.",
-    "createFail": "Could not share your story."
+    "createFail": "Could not share your story.",
+    "privacy": {
+      "public": "誰でもこのストーリーを見られます",
+      "private": "フォロワーとつながりのみ閲覧可能",
+      "publicLabel": "公開",
+      "privateLabel": "非公開"
+    }
   },
   "reel": {
     "createTitle": "Create reel",

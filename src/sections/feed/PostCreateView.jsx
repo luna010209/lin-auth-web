@@ -4,6 +4,7 @@ import { enqueueSnackbar } from 'notistack';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import ButtonBase from '@mui/material/ButtonBase';
 import CircularProgress from '@mui/material/CircularProgress';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -47,6 +48,7 @@ export function PostCreateView() {
   const [upgradingTo, setUpgradingTo] = useState(null);
   const [choice, setChoice] = useState(null);
   const [pendingNetwork, setPendingNetwork] = useState(null);
+  const [privacy, setPrivacy] = useState('PUBLIC');
   const { convert, converting } = useHeicConverter();
 
   const validChoices = viewer ? postChoicesOf(viewer.network) : [];
@@ -108,7 +110,7 @@ export function PostCreateView() {
       setPosting(true);
       await createPersonaPostWithMedia(
         viewer.id,
-        { network, description: text.trim() || undefined },
+        { network, privacy, description: text.trim() || undefined },
         files,
       );
       enqueueSnackbar(t('composer.success'), { variant: 'success' });
@@ -279,6 +281,38 @@ export function PostCreateView() {
             </Typography>
           )}
         </Box>
+
+        {/* Privacy toggle */}
+        <Stack direction="row" spacing={1} sx={{ mb: 2, alignItems: 'center' }}>
+          <Iconify
+            icon={privacy === 'PUBLIC' ? 'solar:global-linear' : 'solar:lock-linear'}
+            width={20}
+            sx={{ color: 'text.secondary' }}
+          />
+          <Typography variant="body2" color="text.secondary" sx={{ flexGrow: 1 }}>
+            {t(`story.privacy.${privacy.toLowerCase()}`)}
+          </Typography>
+          <Stack direction="row" sx={{ border: (theme) => `1px solid ${theme.vars.palette.divider}`, borderRadius: 1, overflow: 'hidden' }}>
+            {['PUBLIC', 'PRIVATE'].map((opt) => (
+              <ButtonBase
+                key={opt}
+                onClick={() => setPrivacy(opt)}
+                disabled={posting}
+                sx={{
+                  px: 2,
+                  py: 0.75,
+                  typography: 'caption',
+                  fontWeight: 600,
+                  bgcolor: privacy === opt ? 'text.primary' : 'transparent',
+                  color: privacy === opt ? 'background.default' : 'text.secondary',
+                  transition: 'all 0.2s',
+                }}
+              >
+                {t(`story.privacy.${opt.toLowerCase()}Label`)}
+              </ButtonBase>
+            ))}
+          </Stack>
+        </Stack>
 
         {/* Network toggle */}
         <NetworkToggle

@@ -108,11 +108,12 @@ export const getPersonaPost = async (personaId, postId) =>
 /** Build POST /persona/{id}/post body (network, title, description, optional image files). */
 export async function buildPersonaPostCreateBody({
   network,
+  privacy,
   title,
   description,
   imageFiles = [],
 } = {}) {
-  const body = { network };
+  const body = { network, privacy: privacy || 'PUBLIC' };
   const trimmedTitle = typeof title === 'string' ? title.trim() : '';
   const trimmedDescription = typeof description === 'string' ? description.trim() : '';
 
@@ -225,8 +226,8 @@ export const listStoryGroups = async (personaId, params = {}) =>
 export const createPersonaStory = async (personaId, body) =>
   unwrapApiData(await authPrivateApi.post(`/persona/${personaId}/story`, body));
 
-export const createPersonaStoryWithMedia = async (personaId, { network, text }, file) => {
-  const body = { network, text: text?.trim() || undefined };
+export const createPersonaStoryWithMedia = async (personaId, { network, text, privacy }, file) => {
+  const body = { network, text: text?.trim() || undefined, privacy: privacy || 'PUBLIC' };
   if (file) {
     body.contentType = file.type || 'image/jpeg';
     body.content = await fileToApiByteArray(file);
@@ -253,11 +254,12 @@ export const createPersonaReel = async (personaId, body) =>
 
 export const createPersonaReelWithMedia = async (
   personaId,
-  { network, caption, durationSeconds, trimStartMs, trimEndMs, overlayText, overlayPosition },
+  { network, privacy, caption, durationSeconds, trimStartMs, trimEndMs, overlayText, overlayPosition },
   file,
 ) => {
   const body = {
     network,
+    privacy: privacy || 'PUBLIC',
     caption: caption?.trim() || undefined,
     durationSeconds,
     trimStartMs,

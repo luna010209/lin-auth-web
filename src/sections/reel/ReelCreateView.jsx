@@ -3,6 +3,7 @@ import { enqueueSnackbar } from 'notistack';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import ButtonBase from '@mui/material/ButtonBase';
 import Chip from '@mui/material/Chip';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
@@ -55,6 +56,7 @@ export function ReelCreateView() {
   // Overlay state
   const [overlayText, setOverlayText] = useState('');
   const [overlayPosition, setOverlayPosition] = useState('bottom');
+  const [privacy, setPrivacy] = useState('PUBLIC');
 
   const validChoices = viewer ? postChoicesOf(viewer.network) : [];
   const defaultNetwork = viewer?.network ?? 'LIFE';
@@ -105,6 +107,7 @@ export function ReelCreateView() {
         viewer.id,
         {
           network,
+          privacy,
           caption: caption.trim(),
           durationSeconds: Math.round(trimmedDuration),
           trimStartMs: trimRange[0],
@@ -357,6 +360,38 @@ export function ReelCreateView() {
             '&.Mui-focused': { borderColor: 'text.primary' },
           }}
         />
+
+        {/* Privacy toggle */}
+        <Stack direction="row" spacing={1} sx={{ mb: 2, alignItems: 'center' }}>
+          <Iconify
+            icon={privacy === 'PUBLIC' ? 'solar:global-linear' : 'solar:lock-linear'}
+            width={20}
+            sx={{ color: 'text.secondary' }}
+          />
+          <Typography variant="body2" color="text.secondary" sx={{ flexGrow: 1 }}>
+            {t(`story.privacy.${privacy.toLowerCase()}`)}
+          </Typography>
+          <Stack direction="row" sx={{ border: (theme) => `1px solid ${theme.vars.palette.divider}`, borderRadius: 1, overflow: 'hidden' }}>
+            {['PUBLIC', 'PRIVATE'].map((opt) => (
+              <ButtonBase
+                key={opt}
+                onClick={() => setPrivacy(opt)}
+                disabled={posting}
+                sx={{
+                  px: 2,
+                  py: 0.75,
+                  typography: 'caption',
+                  fontWeight: 600,
+                  bgcolor: privacy === opt ? 'text.primary' : 'transparent',
+                  color: privacy === opt ? 'background.default' : 'text.secondary',
+                  transition: 'all 0.2s',
+                }}
+              >
+                {t(`story.privacy.${opt.toLowerCase()}Label`)}
+              </ButtonBase>
+            ))}
+          </Stack>
+        </Stack>
 
         {/* Network toggle */}
         <NetworkToggle

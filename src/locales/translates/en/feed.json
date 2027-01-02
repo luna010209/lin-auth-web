@@ -88,7 +88,13 @@
     "textPlaceholder": "Add text to your story…",
     "expiresNote": "Disappears after 24 hours",
     "createSuccess": "Story shared.",
-    "createFail": "Couldn't share your story."
+    "createFail": "Couldn't share your story.",
+    "privacy": {
+      "public": "Anyone can see this story",
+      "private": "Only followers & connections can see",
+      "publicLabel": "Public",
+      "privateLabel": "Private"
+    }
   },
   "reel": {
     "createTitle": "Create reel",

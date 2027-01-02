@@ -69,7 +69,13 @@
     "textPlaceholder": "Add text to your story…",
     "expiresNote": "Disappears after 24 hours",
     "createSuccess": "Story shared.",
-    "createFail": "Could not share your story."
+    "createFail": "Could not share your story.",
+    "privacy": {
+      "public": "所有人都可以看到此动态",
+      "private": "仅关注者和好友可见",
+      "publicLabel": "公开",
+      "privateLabel": "私密"
+    }
   },
   "reel": {
     "createTitle": "Create reel",

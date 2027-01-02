@@ -69,7 +69,13 @@
     "textPlaceholder": "Add text to your story…",
     "expiresNote": "Disappears after 24 hours",
     "createSuccess": "Story shared.",
-    "createFail": "Could not share your story."
+    "createFail": "Could not share your story.",
+    "privacy": {
+      "public": "누구나 이 스토리를 볼 수 있습니다",
+      "private": "팔로워와 연결된 사람만 볼 수 있습니다",
+      "publicLabel": "공개",
+      "privateLabel": "비공개"
+    }
   },
   "reel": {
     "createTitle": "Create reel",

@@ -70,7 +70,13 @@
     "textPlaceholder": "Thêm chữ vào story…",
     "expiresNote": "Biến mất sau 24 giờ",
     "createSuccess": "Đã chia sẻ story.",
-    "createFail": "Không chia sẻ được story."
+    "createFail": "Không chia sẻ được story.",
+    "privacy": {
+      "public": "Mọi người đều có thể xem story này",
+      "private": "Chỉ người theo dõi & kết nối mới xem được",
+      "publicLabel": "Công khai",
+      "privateLabel": "Riêng tư"
+    }
   },
   "reel": {
     "createTitle": "Tạo reel",
