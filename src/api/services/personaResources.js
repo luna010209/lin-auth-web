@@ -59,6 +59,9 @@ export const listPublicPersonaFollowing = async (personaId) =>
 export const listPublicPersonaConnections = async (personaId) =>
   unwrapApiData(await authPublicApi.get(`/public/persona/${personaId}/connections`));
 
+export const getPublicPersonaInfo = async (personaId) =>
+  unwrapApiData(await authPublicApi.get(`/public/persona/${personaId}/info`));
+
 // Following / Connecting
 
 export const listPersonaFollowing = async (personaId) =>

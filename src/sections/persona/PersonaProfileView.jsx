@@ -6,9 +6,11 @@ import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
+import Chip from '@mui/material/Chip';
 import CircularProgress from '@mui/material/CircularProgress';
 import Container from '@mui/material/Container';
 import Divider from '@mui/material/Divider';
+import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -18,6 +20,7 @@ import { getApiErrorMessage } from '../../api/axios';
 import {
   followPersona,
   getPersonaProfile,
+  getPublicPersonaInfo,
   listPublicPersonaPosts,
   unfollowPersona,
 } from '../../api/services/personaResources';
@@ -25,6 +28,7 @@ import { Iconify } from '../../components/iconify';
 import { NetworkLabels } from '../../components/networkToggle/NetworkLabels';
 import { useTranslate } from '../../locales';
 import { resolvePersonaAvatarUrl } from '../../utils/personaMedia';
+import { fDate } from '../../utils/formatTime';
 import { useActivePersona } from './context/ActivePersonaContext';
 import { FollowersDialog } from './FollowersDialog';
 import { PostCard } from '../feed/PostCard';
@@ -53,6 +57,138 @@ function StatItem({ label, value, onClick }) {
   );
 }
 
+function InfoSection({ icon, title, children }) {
+  return (
+    <Stack spacing={1}>
+      <Stack direction="row" spacing={1} alignItems="center">
+        <Iconify icon={icon} width={20} sx={{ color: 'primary.main' }} />
+        <Typography variant="subtitle1">{title}</Typography>
+      </Stack>
+      {children}
+    </Stack>
+  );
+}
+
+function ProfileAboutContent({ info }) {
+  if (!info) return null;
+
+  const { educations, experiences, skills, hobbies, languages, websites } = info;
+  const hasContent = [educations, experiences, skills, hobbies, languages, websites].some(
+    (arr) => arr?.length > 0
+  );
+
+  if (!hasContent) {
+    return (
+      <Box sx={{ py: 4, textAlign: 'center' }}>
+        <Iconify icon="solar:info-circle-bold-duotone" width={48} sx={{ color: 'text.disabled', mb: 1 }} />
+        <Typography variant="body2" color="text.secondary">
+          No information yet
+        </Typography>
+      </Box>
+    );
+  }
+
+  return (
+    <Stack spacing={3} divider={<Divider />}>
+      {experiences?.length > 0 && (
+        <InfoSection icon="solar:briefcase-bold" title="Experience">
+          {experiences.map((exp) => (
+            <Box key={exp.id} sx={{ pl: 3.5 }}>
+              <Typography variant="subtitle2">{exp.title}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {exp.company}
+                {exp.location ? ` · ${exp.location}` : ''}
+              </Typography>
+              <Typography variant="caption" color="text.disabled">
+                {fDate(exp.startDate, 'MMM YYYY')}
+                {' — '}
+                {exp.endDate ? fDate(exp.endDate, 'MMM YYYY') : 'Present'}
+              </Typography>
+              {exp.description && (
+                <Typography variant="body2" sx={{ mt: 0.5, whiteSpace: 'pre-line' }}>
+                  {exp.description}
+                </Typography>
+              )}
+            </Box>
+          ))}
+        </InfoSection>
+      )}
+
+      {educations?.length > 0 && (
+        <InfoSection icon="solar:square-academic-cap-bold" title="Education">
+          {educations.map((edu) => (
+            <Box key={edu.id} sx={{ pl: 3.5 }}>
+              <Typography variant="subtitle2">{edu.school}</Typography>
+              <Typography variant="body2" color="text.secondary">
+                {[edu.degree, edu.fieldOfStudy].filter(Boolean).join(' · ')}
+              </Typography>
+              <Typography variant="caption" color="text.disabled">
+                {fDate(edu.startDate, 'MMM YYYY')}
+                {' — '}
+                {edu.endDate ? fDate(edu.endDate, 'MMM YYYY') : 'Present'}
+              </Typography>
+            </Box>
+          ))}
+        </InfoSection>
+      )}
+
+      {skills?.length > 0 && (
+        <InfoSection icon="solar:star-bold" title="Skills">
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pl: 3.5 }}>
+            {skills.map((s) => (
+              <Chip
+                key={s.id}
+                label={s.proficiency ? `${s.name} · ${s.proficiency}` : s.name}
+                size="small"
+                variant="outlined"
+              />
+            ))}
+          </Box>
+        </InfoSection>
+      )}
+
+      {languages?.length > 0 && (
+        <InfoSection icon="solar:translation-bold" title="Languages">
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pl: 3.5 }}>
+            {languages.map((lang) => (
+              <Chip key={lang.id} label={lang.language} size="small" variant="outlined" />
+            ))}
+          </Box>
+        </InfoSection>
+      )}
+
+      {hobbies?.length > 0 && (
+        <InfoSection icon="solar:heart-bold" title="Hobbies">
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, pl: 3.5 }}>
+            {hobbies.map((h) => (
+              <Chip key={h.id} label={h.name} size="small" variant="outlined" />
+            ))}
+          </Box>
+        </InfoSection>
+      )}
+
+      {websites?.length > 0 && (
+        <InfoSection icon="solar:global-bold" title="Websites">
+          <Stack spacing={0.5} sx={{ pl: 3.5 }}>
+            {websites.map((w) => (
+              <Link
+                key={w.id}
+                href={w.url}
+                target="_blank"
+                rel="noopener"
+                variant="body2"
+                underline="hover"
+              >
+                {w.label || w.url}
+              </Link>
+            ))}
+          </Stack>
+        </InfoSection>
+      )}
+    </Stack>
+  );
+}
+
 // ----------------------------------------------------------------------
 
 export function PersonaProfileView() {
@@ -62,6 +198,7 @@ export function PersonaProfileView() {
 
   const [profile, setProfile] = useState(null);
   const [posts, setPosts] = useState([]);
+  const [info, setInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState(0);
   const [actionLoading, setActionLoading] = useState(false);
@@ -93,10 +230,19 @@ export function PersonaProfileView() {
     }
   }, [personaId]);
 
+  const loadInfo = useCallback(async () => {
+    try {
+      const data = await getPublicPersonaInfo(personaId);
+      setInfo(data);
+    } catch {
+      // info may not be available
+    }
+  }, [personaId]);
+
   useEffect(() => {
     setLoading(true);
-    Promise.all([loadProfile(), loadPosts()]).finally(() => setLoading(false));
-  }, [loadProfile, loadPosts]);
+    Promise.all([loadProfile(), loadPosts(), loadInfo()]).finally(() => setLoading(false));
+  }, [loadProfile, loadPosts, loadInfo]);
 
   const handleFollow = async () => {
     if (!activePersona) return;
@@ -236,6 +382,7 @@ export function PersonaProfileView() {
         {/* Tabs */}
         <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ px: 2 }}>
           <Tab label={t('personaProfile.posts')} />
+          <Tab label="About" />
         </Tabs>
       </Card>
 
@@ -261,6 +408,13 @@ export function PersonaProfileView() {
             ))
           )}
         </Stack>
+      )}
+
+      {/* About tab */}
+      {tab === 1 && (
+        <Card sx={{ mt: 2, p: 3 }}>
+          <ProfileAboutContent info={info} />
+        </Card>
       )}
       <FollowersDialog
         open={dialogOpen}

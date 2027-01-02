@@ -19,6 +19,7 @@ import { MenuButton } from './components/MenuButton';
 import { AccountDrawer } from './components/account/AccountDrawer';
 import { account } from './navbar/NavConfigAccount';
 import { SettingsButton } from './components/SettingsButton';
+import { NotificationBell } from './components/NotificationBell';
 import { useSettingsContext } from '../components/settings';
 import { PageHeaderProvider, PageHeaderSlot } from './page';
 
@@ -88,6 +89,7 @@ export function AuthLayout({ sx, cssVars, children, slotProps, layoutQuery = 'lg
       ),
       rightArea: (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 }, flexShrink: 0 }}>
+          {authenticated && <NotificationBell />}
           <LanguagePopover data={allLangs} />
           <SettingsButton />
           {authenticated ? <AccountDrawer data={account} /> : null}

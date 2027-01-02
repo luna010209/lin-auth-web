@@ -5,12 +5,14 @@ import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
+import Card from '@mui/material/Card';
 import CircularProgress from '@mui/material/CircularProgress';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
+import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import InputBase from '@mui/material/InputBase';
 import Stack from '@mui/material/Stack';
@@ -149,43 +151,45 @@ export function PostCreateView() {
           </Button>
         </Stack>
 
-        {/* Author info */}
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 3 }}>
-          <PersonaAvatar persona={viewer} size={48} />
-          <Box>
-            <Typography variant="subtitle1">{viewer.displayName}</Typography>
-            {viewer.headline && (
-              <Typography variant="caption" color="text.secondary">
-                {viewer.headline}
-              </Typography>
-            )}
-          </Box>
-        </Stack>
+        <Card sx={{ p: { xs: 2, sm: 3 }, borderRadius: 3 }}>
+          {/* Author info */}
+          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 2.5 }}>
+            <PersonaAvatar persona={viewer} size={48} />
+            <Box>
+              <Typography variant="subtitle1">{viewer.displayName}</Typography>
+              {viewer.headline && (
+                <Typography variant="caption" color="text.secondary">
+                  {viewer.headline}
+                </Typography>
+              )}
+            </Box>
+          </Stack>
 
-        {/* Text area */}
-        <InputBase
-          autoFocus
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit();
-          }}
-          placeholder={t('composer.placeholder')}
-          multiline
-          minRows={4}
-          fullWidth
-          sx={{
-            typography: 'body1',
-            fontSize: '1.125rem',
-            p: 2,
-            mb: 2,
-            borderRadius: 2,
-            border: (theme) => `1px solid ${theme.vars.palette.divider}`,
-            '&.Mui-focused': {
-              borderColor: 'text.primary',
-            },
-          }}
-        />
+          {/* Text area */}
+          <InputBase
+            autoFocus
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit();
+            }}
+            placeholder={t('composer.placeholder')}
+            multiline
+            minRows={4}
+            fullWidth
+            sx={{
+              typography: 'body1',
+              fontSize: '1.125rem',
+              p: 2,
+              mb: 2,
+              borderRadius: 2,
+              bgcolor: (theme) => theme.vars.palette.background.neutral,
+              '&.Mui-focused': {
+                bgcolor: 'transparent',
+                outline: (theme) => `1.5px solid ${theme.vars.palette.text.primary}`,
+              },
+            }}
+          />
 
         {/* Image preview grid */}
         {previews.length > 0 && (
@@ -282,46 +286,61 @@ export function PostCreateView() {
           )}
         </Box>
 
-        {/* Privacy toggle */}
-        <Stack direction="row" spacing={1} sx={{ mb: 2, alignItems: 'center' }}>
-          <Iconify
-            icon={privacy === 'PUBLIC' ? 'solar:global-linear' : 'solar:lock-linear'}
-            width={20}
-            sx={{ color: 'text.secondary' }}
-          />
-          <Typography variant="body2" color="text.secondary" sx={{ flexGrow: 1 }}>
-            {t(`story.privacy.${privacy.toLowerCase()}`)}
-          </Typography>
-          <Stack direction="row" sx={{ border: (theme) => `1px solid ${theme.vars.palette.divider}`, borderRadius: 1, overflow: 'hidden' }}>
-            {['PUBLIC', 'PRIVATE'].map((opt) => (
-              <ButtonBase
-                key={opt}
-                onClick={() => setPrivacy(opt)}
-                disabled={posting}
-                sx={{
-                  px: 2,
-                  py: 0.75,
-                  typography: 'caption',
-                  fontWeight: 600,
-                  bgcolor: privacy === opt ? 'text.primary' : 'transparent',
-                  color: privacy === opt ? 'background.default' : 'text.secondary',
-                  transition: 'all 0.2s',
-                }}
-              >
-                {t(`story.privacy.${opt.toLowerCase()}Label`)}
-              </ButtonBase>
-            ))}
-          </Stack>
-        </Stack>
+          <Divider sx={{ my: 1 }} />
 
-        {/* Network toggle */}
-        <NetworkToggle
-          label={t('composer.postTo')}
-          options={NETWORK_CHOICES}
-          value={network}
-          onChange={handleNetworkChange}
-          disabled={posting}
-        />
+          {/* Settings */}
+          <Stack spacing={1.5}>
+            <Typography variant="overline" color="text.disabled" sx={{ px: 0.5 }}>
+              Settings
+            </Typography>
+
+            {/* Privacy toggle */}
+            <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', px: 0.5 }}>
+              <Iconify
+                icon={privacy === 'PUBLIC' ? 'solar:global-bold-duotone' : 'solar:lock-bold-duotone'}
+                width={22}
+                sx={{ color: privacy === 'PUBLIC' ? 'info.main' : 'warning.main' }}
+              />
+              <Box sx={{ flexGrow: 1 }}>
+                <Typography variant="subtitle2">
+                  {t(`story.privacy.${privacy.toLowerCase()}`)}
+                </Typography>
+                <Typography variant="caption" color="text.disabled">
+                  {privacy === 'PUBLIC' ? 'Visible to everyone' : 'Only followers can see'}
+                </Typography>
+              </Box>
+              <Stack direction="row" sx={{ border: (theme) => `1px solid ${theme.vars.palette.divider}`, borderRadius: 1.5, overflow: 'hidden' }}>
+                {['PUBLIC', 'PRIVATE'].map((opt) => (
+                  <ButtonBase
+                    key={opt}
+                    onClick={() => setPrivacy(opt)}
+                    disabled={posting}
+                    sx={{
+                      px: 2,
+                      py: 0.75,
+                      typography: 'caption',
+                      fontWeight: 600,
+                      bgcolor: privacy === opt ? 'text.primary' : 'transparent',
+                      color: privacy === opt ? 'background.default' : 'text.secondary',
+                      transition: 'all 0.2s',
+                    }}
+                  >
+                    {t(`story.privacy.${opt.toLowerCase()}Label`)}
+                  </ButtonBase>
+                ))}
+              </Stack>
+            </Stack>
+
+            {/* Network toggle */}
+            <NetworkToggle
+              label={t('composer.postTo')}
+              options={NETWORK_CHOICES}
+              value={network}
+              onChange={handleNetworkChange}
+              disabled={posting}
+            />
+          </Stack>
+        </Card>
       </Box>
 
       {/* Network upgrade dialog (same as PostComposer) */}
