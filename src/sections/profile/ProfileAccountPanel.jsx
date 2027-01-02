@@ -11,6 +11,7 @@ import Dialog from '@mui/material/Dialog';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { Trans } from 'react-i18next';
+import { Iconify } from '../../components/iconify';
 
 import { Form } from '../../components/hookForm/FormProvider';
 import { Field } from '../../components/hookForm/Fields';
@@ -39,6 +40,18 @@ function splitPhone(phone) {
   return { local: match[2] || '', dialCode: match[1] };
 }
 
+function AccountInfoRow({ icon, label, value }) {
+  return (
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', py: 0.75 }}>
+      <Iconify icon={icon} width={20} sx={{ color: 'text.secondary', flexShrink: 0 }} />
+      <Typography variant="body2" color="text.secondary" sx={{ minWidth: 80, flexShrink: 0 }}>
+        {label}
+      </Typography>
+      <Typography variant="body2">{value || '—'}</Typography>
+    </Stack>
+  );
+}
+
 export function ProfileAccountPanel({ embedded = false }) {
   const { user, checkUserSession } = useAuthContext();
   const { t } = useTranslate('profile');
@@ -54,6 +67,7 @@ export function ProfileAccountPanel({ embedded = false }) {
   const accountSchema = useMemo(() => createProfileAccountSchema(cProfile), [cProfile]);
   const emailSchema = useMemo(() => createEmailSchema(cAuth), [cAuth]);
 
+  const [editing, setEditing] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState('KR');
   const [saving, setSaving] = useState(false);
   const [emailMode, setEmailMode] = useState(false);
@@ -115,6 +129,7 @@ export function ProfileAccountPanel({ embedded = false }) {
       });
       await checkUserSession?.();
       enqueueSnackbar(m('accountSuccess'), { variant: 'success' });
+      setEditing(false);
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, m('accountFail')), { variant: 'error' });
     } finally {
@@ -188,34 +203,62 @@ export function ProfileAccountPanel({ embedded = false }) {
   const accountCardSx = embedded ? undefined : { p: { xs: 2.5, md: 3 } };
   const AccountWrap = embedded ? Box : Card;
 
+  if (!editing) {
+    return (
+      <Stack spacing={0.5}>
+        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+          <Typography variant="h6">{l('tabAccount')}</Typography>
+          <Button
+            size="small"
+            startIcon={<Iconify icon="solar:pen-bold" width={16} />}
+            onClick={() => setEditing(true)}
+          >
+            {t('label.editProfile', 'Edit')}
+          </Button>
+        </Stack>
+        <AccountInfoRow icon="solar:user-bold" label={lAuth('username')} value={user?.username} />
+        <AccountInfoRow icon="solar:letter-bold" label={l('accountReadOnlyEmail')} value={user?.email} />
+        <AccountInfoRow icon="solar:phone-bold" label={lAuth('phone')} value={user?.phone} />
+      </Stack>
+    );
+  }
+
   return (
     <Stack spacing={2}>
       <AccountWrap sx={accountCardSx}>
-        <Form methods={accountForm} onSubmit={onAccountSubmit}>
-          <Stack spacing={2}>
-            <Field.Text name="username" label={lAuth('username')} />
-            <Box>
-              <Typography variant="caption" color="text.secondary" sx={{ mb: 0.5, display: 'block' }}>
-                {l('accountReadOnlyEmail')}
-              </Typography>
-              <Typography variant="body1">{user?.email || '—'}</Typography>
-            </Box>
-            <Field.Phone
-              name="phone"
-              label={lAuth('phone')}
-              country={selectedCountry}
-              onCountryChange={setSelectedCountry}
-            />
-            <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
-              <Button type="submit" variant="contained" disabled={saving}>
-                {saving ? lAuth('saving') : l('saveAccount')}
-              </Button>
-              <Button variant="outlined" onClick={openEmailChange}>
-                {l('changeEmail')}
-              </Button>
-            </Stack>
+        <Stack spacing={2}>
+          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+            <Typography variant="h6">{l('tabAccount')}</Typography>
+            <Button size="small" onClick={() => { resetAccountForm(); setEditing(false); }}>
+              {t('label.cancel', 'Cancel')}
+            </Button>
           </Stack>
-        </Form>
+          <Form methods={accountForm} onSubmit={onAccountSubmit}>
+            <Stack spacing={2}>
+              <Field.Text name="username" label={lAuth('username')} />
+              <Box>
+                <Typography variant="caption" color="text.secondary" sx={{ mb: 0.5, display: 'block' }}>
+                  {l('accountReadOnlyEmail')}
+                </Typography>
+                <Typography variant="body1">{user?.email || '—'}</Typography>
+              </Box>
+              <Field.Phone
+                name="phone"
+                label={lAuth('phone')}
+                country={selectedCountry}
+                onCountryChange={setSelectedCountry}
+              />
+              <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap' }}>
+                <Button type="submit" variant="contained" disabled={saving}>
+                  {saving ? lAuth('saving') : l('saveAccount')}
+                </Button>
+                <Button variant="outlined" onClick={openEmailChange}>
+                  {l('changeEmail')}
+                </Button>
+              </Stack>
+            </Stack>
+          </Form>
+        </Stack>
       </AccountWrap>
 
       {emailMode && (

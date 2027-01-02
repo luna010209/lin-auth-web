@@ -32,6 +32,8 @@
     "maritalDIVORCED": "离异",
     "maritalWIDOWED": "丧偶",
     "maritalPARTNERED": "有伴侣",
+    "editProfile": "编辑",
+    "cancel": "取消",
     "saveAbout": "保存资料",
     "saveAccount": "保存账户",
     "accountReadOnlyEmail": "邮箱",

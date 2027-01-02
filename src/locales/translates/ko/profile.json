@@ -32,6 +32,8 @@
     "maritalDIVORCED": "이혼",
     "maritalWIDOWED": "사별",
     "maritalPARTNERED": "동거/파트너",
+    "editProfile": "편집",
+    "cancel": "취소",
     "saveAbout": "프로필 저장",
     "saveAccount": "계정 저장",
     "accountReadOnlyEmail": "이메일",

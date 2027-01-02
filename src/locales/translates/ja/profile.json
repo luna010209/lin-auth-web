@@ -32,6 +32,8 @@
     "maritalDIVORCED": "離婚",
     "maritalWIDOWED": "死別",
     "maritalPARTNERED": "パートナーあり",
+    "editProfile": "編集",
+    "cancel": "キャンセル",
     "saveAbout": "プロフィールを保存",
     "saveAccount": "アカウントを保存",
     "accountReadOnlyEmail": "メール",

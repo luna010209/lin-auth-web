@@ -16,7 +16,6 @@ import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
 
 import {
-  listPublicPersonaConnections,
   listPublicPersonaFollowers,
   listPublicPersonaFollowing,
 } from '../../api/services/personaResources';
@@ -27,7 +26,7 @@ import { paths } from '../../routes/paths';
 
 // ----------------------------------------------------------------------
 
-const TAB_KEYS = ['followers', 'following', 'connections'];
+const TAB_KEYS = ['followers', 'following'];
 
 export function FollowersDialog({ open, onClose, personaId, initialTab = 0 }) {
   const { t } = useTranslate('feed');
@@ -46,7 +45,6 @@ export function FollowersDialog({ open, onClose, personaId, initialTab = 0 }) {
       const fetchers = [
         listPublicPersonaFollowers,
         listPublicPersonaFollowing,
-        listPublicPersonaConnections,
       ];
       const data = await fetchers[tab](personaId);
       setItems(Array.isArray(data) ? data : []);
@@ -79,7 +77,6 @@ export function FollowersDialog({ open, onClose, personaId, initialTab = 0 }) {
       >
         <Tab label={t('personaProfile.followers')} />
         <Tab label={t('personaProfile.following')} />
-        <Tab label={t('personaProfile.connections')} />
       </Tabs>
 
       {loading ? (

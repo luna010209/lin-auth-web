@@ -17,7 +17,6 @@ import { NetworkLabels } from '../../components/networkToggle/NetworkLabels';
 import { getApiErrorMessage } from '../../api/axios';
 import { fetchPersona } from '../../api/services/personaService';
 import {
-  listPublicPersonaConnections,
   listPublicPersonaFollowers,
   listPublicPersonaFollowing,
 } from '../../api/services/personaResources';
@@ -61,7 +60,7 @@ export function PersonaDetailPanel({ personaId, avatarCacheBust, onClose, onEdit
 
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState(null);
-  const [stats, setStats] = useState({ followers: 0, following: 0, connections: 0 });
+  const [stats, setStats] = useState({ followers: 0, following: 0 });
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogTab, setDialogTab] = useState(0);
 
@@ -75,15 +74,13 @@ export function PersonaDetailPanel({ personaId, avatarCacheBust, onClose, onEdit
       fetchPersona(personaId),
       listPublicPersonaFollowers(personaId).catch(() => []),
       listPublicPersonaFollowing(personaId).catch(() => []),
-      listPublicPersonaConnections(personaId).catch(() => []),
     ])
-      .then(([persona, followers, following, connections]) => {
+      .then(([persona, followers, following]) => {
         if (cancelled) return;
         setMeta(persona);
         setStats({
           followers: Array.isArray(followers) ? followers.length : 0,
           following: Array.isArray(following) ? following.length : 0,
-          connections: Array.isArray(connections) ? connections.length : 0,
         });
       })
       .catch((error) => {
@@ -176,7 +173,6 @@ export function PersonaDetailPanel({ personaId, avatarCacheBust, onClose, onEdit
               <Stack direction="row" justifyContent="center" spacing={3}>
                 <StatItem label={t('studio.social.followers')} value={stats.followers} onClick={() => openDialog(0)} />
                 <StatItem label={t('studio.social.following')} value={stats.following} onClick={() => openDialog(1)} />
-                <StatItem label={t('studio.social.connections')} value={stats.connections} onClick={() => openDialog(2)} />
               </Stack>
 
               <Divider />

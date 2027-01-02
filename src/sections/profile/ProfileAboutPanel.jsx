@@ -6,7 +6,12 @@ import { enqueueSnackbar } from 'notistack';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
+import Divider from '@mui/material/Divider';
 import MenuItem from '@mui/material/MenuItem';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import { Iconify } from '../../components/iconify';
+import { fDate } from '../../utils/formatTime';
 import { Form } from '../../components/hookForm/FormProvider';
 import { Field } from '../../components/hookForm/Fields';
 import { getApiErrorMessage } from '../../api/axios';
@@ -81,6 +86,19 @@ function userToAboutDefaults(user) {
   };
 }
 
+function InfoRow({ icon, label, value }) {
+  if (!value) return null;
+  return (
+    <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', py: 0.75 }}>
+      <Iconify icon={icon} width={20} sx={{ color: 'text.secondary', flexShrink: 0 }} />
+      <Typography variant="body2" color="text.secondary" sx={{ minWidth: 100, flexShrink: 0 }}>
+        {label}
+      </Typography>
+      <Typography variant="body2">{value}</Typography>
+    </Stack>
+  );
+}
+
 export function ProfileAboutPanel({ embedded = false, onSaved }) {
   const { user, checkUserSession } = useAuthContext();
   const { t } = useTranslate('profile');
@@ -91,6 +109,7 @@ export function ProfileAboutPanel({ embedded = false, onSaved }) {
 
   const schema = useMemo(() => createProfileAboutSchema(c), [c]);
   const [saving, setSaving] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   const methods = useForm({
     resolver: zodResolver(schema),
@@ -123,6 +142,7 @@ export function ProfileAboutPanel({ embedded = false, onSaved }) {
       await updateBasicProfile(data);
       await checkUserSession?.();
       enqueueSnackbar(m('aboutSuccess'), { variant: 'success' });
+      setEditing(false);
       onSaved?.();
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, m('aboutFail')), { variant: 'error' });
@@ -134,7 +154,43 @@ export function ProfileAboutPanel({ embedded = false, onSaved }) {
   const labelPublic = l('visibilityPublic');
   const labelPrivate = l('visibilityPrivate');
 
+  const readOnlyView = (
+    <Stack spacing={0.5}>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+        <Typography variant="h6">{l('tabAbout')}</Typography>
+        <Button
+          size="small"
+          startIcon={<Iconify icon="solar:pen-bold" width={16} />}
+          onClick={() => setEditing(true)}
+        >
+          {t('label.editProfile', 'Edit')}
+        </Button>
+      </Stack>
+
+      <InfoRow icon="solar:user-bold" label={l('displayName')} value={user?.displayName} />
+      <InfoRow icon="solar:calendar-bold" label={l('birthday')} value={user?.birthday ? fDate(user.birthday) : null} />
+      <InfoRow icon="solar:users-group-rounded-bold" label={l('gender')} value={user?.gender ? genderLabel(user.gender) : null} />
+      <InfoRow icon="solar:heart-bold" label={l('maritalStatus')} value={user?.maritalStatus ? maritalLabel(user.maritalStatus) : null} />
+      <InfoRow icon="solar:home-2-bold" label={l('hometown')} value={user?.hometown} />
+      <InfoRow icon="solar:map-point-bold" label={l('currentLocation')} value={user?.currentLocation} />
+
+      {!user?.displayName && !user?.birthday && !user?.gender && !user?.maritalStatus && !user?.hometown && !user?.currentLocation && (
+        <Typography variant="body2" color="text.secondary" sx={{ py: 2, textAlign: 'center' }}>
+          {m('onboardingBanner')}
+        </Typography>
+      )}
+    </Stack>
+  );
+
   const formBody = (
+    <Stack spacing={2}>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+        <Typography variant="h6">{l('tabAbout')}</Typography>
+        <Button size="small" onClick={() => { methods.reset(userToAboutDefaults(user)); setEditing(false); }}>
+          {t('label.cancel', 'Cancel')}
+        </Button>
+      </Stack>
+
       <Form methods={methods} onSubmit={onSubmit}>
         <Box
           sx={{
@@ -153,7 +209,7 @@ export function ProfileAboutPanel({ embedded = false, onSaved }) {
           </Box>
 
           <Box sx={{ minWidth: 0 }}>
-            <Field.DatePicker name="birthday" label={l('birthday')} />
+            <Field.DatePicker name="birthday" label={l('birthday')} views={['year', 'month', 'day']} />
           </Box>
           <ProfileVisibilitySwitch
             switchName="showBirthday"
@@ -211,11 +267,10 @@ export function ProfileAboutPanel({ embedded = false, onSaved }) {
           </Box>
         </Box>
       </Form>
+    </Stack>
   );
 
-  if (embedded) {
-    return formBody;
-  }
+  const content = editing ? formBody : readOnlyView;
 
-  return <Card sx={{ p: { xs: 2.5, md: 3 } }}>{formBody}</Card>;
+  return embedded ? content : <Card sx={{ p: { xs: 2.5, md: 3 } }}>{content}</Card>;
 }

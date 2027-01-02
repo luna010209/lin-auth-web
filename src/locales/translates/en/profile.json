@@ -32,6 +32,8 @@
     "maritalDIVORCED": "Divorced",
     "maritalWIDOWED": "Widowed",
     "maritalPARTNERED": "Partnered",
+    "editProfile": "Edit",
+    "cancel": "Cancel",
     "saveAbout": "Save information",
     "saveAccount": "Save account",
     "accountReadOnlyEmail": "Email",

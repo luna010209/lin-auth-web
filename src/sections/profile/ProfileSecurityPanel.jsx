@@ -9,6 +9,7 @@ import Card from '@mui/material/Card';
 import IconButton from '@mui/material/IconButton';
 import InputAdornment from '@mui/material/InputAdornment';
 import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 import { Form } from '../../components/hookForm/FormProvider';
 import { Field } from '../../components/hookForm/Fields';
@@ -29,6 +30,7 @@ export function ProfileSecurityPanel({ embedded = false }) {
   const schema = useMemo(() => createPasswordSchema(c), [c]);
   const showPassword = useBoolean();
   const [loading, setLoading] = useState(false);
+  const [editing, setEditing] = useState(false);
 
   const methods = useForm({
     resolver: zodResolver(schema),
@@ -49,6 +51,7 @@ export function ProfileSecurityPanel({ embedded = false }) {
       });
       enqueueSnackbar(m('changePasswordSuccess'), { variant: 'success' });
       methods.reset();
+      setEditing(false);
     } catch (error) {
       enqueueSnackbar(getApiErrorMessage(error, m('changePasswordFail')), { variant: 'error' });
     } finally {
@@ -64,32 +67,60 @@ export function ProfileSecurityPanel({ embedded = false }) {
     </InputAdornment>
   );
 
-  const formBody = (
-    <Form methods={methods} onSubmit={onSubmit}>
-      <Stack spacing={2} sx={{ maxWidth: embedded ? 480 : undefined }}>
-        <Field.Text
-          name="currentPassword"
-          label={l('currentPassword')}
-          type={showPassword.value ? 'text' : 'password'}
-          slotProps={{ input: { endAdornment: eyeAdornment } }}
-        />
-        <Field.Text
-          name="password"
-          label={l('newPassword')}
-          type={showPassword.value ? 'text' : 'password'}
-          slotProps={{ input: { endAdornment: eyeAdornment } }}
-        />
-        <Field.Text
-          name="cfPassword"
-          label={l('confirmNewPassword')}
-          type={showPassword.value ? 'text' : 'password'}
-          slotProps={{ input: { endAdornment: eyeAdornment } }}
-        />
-        <Button type="submit" variant="contained" disabled={loading} sx={{ alignSelf: 'flex-start' }}>
-          {loading ? l('saving') : l('changePassword')}
+  if (!editing) {
+    return (
+      <Stack spacing={1.5}>
+        <Typography variant="h6">{l('changePassword')}</Typography>
+        <Typography variant="body2" color="text.secondary">
+          ••••••••
+        </Typography>
+        <Button
+          variant="outlined"
+          size="small"
+          startIcon={<Iconify icon="solar:lock-bold" width={16} />}
+          onClick={() => setEditing(true)}
+          sx={{ alignSelf: 'flex-start' }}
+        >
+          {l('changePassword')}
         </Button>
       </Stack>
-    </Form>
+    );
+  }
+
+  const formBody = (
+    <Stack spacing={2}>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+        <Typography variant="h6">{l('changePassword')}</Typography>
+        <Button size="small" onClick={() => { methods.reset(); setEditing(false); }}>
+          {l('cancel')}
+        </Button>
+      </Stack>
+      <Form methods={methods} onSubmit={onSubmit}>
+        <Stack spacing={2} sx={{ maxWidth: embedded ? 480 : undefined }}>
+          <Field.Text
+            name="currentPassword"
+            label={l('currentPassword')}
+            type={showPassword.value ? 'text' : 'password'}
+            slotProps={{ input: { endAdornment: eyeAdornment } }}
+          />
+          <Field.Text
+            name="password"
+            label={l('newPassword')}
+            type={showPassword.value ? 'text' : 'password'}
+            slotProps={{ input: { endAdornment: eyeAdornment } }}
+          />
+          <Field.Text
+            name="cfPassword"
+            label={l('confirmNewPassword')}
+            type={showPassword.value ? 'text' : 'password'}
+            slotProps={{ input: { endAdornment: eyeAdornment } }}
+          />
+          <Button type="submit" variant="contained" disabled={loading} sx={{ alignSelf: 'flex-start' }}>
+            {loading ? l('saving') : l('changePassword')}
+          </Button>
+        </Stack>
+      </Form>
+    </Stack>
   );
 
   if (embedded) {

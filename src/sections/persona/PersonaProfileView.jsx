@@ -19,7 +19,6 @@ import {
   followPersona,
   getPersonaProfile,
   listPublicPersonaPosts,
-  sendConnectionRequest,
   unfollowPersona,
 } from '../../api/services/personaResources';
 import { Iconify } from '../../components/iconify';
@@ -101,34 +100,28 @@ export function PersonaProfileView() {
 
   const handleFollow = async () => {
     if (!activePersona) return;
-    setActionLoading(true);
+    const wasFollowing = profile.followStatus === 'FOLLOWING';
+    setProfile((prev) => ({
+      ...prev,
+      followStatus: wasFollowing ? 'NONE' : 'FOLLOWING',
+      followerCount: prev.followerCount + (wasFollowing ? -1 : 1),
+    }));
     try {
-      if (profile.followStatus === 'FOLLOWING') {
+      if (wasFollowing) {
         await unfollowPersona(activePersona.id, Number(personaId));
       } else {
         await followPersona(activePersona.id, Number(personaId));
       }
-      await loadProfile();
     } catch (err) {
+      setProfile((prev) => ({
+        ...prev,
+        followStatus: wasFollowing ? 'FOLLOWING' : 'NONE',
+        followerCount: prev.followerCount + (wasFollowing ? 1 : -1),
+      }));
       enqueueSnackbar(getApiErrorMessage(err), { variant: 'error' });
-    } finally {
-      setActionLoading(false);
     }
   };
 
-  const handleConnect = async () => {
-    if (!activePersona) return;
-    setActionLoading(true);
-    try {
-      await sendConnectionRequest(activePersona.id, Number(personaId));
-      await loadProfile();
-      enqueueSnackbar(t('personaProfile.connectionSent'), { variant: 'success' });
-    } catch (err) {
-      enqueueSnackbar(getApiErrorMessage(err), { variant: 'error' });
-    } finally {
-      setActionLoading(false);
-    }
-  };
 
   if (loading) {
     return (
@@ -197,7 +190,6 @@ export function PersonaProfileView() {
           <Stack direction="row" spacing={4} sx={{ mt: 2 }}>
             <StatItem label={t('personaProfile.followers')} value={profile.followerCount} onClick={() => openDialog(0)} />
             <StatItem label={t('personaProfile.following')} value={profile.followingCount} onClick={() => openDialog(1)} />
-            <StatItem label={t('personaProfile.connections')} value={profile.connectionCount} onClick={() => openDialog(2)} />
           </Stack>
 
           {/* Actions */}
@@ -223,36 +215,6 @@ export function PersonaProfileView() {
                   ? t('personaProfile.following')
                   : t('personaProfile.follow')}
               </Button>
-
-              {profile.connectionStatus === 'NONE' && (
-                <Button
-                  variant="outlined"
-                  size="small"
-                  startIcon={<Iconify icon="solar:link-bold" width={18} />}
-                  onClick={handleConnect}
-                  disabled={actionLoading}
-                >
-                  {t('personaProfile.connect')}
-                </Button>
-              )}
-
-              {profile.connectionStatus === 'CONNECT_PENDING' && (
-                <Button variant="outlined" size="small" disabled>
-                  {t('personaProfile.pending')}
-                </Button>
-              )}
-
-              {profile.connectionStatus === 'CONNECTED' && (
-                <Button
-                  variant="outlined"
-                  size="small"
-                  color="success"
-                  startIcon={<Iconify icon="solar:check-circle-bold" width={18} />}
-                  disabled
-                >
-                  {t('personaProfile.connected')}
-                </Button>
-              )}
             </Stack>
           )}
         </Stack>
